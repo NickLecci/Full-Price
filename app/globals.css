@@ -194,3 +194,25 @@ html.light-theme .brand-glow {
 html.light-theme .text-glow {
   text-shadow: 0 0 20px rgba(0, 132, 255, 0.5);
 }
+
+/* HeroTitle light theme */
+html.light-theme .hero-title {
+  background: white;
+}
+
+html.light-theme .hero-title h1 {
+  color: #FFC107;
+  filter: drop-shadow(0 0 40px rgba(255, 193, 7, 0.6));
+}
+
+html.light-theme .hero-title .grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 132, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 132, 255, 0.06) 1px, transparent 1px);
+}
+
+/* DustEffect - celeste in light theme */
+html.light-theme svg circle {
+  fill: #00B8FF;
+  filter: drop-shadow(0 0 6px rgba(0, 184, 255, 0.8));
+}

@@ -69,9 +69,12 @@ export default function HeroTitle() {
   }, []);
 
   return (
-    <section ref={ref} className="relative h-screen flex items-center justify-center overflow-hidden">
+    <section ref={ref} className="hero-title relative h-screen flex items-center justify-center overflow-hidden" style={{
+      backgroundColor: 'var(--background)',
+      transition: 'background-color 0.3s ease'
+    }}>
       {/* Grid background */}
-      <div className="absolute inset-0 grid-bg opacity-40" />
+      <div className="absolute inset-0 grid-bg opacity-40 dark:opacity-40 light:opacity-20" />
 
       {/* Chart SVG — fills the whole background */}
       <div className="absolute inset-0">
@@ -157,7 +160,7 @@ export default function HeroTitle() {
             transition={{ duration: 1.2, delay: 0.5 }}
             className="absolute inset-0 -z-10"
             style={{
-              background: "radial-gradient(ellipse 120% 100% at 50% 50%, rgba(3,164,239,0.4) 0%, rgba(3,164,239,0.2) 30%, transparent 70%)",
+              background: "radial-gradient(ellipse 120% 100% at 50% 50%, var(--brand-glow, rgba(3,164,239,0.4)) 0%, rgba(3,164,239,0.2) 30%, transparent 70%)",
               filter: "blur(40px)",
               top: "-20%",
               bottom: "-20%",
