@@ -280,3 +280,14 @@ html.light-theme [style*="from-[#030712"],
 html.light-theme [style*="from-[#0d1117"] {
   background: transparent !important;
 }
+
+/* Remove dark background overlays in light theme */
+html.light-theme [style*="#0d1117"],
+html.light-theme [style*="#030712"] {
+  background: transparent !important;
+}
+
+/* Results section background overlay → white/transparent in light theme */
+html.light-theme .results-bg-overlay {
+  background: transparent !important;
+}

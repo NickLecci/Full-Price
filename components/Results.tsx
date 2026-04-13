@@ -31,7 +31,7 @@ export default function Results() {
     <section id="results" className="relative py-32 px-6 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[#0d1117]/60" />
+        <div className="absolute inset-0 bg-[#0d1117]/60 results-bg-overlay" />
         <div
           className="absolute inset-0"
           style={{
