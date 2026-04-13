@@ -267,3 +267,16 @@ html.light-theme .text-6xl,
 html.light-theme .text-7xl {
   color: #FFC107 !important;
 }
+
+/* ─── LIGHT THEME: Clear/White GRADIENTS for vignettes ─── */
+
+/* Remove dark vignettes in light theme - overlay divs with pointer-events-none */
+html.light-theme div.pointer-events-none {
+  background: transparent !important;
+}
+
+/* Also handle other dark gradients and background colors */
+html.light-theme [style*="from-[#030712"],
+html.light-theme [style*="from-[#0d1117"] {
+  background: transparent !important;
+}
