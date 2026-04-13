@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import { IconSun, IconMoon } from "@tabler/icons-react";
 
 const links = [
   { label: "Services", href: "#services" },
@@ -14,6 +15,30 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isDark, setIsDark] = useState(true);
+
+  useEffect(() => {
+    // Load theme preference
+    const saved = localStorage.getItem("theme");
+    const isDarkMode = saved ? saved === "dark" : true;
+    setIsDark(isDarkMode);
+    applyTheme(isDarkMode);
+  }, []);
+
+  const applyTheme = (dark: boolean) => {
+    if (dark) {
+      document.documentElement.classList.remove("light-theme");
+    } else {
+      document.documentElement.classList.add("light-theme");
+    }
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  };
+
+  const toggleTheme = () => {
+    const newIsDark = !isDark;
+    setIsDark(newIsDark);
+    applyTheme(newIsDark);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -59,8 +84,15 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* CTA */}
+          {/* CTA & Theme Toggle */}
           <div className="hidden md:flex items-center gap-3">
+            <button
+              onClick={toggleTheme}
+              className="p-2 text-[#8b949e] hover:text-[#03A4EF] transition-colors rounded-lg hover:bg-white/5"
+              aria-label="Toggle theme"
+            >
+              {isDark ? <IconSun size={20} /> : <IconMoon size={20} />}
+            </button>
             <a
               href="#contact"
               className="px-5 py-2 text-sm font-semibold text-[#030712] bg-[#03A4EF] rounded-full hover:bg-[#38bdf8] transition-all duration-200 hover:shadow-[0_0_20px_rgba(3,164,239,0.4)]"
