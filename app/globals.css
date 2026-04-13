@@ -216,3 +216,35 @@ html.light-theme svg circle {
   fill: #00B8FF;
   filter: drop-shadow(0 0 6px rgba(0, 184, 255, 0.8));
 }
+
+/* Global light theme color replacements */
+html.light-theme [style*="#03A4EF"],
+html.light-theme [class*="bg-\\[#03A4EF"],
+html.light-theme [class*="text-\\[#03A4EF"] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(0 132 255 / var(--tw-bg-opacity, 1)) !important;
+  color: rgb(0 132 255 / var(--tw-text-opacity, 1)) !important;
+}
+
+/* Navbar light theme */
+html.light-theme nav {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Text colors in light theme */
+html.light-theme .text-\\[#f0f6fc\\],
+html.light-theme .text-\\[#8b949e\\],
+html.light-theme [class*="text-"] {
+  color: inherit;
+}
+
+html.light-theme .text-\\[#030712\\] {
+  color: inherit;
+}
+
+/* Button backgrounds */
+html.light-theme a[class*="bg-\\[#03A4EF"],
+html.light-theme button[class*="bg-\\[#03A4EF"] {
+  background-color: #0084FF !important;
+}
