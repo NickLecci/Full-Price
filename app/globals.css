@@ -217,34 +217,53 @@ html.light-theme svg circle {
   filter: drop-shadow(0 0 6px rgba(0, 184, 255, 0.8));
 }
 
-/* Global light theme color replacements */
-html.light-theme [style*="#03A4EF"],
-html.light-theme [class*="bg-\\[#03A4EF"],
-html.light-theme [class*="text-\\[#03A4EF"] {
-  --tw-bg-opacity: 1;
-  background-color: rgb(0 132 255 / var(--tw-bg-opacity, 1)) !important;
-  color: rgb(0 132 255 / var(--tw-text-opacity, 1)) !important;
-}
-
 /* Navbar light theme */
 html.light-theme nav {
   background: rgba(255, 255, 255, 0.95) !important;
   border-color: rgba(0, 0, 0, 0.08) !important;
 }
 
-/* Text colors in light theme */
-html.light-theme .text-\\[#f0f6fc\\],
-html.light-theme .text-\\[#8b949e\\],
-html.light-theme [class*="text-"] {
-  color: inherit;
+/* ─── COMPREHENSIVE LIGHT THEME TEXT COLOR OVERRIDES ─── */
+
+/* All h1, h2, h3, h4, h5, h6 → yellow */
+html.light-theme h1,
+html.light-theme h2,
+html.light-theme h3,
+html.light-theme h4,
+html.light-theme h5,
+html.light-theme h6 {
+  color: #FFC107 !important;
 }
 
-html.light-theme .text-\\[#030712\\] {
-  color: inherit;
+/* All text elements → yellow */
+html.light-theme p,
+html.light-theme span,
+html.light-theme div,
+html.light-theme a,
+html.light-theme li,
+html.light-theme label {
+  color: #FFC107 !important;
 }
 
-/* Button backgrounds */
-html.light-theme a[class*="bg-\\[#03A4EF"],
-html.light-theme button[class*="bg-\\[#03A4EF"] {
-  background-color: #0084FF !important;
+/* Gradient text in light theme */
+html.light-theme .gradient-text {
+  background: linear-gradient(135deg, #FFC107 0%, #FFD54F 50%, #FFEB3B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Text size classes - ensure yellow applies */
+html.light-theme .text-xs,
+html.light-theme .text-sm,
+html.light-theme .text-base,
+html.light-theme .text-lg,
+html.light-theme .text-xl,
+html.light-theme .text-2xl,
+html.light-theme .text-3xl,
+html.light-theme .text-4xl,
+html.light-theme .text-5xl,
+html.light-theme .text-6xl,
+html.light-theme .text-7xl {
+  color: #FFC107 !important;
 }
