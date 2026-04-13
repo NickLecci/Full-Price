@@ -1,0 +1,191 @@
+"use client";
+
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+import Image from "next/image";
+
+const services = [
+  {
+    id: "01",
+    title: "Revenue Plan",
+    subtitle: "Dynamic Rate Optimization",
+    description:
+      "Fully outsourced pricing management using proprietary algorithms. We adjust your rates daily based on seasonality, local demand, and market data — so you never leave money on the table.",
+    image:
+      "https://www.full-price.it/wp-content/uploads/2023/10/full-price-revenue-management-extralberghiero-servizio-revenue-plan-01-768x768.png",
+    highlight: "60% → 88% occupancy achieved",
+    color: "#03A4EF",
+  },
+  {
+    id: "02",
+    title: "Revenue Coaching",
+    subtitle: "Knowledge Empowerment",
+    description:
+      "Structured coaching programs that transform property managers into revenue experts. Learn pricing psychology, channel strategy, and data interpretation from industry leaders.",
+    image:
+      "https://www.full-price.it/wp-content/uploads/2023/10/full-price-revenue-management-extralberghiero-servizio-revenue-coaching-01-768x768.png",
+    highlight: "Tailored for your market",
+    color: "#38bdf8",
+  },
+  {
+    id: "03",
+    title: "Full Vision",
+    subtitle: "5-Year Business Intelligence",
+    description:
+      "Strategic business planning with realistic KPI projections, feasibility analyses, and market benchmarking. Make every expansion decision backed by data, not guesswork.",
+    image:
+      "https://www.full-price.it/wp-content/uploads/2023/10/full-price-revenue-management-extralberghiero-servizio-full-vision-01-768x768.png",
+    highlight: "Multi-year forecasting engine",
+    color: "#0ea5e9",
+  },
+  {
+    id: "04",
+    title: "Full Scaling",
+    subtitle: "Profitable Expansion",
+    description:
+      "Before you invest in new properties, know your numbers. Full Scaling provides profitability assessments, risk analysis, and growth roadmaps for confident, data-backed expansion.",
+    image:
+      "https://www.full-price.it/wp-content/uploads/2023/10/full-price-revenue-management-extralberghiero-servizio-full-scaling-01-768x768.png",
+    highlight: "Expand without guesswork",
+    color: "#7dd3fc",
+  },
+];
+
+function ServiceCard({
+  service,
+  index,
+}: {
+  service: (typeof services)[0];
+  index: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-10%" });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 40 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{
+        duration: 0.7,
+        delay: index * 0.12,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="group relative glass rounded-2xl overflow-hidden cursor-default hover:border-[#03A4EF]/30 transition-all duration-500 hover:shadow-[0_0_40px_rgba(3,164,239,0.08)]"
+    >
+      {/* Hover glow overlay */}
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+        style={{
+          background: `radial-gradient(circle at 50% 0%, rgba(3,164,239,0.08) 0%, transparent 60%)`,
+        }}
+      />
+
+      <div className="p-8">
+        {/* Header row */}
+        <div className="flex items-start justify-between mb-6">
+          <div>
+            <span className="text-xs font-mono text-[#03A4EF] tracking-widest opacity-60 mb-2 block">
+              {service.id}
+            </span>
+            <h3
+              className="text-xl font-bold text-[#f0f6fc] group-hover:text-[#03A4EF] transition-colors duration-300"
+              style={{ fontFamily: "var(--font-space)" }}
+            >
+              {service.title}
+            </h3>
+            <p className="text-sm text-[#8b949e] mt-0.5">{service.subtitle}</p>
+          </div>
+          <div className="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 opacity-80 group-hover:opacity-100 transition-opacity">
+            <Image
+              src={service.image}
+              alt={service.title}
+              width={64}
+              height={64}
+              className="w-full h-full object-cover"
+              unoptimized
+            />
+          </div>
+        </div>
+
+        {/* Description */}
+        <p className="text-sm text-[#8b949e] leading-relaxed mb-6">
+          {service.description}
+        </p>
+
+        {/* Highlight pill */}
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#03A4EF]/10 text-[#03A4EF] text-xs font-semibold">
+            <span className="w-1 h-1 rounded-full bg-[#03A4EF]" />
+            {service.highlight}
+          </span>
+          <span className="text-xs text-[#8b949e] group-hover:text-[#03A4EF] transition-colors flex items-center gap-1">
+            Learn more
+            <motion.span
+              className="inline-block"
+              animate={{ x: 0 }}
+              whileHover={{ x: 3 }}
+            >
+              →
+            </motion.span>
+          </span>
+        </div>
+      </div>
+
+      {/* Bottom accent line */}
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#03A4EF]/0 to-transparent group-hover:via-[#03A4EF]/40 transition-all duration-500" />
+    </motion.div>
+  );
+}
+
+export default function Services() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-15%" });
+
+  return (
+    <section id="services" className="relative py-32 px-6">
+      {/* Section fade top */}
+      <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-[#030712] to-transparent pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div ref={ref} className="text-center mb-16">
+          <motion.span
+            initial={{ opacity: 0, y: 10 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5 }}
+            className="inline-block text-xs font-semibold tracking-widest uppercase text-[#03A4EF] mb-4"
+          >
+            What We Do
+          </motion.span>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#f0f6fc] leading-tight"
+            style={{ fontFamily: "var(--font-space)" }}
+          >
+            Revenue Intelligence,
+            <br />
+            <span className="gradient-text">Tailored to Your Property</span>
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="mt-4 text-[#8b949e] max-w-xl mx-auto text-base"
+          >
+            Four specialized services — one mission: sustainable, profitable growth
+            for your non-hotel accommodation.
+          </motion.p>
+        </div>
+
+        {/* Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {services.map((s, i) => (
+            <ServiceCard key={s.id} service={s} index={i} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
