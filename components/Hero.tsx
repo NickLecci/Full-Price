@@ -162,7 +162,7 @@ export default function Hero() {
       <div className="absolute inset-0" style={{
         background: "radial-gradient(ellipse 55% 70% at 15% 50%, rgba(3,164,239,0.08) 0%, transparent 65%), radial-gradient(ellipse 40% 60% at 80% 40%, rgba(3,164,239,0.05) 0%, transparent 60%)",
       }} />
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#030712] to-transparent pointer-events-none z-0" />
+      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#030712] to-transparent pointer-events-none z-0 hero-bottom-fade" />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 pt-24 pb-20 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
 

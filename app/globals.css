@@ -291,3 +291,8 @@ html.light-theme [style*="#030712"] {
 html.light-theme .results-bg-overlay {
   background: transparent !important;
 }
+
+/* Hero section bottom fade - gradient from light blue to white in light theme */
+html.light-theme .hero-bottom-fade {
+  background: linear-gradient(to top, #ffffff 0%, rgba(200, 230, 255, 0.4) 100%) !important;
+}
