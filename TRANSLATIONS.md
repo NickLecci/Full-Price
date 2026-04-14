@@ -65,14 +65,19 @@ Keys use dot notation for nested objects:
 - **HeroTitle** - Main hero section titles and CTA
 - **Navbar** - Navigation labels and Get Started button
 - **ComparisonBar** - Comparison section labels and message
+- **Hero** - Section header, description, stats labels, CTA buttons
+- **Services** - Section header, all service titles and descriptions
+- **About** - Company story, values section
+- **CTA** - Call-to-action section title, subtitle, description, button text
+- **Footer** - Service and company link labels, description text
 
 ### Components with Translation Files Ready ✅
 All 6 language JSON files have complete translations for:
-- navbar
-- hero
+- navbar (with missing keys added: process, results, getStarted)
+- hero (all hero section content including stats)
 - comparisonBar
 - services
-- about
+- about (including values array)
 - process
 - videos
 - cta
@@ -80,21 +85,22 @@ All 6 language JSON files have complete translations for:
 
 ## Remaining Work
 
-### Components Needing Translation Integration
+### Components Still Needing Translation Integration
 
-The following components should be updated to use the `useTranslations()` hook:
+The following components have translation imports added but need full integration:
 
-1. **Hero.tsx** - Main headline with "Maximum Revenue for Your"
-2. **Services.tsx** - All service titles, descriptions, and highlights
-3. **About.tsx** - Company story, values, founders section
-4. **Process.tsx** - Process steps and descriptions
-5. **Results.tsx** - Results section content
-6. **VideoCarousel.tsx** - Video titles and navigation
-7. **CTA.tsx** - Call-to-action section text
-8. **Footer.tsx** - Footer links and information
-9. **Stats.tsx** - Statistics labels
-10. **WorldMap.tsx** - Map section header
-11. **Ticker.tsx** - If it has any text content
+1. **Process.tsx** - Process steps and descriptions (import added)
+2. **Results.tsx** - Results section content (import added)
+3. **VideoCarousel.tsx** - Video titles and navigation
+4. **Stats.tsx** - Statistics labels
+5. **WorldMap.tsx** - Map section header
+6. **Ticker.tsx** - If it has any text content
+
+### For Process and Results
+The imports have been added. The next step is:
+1. Add `const { t } = useTranslations();` to the component
+2. Replace hardcoded strings with `t('process.xxx')` or `t('results.xxx')`
+3. All translation keys are already present in the message files
 
 ### How to Update a Component
 
