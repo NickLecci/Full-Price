@@ -12,9 +12,24 @@
   },
   "hero": {
     "title": "Gestión de Ingresos No Hoteleros · Desde 2017",
-    "headline": "Ingresos Máximos para Su",
+    "headline": "Ingresos Máximos para su",
     "tagline": "El socio confiable que convierte tarifas en ingresos — a escala.",
-    "cta": "Descubre Más ↓"
+    "cta": "Descubre Más ↓",
+    "chartTitle": "Crecimiento de Cartera desde 2017",
+    "propertiesCount": "5.000+ Propiedades",
+    "countriesCount": "17 países",
+    "liveIntelligence": "Inteligencia de Ingresos en Vivo",
+    "propertyTypes": "Propiedades",
+    "description": "Precios dinámicos impulsados por algoritmos propietarios. Gestionamos tarifas, optimizamos canales y aumentamos ingresos para ",
+    "description2": " — mientras se enfoca en la hospitalidad.",
+    "bookAnalysis": "Reservar Análisis Gratis",
+    "seeServices": "Ver Servicios",
+    "stats": {
+      "properties": "Propiedades",
+      "countries": "Países",
+      "revenue": "Ingresos Gestionados",
+      "occupancy": "Resultado de Ocupación"
+    }
   },
   "comparisonBar": {
     "without": "Sin Nosotros",

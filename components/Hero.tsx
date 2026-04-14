@@ -1,9 +1,10 @@
-"use client";
+'use client';
 
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
-import AnimatedText from "./AnimatedText";
-import RevealBlock from "./RevealBlock";
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { useRef, useEffect, useState } from 'react';
+import AnimatedText from './AnimatedText';
+import RevealBlock from './RevealBlock';
+import { useTranslations } from '@/lib/TranslationContext';
 
 // ─── Chart path (portfolio growth trend) ─────────────────────────────────────
 const chartPoints = [
@@ -21,15 +22,15 @@ const properties = [
 ];
 
 // ─── Fixed stats (real data only) ────────────────────────────────────────────
-const statsData = [
-  { icon: "🏡", value: "5,000+", label: "Properties" },
-  { icon: "🌍", value: "17", label: "Countries" },
-  { icon: "💰", value: "€180M+", label: "Revenue Managed" },
-  { icon: "🎯", value: "60%→88%", label: "Occupancy Result" },
+const getStatsData = (t: (key: string) => string) => [
+  { icon: "🏡", value: "5,000+", label: t('hero.stats.properties') },
+  { icon: "🌍", value: "17", label: t('hero.stats.countries') },
+  { icon: "💰", value: "€180M+", label: t('hero.stats.revenue') },
+  { icon: "🎯", value: "60%→88%", label: t('hero.stats.occupancy') },
 ];
 
 // ─── Revenue chart ────────────────────────────────────────────────────────────
-function RevenueChart() {
+function RevenueChart({ t }: { t: (key: string) => string }) {
   const ref = useRef<SVGPathElement>(null);
   const [length, setLength] = useState(0);
   const [drawn, setDrawn] = useState(false);
@@ -45,7 +46,7 @@ function RevenueChart() {
     <div className="glass rounded-2xl p-5 border border-white/7">
       <div className="flex items-center justify-between mb-3">
         <div>
-          <div className="text-xs text-[#8b949e]">Portfolio Growth Since 2017</div>
+          <div className="text-xs text-[#8b949e]">{t('hero.chartTitle')}</div>
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -53,8 +54,8 @@ function RevenueChart() {
             className="text-xl font-bold text-[#f0f6fc]"
             style={{ fontFamily: "var(--font-space)" }}
           >
-            5,000+ Properties
-            <span className="text-xs text-[#34d399] ml-2 font-semibold">17 countries</span>
+            {t('hero.propertiesCount')}
+            <span className="text-xs text-[#34d399] ml-2 font-semibold">{t('hero.countriesCount')}</span>
           </motion.div>
         </div>
         <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#34d399]/10 border border-[#34d399]/20">
@@ -144,6 +145,7 @@ function OccupancyRing({ value, label, color = "#03A4EF" }: { value: number; lab
 
 // ─── Main Hero ────────────────────────────────────────────────────────────────
 export default function Hero() {
+  const { t } = useTranslations();
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start start", "end start"] });
   const yLeft = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
@@ -176,14 +178,14 @@ export default function Hero() {
           >
             <motion.span animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.5, repeat: Infinity }}
               className="w-1.5 h-1.5 rounded-full bg-[#03A4EF]" />
-            Live Revenue Intelligence
+            {t('hero.liveIntelligence')}
           </motion.div>
 
           <div
             className="text-5xl md:text-6xl xl:text-7xl font-bold leading-[1.15] tracking-tight mb-6"
             style={{ fontFamily: "var(--font-inter)" }}
           >
-            <AnimatedText text="Maximum Revenue" mode="words" staggerDelay={0.06} className="text-[#f0f6fc]" />
+            <AnimatedText text={t('hero.headline').split(' for ')[0]} mode="words" staggerDelay={0.06} className="text-[#f0f6fc]" />
             <br />
             <AnimatedText text="for Your" mode="words" staggerDelay={0.06} containerDelay={0.3} className="text-[#f0f6fc]" />
             <span className="relative inline-block">
@@ -208,10 +210,9 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.4 }}
             className="text-base md:text-lg text-[#8b949e] leading-relaxed mb-8 max-w-lg"
           >
-            Dynamic pricing powered by proprietary algorithms. We manage rates,
-            optimize channels, and grow revenue for{" "}
-            <span className="text-[#f0f6fc]">5,000+ properties across 17 countries</span>{" "}
-            — while you focus on hospitality.
+            {t('hero.description')}
+            <span className="text-[#f0f6fc]">5,000+ properties across 17 countries</span>
+            {t('hero.description2')}
           </motion.p>
 
           <motion.div
@@ -221,11 +222,11 @@ export default function Hero() {
           >
             <a href="#contact"
               className="px-7 py-3.5 text-sm font-bold text-[#030712] bg-[#03A4EF] rounded-full hover:scale-105 hover:shadow-[0_0_40px_rgba(3,164,239,0.5)] transition-all duration-300">
-              Book Free Analysis
+              {t('hero.bookAnalysis')}
             </a>
             <a href="#services"
               className="px-7 py-3.5 text-sm font-semibold text-[#f0f6fc] rounded-full border border-white/10 hover:border-[#03A4EF]/50 hover:bg-[#03A4EF]/10 transition-all duration-300 flex items-center gap-2">
-              See Services <span className="text-[#03A4EF]">→</span>
+              {t('hero.seeServices')} <span className="text-[#03A4EF]">→</span>
             </a>
           </motion.div>
 
@@ -235,7 +236,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.7 }}
             className="glass rounded-2xl p-4 border border-white/7 grid grid-cols-2 gap-3"
           >
-            {statsData.map((s, i) => (
+            {getStatsData(t).map((s, i) => (
               <motion.div
                 key={s.label}
                 initial={{ opacity: 0, scale: 0.9 }}

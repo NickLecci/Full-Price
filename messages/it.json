@@ -14,7 +14,22 @@
     "title": "Revenue Management Non-Hotel · Dal 2017",
     "headline": "Massimizza i Ricavi del Tuo",
     "tagline": "Il partner affidabile che trasforma le tariffe in ricavi — in scala.",
-    "cta": "Scopri di Più ↓"
+    "cta": "Scopri di Più ↓",
+    "chartTitle": "Crescita del Portafoglio dal 2017",
+    "propertiesCount": "5.000+ Proprietà",
+    "countriesCount": "17 paesi",
+    "liveIntelligence": "Intelligenza Ricavi in Tempo Reale",
+    "propertyTypes": "Proprietà",
+    "description": "Prezzi dinamici gestiti da algoritmi proprietari. Gestiamo tariffe, ottimizziamo canali e aumentiamo i ricavi per ",
+    "description2": " — mentre ti concentri sull'ospitalità.",
+    "bookAnalysis": "Prenota Analisi Gratuita",
+    "seeServices": "Vedi Servizi",
+    "stats": {
+      "properties": "Proprietà",
+      "countries": "Paesi",
+      "revenue": "Ricavi Gestiti",
+      "occupancy": "Risultato Occupazione"
+    }
   },
   "comparisonBar": {
     "without": "Senza di Noi",

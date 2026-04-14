@@ -1,23 +1,25 @@
-"use client";
+'use client';
 
-import { motion } from "framer-motion";
-import Image from "next/image";
-
-const services = [
-  { label: "Revenue Plan", href: "#services" },
-  { label: "Revenue Coaching", href: "#services" },
-  { label: "Full Vision", href: "#services" },
-  { label: "Full Scaling", href: "#services" },
-];
-
-const company = [
-  { label: "About Us", href: "#about" },
-  { label: "How It Works", href: "#process" },
-  { label: "Results", href: "#results" },
-  { label: "Contact", href: "#contact" },
-];
+import { motion } from 'framer-motion';
+import Image from 'next/image';
+import { useTranslations } from '@/lib/TranslationContext';
 
 export default function Footer() {
+  const { t } = useTranslations();
+
+  const services = [
+    { label: t('services.revenuePlan.title'), href: '#services' },
+    { label: t('services.revenueCoaching.title'), href: '#services' },
+    { label: t('services.fullVision.title'), href: '#services' },
+    { label: t('services.fullScaling.title'), href: '#services' },
+  ];
+
+  const company = [
+    { label: t('about.label'), href: '#about' },
+    { label: t('process.label'), href: '#process' },
+    { label: 'Results', href: '#results' },
+    { label: 'Contact', href: '#contact' },
+  ];
   return (
     <footer className="relative border-t border-white/5 bg-[#0d1117]/50">
       <div className="max-w-7xl mx-auto px-6 py-16">
@@ -33,8 +35,7 @@ export default function Footer() {
               unoptimized
             />
             <p className="text-sm text-[#8b949e] leading-relaxed max-w-xs mb-6">
-              The trusted partner in Non-Hotel Revenue Management. Managing 4,000+
-              properties across 85 cities since 2017.
+              {t('footer.description')}
             </p>
             <div className="flex items-center gap-3">
               {["f", "in", "ig"].map((s) => (
@@ -52,7 +53,7 @@ export default function Footer() {
           {/* Services */}
           <div>
             <div className="text-xs font-semibold tracking-widest uppercase text-[#f0f6fc] mb-4">
-              Services
+              {t('footer.links')}
             </div>
             <div className="flex flex-col gap-2">
               {services.map((s) => (
@@ -70,7 +71,7 @@ export default function Footer() {
           {/* Company */}
           <div>
             <div className="text-xs font-semibold tracking-widest uppercase text-[#f0f6fc] mb-4">
-              Company
+              {t('footer.contact')}
             </div>
             <div className="flex flex-col gap-2">
               {company.map((c) => (

@@ -1,11 +1,13 @@
-"use client";
+'use client';
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import AnimatedText from "./AnimatedText";
-import RevealBlock from "./RevealBlock";
+import { motion, useInView } from 'framer-motion';
+import { useRef } from 'react';
+import AnimatedText from './AnimatedText';
+import RevealBlock from './RevealBlock';
+import { useTranslations } from '@/lib/TranslationContext';
 
 export default function CTA() {
+  const { t } = useTranslations();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-15%" });
 
@@ -49,14 +51,14 @@ export default function CTA() {
           className="inline-flex items-center gap-2 px-4 py-1.5 mb-8 rounded-full border border-[#03A4EF]/30 bg-[#03A4EF]/10 text-[#f0f6fc] text-xs font-semibold tracking-widest uppercase"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#03A4EF] animate-pulse" />
-          Free Consultation Available
+          {t('cta.label')}
         </motion.div>
 
         <RevealBlock variant="slide-up" delay={0.1} className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6" style={{ fontFamily: "var(--font-space)" }}>
-          <AnimatedText text="Ready to Stop" mode="words" staggerDelay={0.07} className="text-[#f0f6fc]" />
+          <AnimatedText text={t('cta.title')} mode="words" staggerDelay={0.07} className="text-[#f0f6fc]" />
           <br />
           <span className="gradient-text">
-            <AnimatedText text="Leaving Money Behind?" mode="words" staggerDelay={0.06} containerDelay={0.3} />
+            <AnimatedText text={t('cta.subtitle')} mode="words" staggerDelay={0.06} containerDelay={0.3} />
           </span>
         </RevealBlock>
 
@@ -66,9 +68,7 @@ export default function CTA() {
           transition={{ duration: 0.6, delay: 0.25 }}
           className="text-[#8b949e] text-lg max-w-xl mx-auto leading-relaxed mb-10"
         >
-          Book a free consultation with our team. We&apos;ll analyze your property,
-          benchmark your market, and show you exactly how much revenue you could
-          be earning.
+          {t('cta.description')}
         </motion.p>
 
         <motion.div
@@ -81,7 +81,7 @@ export default function CTA() {
             href="mailto:info@full-price.it"
             className="group relative px-10 py-4 text-base font-bold text-[#030712] bg-[#03A4EF] rounded-full transition-all duration-300 hover:scale-105 hover:shadow-[0_0_60px_rgba(3,164,239,0.6)]"
           >
-            Book Free Consultation
+            {t('cta.cta')}
           </a>
           <a
             href="tel:+390550107987"

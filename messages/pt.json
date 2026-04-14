@@ -12,9 +12,24 @@
   },
   "hero": {
     "title": "Gestão de Receita Não Hoteleira · Desde 2017",
-    "headline": "Receita Máxima para o Seu",
+    "headline": "Receita Máxima para seu",
     "tagline": "O parceiro confiável que transforma tarifas em receita — em escala.",
-    "cta": "Descubra Mais ↓"
+    "cta": "Descubra Mais ↓",
+    "chartTitle": "Crescimento do Portfólio desde 2017",
+    "propertiesCount": "5.000+ Propriedades",
+    "countriesCount": "17 países",
+    "liveIntelligence": "Inteligência de Receita Ao Vivo",
+    "propertyTypes": "Propriedades",
+    "description": "Preços dinâmicos alimentados por algoritmos proprietários. Gerenciamos tarifas, otimizamos canais e aumentamos receitas para ",
+    "description2": " — enquanto você se concentra na hospitalidade.",
+    "bookAnalysis": "Agendar Análise Grátis",
+    "seeServices": "Ver Serviços",
+    "stats": {
+      "properties": "Propriedades",
+      "countries": "Países",
+      "revenue": "Receita Gerenciada",
+      "occupancy": "Resultado de Ocupação"
+    }
   },
   "comparisonBar": {
     "without": "Sem Nós",

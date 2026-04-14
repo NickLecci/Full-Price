@@ -14,7 +14,22 @@
     "title": "Non-Hotel Revenue Management · Seit 2017",
     "headline": "Maximale Einnahmen für Ihr",
     "tagline": "Der vertrauensvolle Partner, der Tarife in Einnahmen umwandelt — im großen Maßstab.",
-    "cta": "Mehr Erfahren ↓"
+    "cta": "Mehr Erfahren ↓",
+    "chartTitle": "Portfoliowachstum seit 2017",
+    "propertiesCount": "5.000+ Eigenschaften",
+    "countriesCount": "17 Länder",
+    "liveIntelligence": "Live-Umsatzintelligenz",
+    "propertyTypes": "Eigenschaften",
+    "description": "Dynamische Preisgestaltung durch proprietäre Algorithmen. Wir verwalten Tarife, optimieren Kanäle und steigern Einnahmen für ",
+    "description2": " — während Sie sich auf Gastfreundschaft konzentrieren.",
+    "bookAnalysis": "Kostenlose Analyse Buchen",
+    "seeServices": "Dienstleistungen Ansehen",
+    "stats": {
+      "properties": "Eigenschaften",
+      "countries": "Länder",
+      "revenue": "Verwaltete Einnahmen",
+      "occupancy": "Auslastungsergebnis"
+    }
   },
   "comparisonBar": {
     "without": "Ohne uns",

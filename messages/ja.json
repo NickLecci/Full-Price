@@ -12,9 +12,24 @@
   },
   "hero": {
     "title": "非ホテル収益管理 · 2017年以来",
-    "headline": "あなたの最大収益",
+    "headline": "あなたの最大売上のために",
     "tagline": "料金を収益に変える信頼できるパートナー — 大規模で。",
-    "cta": "詳しく知る ↓"
+    "cta": "詳しく知る ↓",
+    "chartTitle": "2017年以来のポートフォリオ成長",
+    "propertiesCount": "5,000+ 件の物件",
+    "countriesCount": "17ヶ国",
+    "liveIntelligence": "ライブ収益インテリジェンス",
+    "propertyTypes": "物件",
+    "description": "独自のアルゴリズムによる動的価格設定。料金を管理し、チャネルを最適化し、",
+    "description2": "の収益を増やします。一方、おもてなしに集中できます。",
+    "bookAnalysis": "無料分析を予約",
+    "seeServices": "サービスを見る",
+    "stats": {
+      "properties": "物件",
+      "countries": "国",
+      "revenue": "管理売上",
+      "occupancy": "稼働率結果"
+    }
   },
   "comparisonBar": {
     "without": "私たちなしで",

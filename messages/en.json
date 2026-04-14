@@ -14,7 +14,22 @@
     "title": "Non-Hotel Revenue Management · Since 2017",
     "headline": "Maximum Revenue for Your",
     "tagline": "The trusted partner that turns rates into revenue — at scale.",
-    "cta": "Discover More ↓"
+    "cta": "Discover More ↓",
+    "chartTitle": "Portfolio Growth Since 2017",
+    "propertiesCount": "5,000+ Properties",
+    "countriesCount": "17 countries",
+    "liveIntelligence": "Live Revenue Intelligence",
+    "propertyTypes": "Properties",
+    "description": "Dynamic pricing powered by proprietary algorithms. We manage rates, optimize channels, and grow revenue for ",
+    "description2": " — while you focus on hospitality.",
+    "bookAnalysis": "Book Free Analysis",
+    "seeServices": "See Services",
+    "stats": {
+      "properties": "Properties",
+      "countries": "Countries",
+      "revenue": "Revenue Managed",
+      "occupancy": "Occupancy Result"
+    }
   },
   "comparisonBar": {
     "without": "Without Us",

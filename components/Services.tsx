@@ -1,63 +1,68 @@
-"use client";
+'use client';
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import Image from "next/image";
-import AnimatedText from "./AnimatedText";
-import RevealBlock from "./RevealBlock";
+import { motion, useInView } from 'framer-motion';
+import { useRef } from 'react';
+import Image from 'next/image';
+import AnimatedText from './AnimatedText';
+import RevealBlock from './RevealBlock';
+import { useTranslations } from '@/lib/TranslationContext';
 
-const services = [
+const serviceImages = [
+  "https://www.full-price.it/wp-content/uploads/2023/10/full-price-revenue-management-extralberghiero-servizio-revenue-plan-01-768x768.png",
+  "https://www.full-price.it/wp-content/uploads/2023/10/full-price-revenue-management-extralberghiero-servizio-revenue-coaching-01-768x768.png",
+  "https://www.full-price.it/wp-content/uploads/2023/10/full-price-revenue-management-extralberghiero-servizio-full-vision-01-768x768.png",
+  "https://www.full-price.it/wp-content/uploads/2023/10/full-price-revenue-management-extralberghiero-servizio-full-scaling-01-768x768.png",
+];
+
+const serviceColors = ["#03A4EF", "#38bdf8", "#0ea5e9", "#06b6d4"];
+const serviceKeys = ["revenuePlan", "revenueCoaching", "fullVision", "fullScaling"];
+
+const getServices = (t: (key: string) => string) => [
   {
     id: "01",
-    title: "Revenue Plan",
-    subtitle: "Dynamic Rate Optimization",
-    description:
-      "Fully outsourced pricing management using proprietary algorithms. We adjust your rates daily based on seasonality, local demand, and market data — so you never leave money on the table.",
-    image:
-      "https://www.full-price.it/wp-content/uploads/2023/10/full-price-revenue-management-extralberghiero-servizio-revenue-plan-01-768x768.png",
-    highlight: "60% → 88% occupancy achieved",
-    color: "#03A4EF",
+    title: t(`services.${serviceKeys[0]}.title`),
+    subtitle: t(`services.${serviceKeys[0]}.subtitle`),
+    description: t(`services.${serviceKeys[0]}.description`),
+    image: serviceImages[0],
+    highlight: t(`services.${serviceKeys[0]}.highlight`),
+    color: serviceColors[0],
   },
   {
     id: "02",
-    title: "Revenue Coaching",
-    subtitle: "Knowledge Empowerment",
-    description:
-      "Structured coaching programs that transform property managers into revenue experts. Learn pricing psychology, channel strategy, and data interpretation from industry leaders.",
-    image:
-      "https://www.full-price.it/wp-content/uploads/2023/10/full-price-revenue-management-extralberghiero-servizio-revenue-coaching-01-768x768.png",
-    highlight: "Tailored for your market",
-    color: "#38bdf8",
+    title: t(`services.${serviceKeys[1]}.title`),
+    subtitle: t(`services.${serviceKeys[1]}.subtitle`),
+    description: t(`services.${serviceKeys[1]}.description`),
+    image: serviceImages[1],
+    highlight: t(`services.${serviceKeys[1]}.highlight`),
+    color: serviceColors[1],
   },
   {
     id: "03",
-    title: "Full Vision",
-    subtitle: "5-Year Business Intelligence",
-    description:
-      "Strategic business planning with realistic KPI projections, feasibility analyses, and market benchmarking. Make every expansion decision backed by data, not guesswork.",
-    image:
-      "https://www.full-price.it/wp-content/uploads/2023/10/full-price-revenue-management-extralberghiero-servizio-full-vision-01-768x768.png",
-    highlight: "Multi-year forecasting engine",
-    color: "#0ea5e9",
+    title: t(`services.${serviceKeys[2]}.title`),
+    subtitle: t(`services.${serviceKeys[2]}.subtitle`),
+    description: t(`services.${serviceKeys[2]}.description`),
+    image: serviceImages[2],
+    highlight: t(`services.${serviceKeys[2]}.highlight`),
+    color: serviceColors[2],
   },
   {
     id: "04",
-    title: "Full Scaling",
-    subtitle: "Profitable Expansion",
-    description:
-      "Before you invest in new properties, know your numbers. Full Scaling provides profitability assessments, risk analysis, and growth roadmaps for confident, data-backed expansion.",
-    image:
-      "https://www.full-price.it/wp-content/uploads/2023/10/full-price-revenue-management-extralberghiero-servizio-full-scaling-01-768x768.png",
-    highlight: "Expand without guesswork",
-    color: "#7dd3fc",
+    title: t(`services.${serviceKeys[3]}.title`),
+    subtitle: t(`services.${serviceKeys[3]}.subtitle`),
+    description: t(`services.${serviceKeys[3]}.description`),
+    image: serviceImages[3],
+    highlight: t(`services.${serviceKeys[3]}.highlight`),
+    color: serviceColors[3],
   },
 ];
+
+type ServiceType = ReturnType<typeof getServices>[0];
 
 function ServiceCard({
   service,
   index,
 }: {
-  service: (typeof services)[0];
+  service: ServiceType;
   index: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -140,6 +145,7 @@ function ServiceCard({
 }
 
 export default function Services() {
+  const { t } = useTranslations();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-15%" });
 
@@ -159,13 +165,13 @@ export default function Services() {
             transition={{ duration: 0.5 }}
             className="inline-block text-xs font-semibold tracking-widest uppercase text-[#03A4EF] mb-4"
           >
-            What We Do
+            {t('services.label')}
           </motion.span>
           <RevealBlock variant="slide-up" delay={0.1} className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#f0f6fc] leading-tight" style={{ fontFamily: "var(--font-space)" }}>
-            <AnimatedText text="Revenue Intelligence" mode="words" staggerDelay={0.07} />
+            <AnimatedText text={t('services.title')} mode="words" staggerDelay={0.07} />
             <br />
             <span className="gradient-text">
-              <AnimatedText text="Tailored to Your Property" mode="words" staggerDelay={0.06} containerDelay={0.25} />
+              <AnimatedText text={t('services.subtitle')} mode="words" staggerDelay={0.06} containerDelay={0.25} />
             </span>
           </RevealBlock>
           <motion.p
@@ -181,7 +187,7 @@ export default function Services() {
 
         {/* Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {services.map((s, i) => (
+          {getServices(t).map((s, i) => (
             <ServiceCard key={s.id} service={s} index={i} />
           ))}
         </div>
