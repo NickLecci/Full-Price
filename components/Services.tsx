@@ -114,7 +114,7 @@ function ServiceCard({
 
         {/* Highlight pill */}
         <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#03A4EF]/10 text-[#03A4EF] text-xs font-semibold">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#03A4EF]/10 text-[#f0f6fc] text-xs font-semibold">
             <span className="w-1 h-1 rounded-full bg-[#03A4EF]" />
             {service.highlight}
           </span>

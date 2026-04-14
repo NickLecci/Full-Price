@@ -89,7 +89,7 @@ export default function HeroTitle() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 mb-8 rounded-full border border-[#03A4EF]/30 bg-[#03A4EF]/10 text-[#03A4EF] text-xs font-semibold tracking-widest uppercase"
+          className="inline-flex items-center gap-2 px-4 py-1.5 mb-8 rounded-full border border-[#03A4EF]/30 bg-[#03A4EF]/10 text-[#f0f6fc] text-xs font-semibold tracking-widest uppercase"
         >
           <motion.span
             animate={{ opacity: [1, 0.3, 1] }}

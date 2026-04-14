@@ -59,7 +59,7 @@ export default function Results() {
             className="text-4xl md:text-5xl font-bold text-[#f0f6fc] leading-tight"
             style={{ fontFamily: "var(--font-space)" }}
           >
-            Real Numbers,
+            Real Numbers
             <br />
             <span className="gradient-text">Real Properties</span>
           </motion.h2>
