@@ -1,0 +1,131 @@
+{
+  "navbar": {
+    "logo": "Full Price",
+    "dashboard": "Panel de Control",
+    "services": "Servicios",
+    "about": "Sobre Nosotros",
+    "process": "Proceso",
+    "contact": "Contacto",
+    "language": "Idioma"
+  },
+  "hero": {
+    "title": "Gestión de Ingresos No Hoteleros · Desde 2017",
+    "headline": "Ingresos Máximos para Su",
+    "tagline": "El socio confiable que convierte tarifas en ingresos — a escala.",
+    "cta": "Descubre Más ↓"
+  },
+  "comparisonBar": {
+    "without": "Sin Nosotros",
+    "with": "Con Nosotros",
+    "message": "Aumentamos Sus Ganancias"
+  },
+  "services": {
+    "label": "Qué Hacemos",
+    "title": "Inteligencia de Ingresos",
+    "subtitle": "Adaptado a Su Propiedad",
+    "description": "Cuatro servicios especializados — una misión: crecimiento sostenible y rentable para su alojamiento no hotelero.",
+    "revenuePlan": {
+      "title": "Plan de Ingresos",
+      "subtitle": "Optimización Dinámica de Tarifas",
+      "description": "Gestión de precios completamente externalizada utilizando algoritmos propietarios. Ajustamos sus tarifas diariamente según estacionalidad, demanda local y datos del mercado — para que nunca deje dinero sobre la mesa.",
+      "highlight": "Ocupación del 60% → 88% lograda"
+    },
+    "revenueCoaching": {
+      "title": "Capacitación en Ingresos",
+      "subtitle": "Empoderamiento del Conocimiento",
+      "description": "Programas de capacitación estructurados que transforman gerentes de propiedades en expertos en ingresos. Aprenda psicología de precios, estrategia de canales e interpretación de datos de líderes de la industria.",
+      "highlight": "Adaptado para su mercado"
+    },
+    "fullVision": {
+      "title": "Full Vision",
+      "subtitle": "Inteligencia Empresarial de 5 Años",
+      "description": "Planificación estratégica con proyecciones realistas de KPI, análisis de viabilidad y comparación de mercado. Tome cada decisión de expansión respaldada por datos, no por conjeturas.",
+      "highlight": "Motor de pronóstico multianual"
+    },
+    "fullScaling": {
+      "title": "Full Scaling",
+      "subtitle": "Expansión Rentable",
+      "description": "Antes de invertir en nuevas propiedades, conozca sus números. Full Scaling proporciona evaluaciones de rentabilidad, análisis de riesgos y hojas de ruta de crecimiento para una expansión segura y basada en datos.",
+      "highlight": "Expanda sin conjeturas"
+    }
+  },
+  "about": {
+    "label": "Por Qué Full Price",
+    "title": "Nuestro Éxito",
+    "subtitle": "Depende del Suyo",
+    "intro": "Desde 2017, Full Price ha sido el socio confiable para gerentes de alojamientos no hoteleros en todo el mundo. Con sede en Florencia, nuestro equipo de gerentes de ingresos, analistas de datos e ingenieros de software ha construido una plataforma que combina tecnología propietaria con experiencia humana.",
+    "commitment": "Nunca nos detenemos porque nunca dejamos de preocuparnos por sus ingresos. Cada ajuste de tarifa, cada análisis de mercado, cada estrategia está diseñada con un objetivo: su crecimiento sostenible.",
+    "founders": "Marco, Antonio y Roberto",
+    "foundersRole": "Fundadores — Combinados 30+ años en ingresos hoteleros",
+    "values": [
+      {"label": "Confiabilidad", "desc": "Asociaciones WIN-WIN, siempre alineadas con sus objetivos"},
+      {"label": "Eficiencia", "desc": "Implementación rápida de estrategia utilizando datos de mercado en vivo"},
+      {"label": "Experiencia", "desc": "Mejores prácticas continuamente actualizadas para cada mercado"},
+      {"label": "Personalización", "desc": "Cada estrategia construida alrededor de su propiedad específica"},
+      {"label": "Innovación", "desc": "Software propietario integrado con principales sistemas PMS"},
+      {"label": "Flexibilidad", "desc": "Respuesta rápida a cambios del mercado, escalable para el crecimiento"}
+    ],
+    "location": "Florencia, Italia",
+    "locationDesc": "Operaciones globales desde nuestra ciudad de origen"
+  },
+  "process": {
+    "label": "Cómo Funciona",
+    "title": "Del Primer Análisis",
+    "subtitle": "Al Crecimiento Duradero",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Análisis de Mercado",
+        "description": "Analizamos su propiedad, dinámicas del mercado local, competidores, patrones de estacionalidad y datos históricos. Esta auditoría completa toma ~1 mes y forma la base de su estrategia.",
+        "details": ["Comparación competitiva", "Pronóstico de demanda", "Mapeo estacional", "Auditoría de canales"]
+      },
+      {
+        "number": "02",
+        "title": "Diseño de Estrategia",
+        "description": "Nuestros gerentes de ingresos crean una estrategia de precios personalizada utilizando nuestros algoritmos propietarios. Cada tarifa, cada canal, cada política — optimizada para su tipo de propiedad y mercado específico.",
+        "details": ["Matriz de tarifas dinámicas", "Estrategia de mix de canales", "Optimización OTA", "Reglas de estancia mínima"]
+      },
+      {
+        "number": "03",
+        "title": "Optimización en Vivo",
+        "description": "Asumimos la gestión diaria de tarifas. Nuestro equipo monitorea cambios del mercado en tiempo real y ajusta precios continuamente, manteniendo su propiedad por delante de la competencia — cada día.",
+        "details": ["Actualizaciones diarias de tarifas", "Aumentos basados en eventos", "Yield de último minuto", "Reportes de desempeño"]
+      },
+      {
+        "number": "04",
+        "title": "Crecimiento Sostenible",
+        "description": "Con crecimiento estable de ingresos, identificamos oportunidades de expansión. Desde nuevas propiedades hasta nuevos mercados — escale con confianza, respaldado por datos, no por suposiciones.",
+        "details": ["Pronóstico de crecimiento", "Análisis de expansión", "Seguimiento de KPI", "Revisiones trimestrales"]
+      }
+    ]
+  },
+  "videos": {
+    "label": "Aprenda de los Expertos",
+    "title": "Full Price Insights & Estrategias",
+    "description": "Vea nuestros últimos videos sobre gestión de ingresos, estrategias de precios e información del mercado.",
+    "previous": "← Anterior",
+    "next": "Siguiente →",
+    "titles": ["Estrategias de Gestión de Ingresos", "Análisis de Mercado y Tendencias", "Guía de Optimización de Precios", "Casos de Estudio de Full Price"]
+  },
+  "cta": {
+    "label": "Consulta Gratuita Disponible",
+    "title": "¿Listo para Dejar",
+    "subtitle": "de Dejar Dinero sobre la Mesa?",
+    "description": "Reserve una consulta gratuita con nuestro equipo. Analizaremos su propiedad, compararemos su mercado y le mostraremos exactamente cuántos ingresos podría ganar.",
+    "cta": "Reservar Consulta Gratuita",
+    "phone": "Teléfono",
+    "email": "Correo Electrónico",
+    "whatsapp": "WhatsApp Disponible",
+    "address": "Via Maria Malibran 67, Florencia, Italia"
+  },
+  "footer": {
+    "description": "Socio de gestión de ingresos para alojamientos no hoteleros.",
+    "followUs": "Síguenos",
+    "contact": "Contacto",
+    "links": "Enlaces",
+    "email": "info@full-price.it",
+    "phone": "+39 055 0107987",
+    "location": "Via Maria Malibran 67, Florencia, Italia",
+    "copyright": "© 2025 Full Price. Todos los derechos reservados."
+  }
+}

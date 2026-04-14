@@ -1,0 +1,131 @@
+{
+  "navbar": {
+    "logo": "Full Price",
+    "dashboard": "Dashboard",
+    "services": "Servizi",
+    "about": "Chi Siamo",
+    "process": "Processo",
+    "contact": "Contatti",
+    "language": "Lingua"
+  },
+  "hero": {
+    "title": "Revenue Management Non-Hotel · Dal 2017",
+    "headline": "Massimizza i Ricavi del Tuo",
+    "tagline": "Il partner affidabile che trasforma le tariffe in ricavi — in scala.",
+    "cta": "Scopri di Più ↓"
+  },
+  "comparisonBar": {
+    "without": "Senza di Noi",
+    "with": "Con Noi",
+    "message": "Aumentiamo i Tuoi Profitti"
+  },
+  "services": {
+    "label": "Cosa Facciamo",
+    "title": "Intelligence per i Ricavi",
+    "subtitle": "Personalizzato per la Tua Proprietà",
+    "description": "Quattro servizi specializzati — un'unica missione: crescita sostenibile e redditizia per la tua struttura extra-alberghiera.",
+    "revenuePlan": {
+      "title": "Revenue Plan",
+      "subtitle": "Ottimizzazione Dinamica delle Tariffe",
+      "description": "Gestione dei prezzi completamente esternalizzata utilizzando algoritmi proprietari. Adattiamo le tue tariffe quotidianamente in base alla stagionalità, alla domanda locale e ai dati di mercato — così non lasci mai soldi sul tavolo.",
+      "highlight": "Occupazione dal 60% all'88% raggiunta"
+    },
+    "revenueCoaching": {
+      "title": "Revenue Coaching",
+      "subtitle": "Potenziamento delle Conoscenze",
+      "description": "Programmi di coaching strutturati che trasformano i manager di proprietà in esperti di revenue. Impara la psicologia dei prezzi, la strategia dei canali e l'interpretazione dei dati dai leader del settore.",
+      "highlight": "Personalizzato per il tuo mercato"
+    },
+    "fullVision": {
+      "title": "Full Vision",
+      "subtitle": "Business Intelligence su 5 Anni",
+      "description": "Pianificazione strategica con proiezioni KPI realistiche, analisi di fattibilità e benchmarking di mercato. Prendi ogni decisione di espansione basata sui dati, non su supposizioni.",
+      "highlight": "Motore di previsione multi-anno"
+    },
+    "fullScaling": {
+      "title": "Full Scaling",
+      "subtitle": "Espansione Redditizia",
+      "description": "Prima di investire in nuove proprietà, conosci i tuoi numeri. Full Scaling fornisce valutazioni di redditività, analisi dei rischi e roadmap di crescita per un'espansione consapevole e basata sui dati.",
+      "highlight": "Espandi senza supposizioni"
+    }
+  },
+  "about": {
+    "label": "Perché Full Price",
+    "title": "Il Nostro Successo",
+    "subtitle": "Dipende dal Tuo",
+    "intro": "Dal 2017, Full Price è il partner affidabile per i manager di strutture extra-alberghiere in tutto il mondo. Basati a Firenze, il nostro team di revenue manager, analisti di dati e ingegneri software ha costruito una piattaforma che combina tecnologia proprietaria con competenza umana.",
+    "commitment": "Non ci fermiamo mai perché non smettiamo mai di preoccuparci dei tuoi ricavi. Ogni adeguamento di tariffa, ogni analisi di mercato, ogni strategia è progettata con un obiettivo: la tua crescita sostenibile.",
+    "founders": "Marco, Antonio e Roberto",
+    "foundersRole": "Fondatori — 30+ anni combinati nel revenue ospedaliero",
+    "values": [
+      {"label": "Affidabilità", "desc": "Partnership WIN-WIN, sempre allineate con i tuoi obiettivi"},
+      {"label": "Efficienza", "desc": "Implementazione rapida della strategia utilizzando dati di mercato in tempo reale"},
+      {"label": "Competenza", "desc": "Best practice continuamente aggiornate per ogni mercato"},
+      {"label": "Personalizzazione", "desc": "Ogni strategia costruita intorno alla tua proprietà specifica"},
+      {"label": "Innovazione", "desc": "Software proprietario integrato con i principali sistemi PMS"},
+      {"label": "Flessibilità", "desc": "Risposta rapida ai cambiamenti di mercato, scalabile per la crescita"}
+    ],
+    "location": "Firenze, Italia",
+    "locationDesc": "Operazioni globali dalla nostra città d'origine"
+  },
+  "process": {
+    "label": "Come Funziona",
+    "title": "Dalla Prima Analisi",
+    "subtitle": "Alla Crescita Duratura",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Analisi di Mercato",
+        "description": "Analizziamo la tua proprietà, la dinamica del mercato locale, i competitor, i pattern di stagionalità e i dati storici. Questo audit completo richiede circa 1 mese e forma la base della tua strategia.",
+        "details": ["Benchmarking competitor", "Previsione della domanda", "Mappatura stagionale", "Audit dei canali"]
+      },
+      {
+        "number": "02",
+        "title": "Design della Strategia",
+        "description": "I nostri revenue manager creano una strategia di prezzo personalizzata utilizzando i nostri algoritmi proprietari. Ogni tariffa, ogni canale, ogni politica — ottimizzata per il tuo tipo di proprietà e mercato specifico.",
+        "details": ["Matrice di tariffe dinamiche", "Strategia mix canali", "Ottimizzazione OTA", "Regole di permanenza minima"]
+      },
+      {
+        "number": "03",
+        "title": "Ottimizzazione in Tempo Reale",
+        "description": "Gestiamo la gestione delle tariffe quotidiane. Il nostro team monitora i cambiamenti del mercato in tempo reale e adegua continuamente i prezzi, mantenendo la tua proprietà sempre avanti — ogni singolo giorno.",
+        "details": ["Aggiornamenti tariffe giornalieri", "Aumenti basati su eventi", "Yield last-minute", "Rapporto prestazioni"]
+      },
+      {
+        "number": "04",
+        "title": "Crescita Sostenibile",
+        "description": "Con una crescita dei ricavi stabile, identifichiamo opportunità di espansione. Da nuove proprietà a nuovi mercati — scala con fiducia, supportato dai dati, non da supposizioni.",
+        "details": ["Previsione di crescita", "Analisi di espansione", "Tracciamento KPI", "Revisioni trimestrali"]
+      }
+    ]
+  },
+  "videos": {
+    "label": "Impara dagli Esperti",
+    "title": "Full Price Insights & Strategie",
+    "description": "Guarda i nostri ultimi video su revenue management, strategie di pricing e market insights.",
+    "previous": "← Precedente",
+    "next": "Successivo →",
+    "titles": ["Strategie di Revenue Management", "Analisi di Mercato e Trend", "Guida all'Ottimizzazione dei Prezzi", "Full Price Case Studies"]
+  },
+  "cta": {
+    "label": "Consulenza Gratuita Disponibile",
+    "title": "Pronto a Smettere",
+    "subtitle": "di Lasciare Soldi sul Tavolo?",
+    "description": "Prenota una consulenza gratuita con il nostro team. Analizzeremo la tua proprietà, benchmarkizzeremo il tuo mercato e ti mostreremo esattamente quanto ricavo potresti guadagnare.",
+    "cta": "Prenota Consulenza Gratuita",
+    "phone": "Telefono",
+    "email": "Email",
+    "whatsapp": "WhatsApp Disponibile",
+    "address": "Via Maria Malibran 67, Firenze, Italia"
+  },
+  "footer": {
+    "description": "Partner di revenue management per strutture extra-alberghiere.",
+    "followUs": "Seguici",
+    "contact": "Contatti",
+    "links": "Link",
+    "email": "info@full-price.it",
+    "phone": "+39 055 0107987",
+    "location": "Via Maria Malibran 67, Firenze, Italia",
+    "copyright": "© 2025 Full Price. Tutti i diritti riservati."
+  }
+}

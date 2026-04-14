@@ -1,0 +1,131 @@
+{
+  "navbar": {
+    "logo": "Full Price",
+    "dashboard": "Painel de Controle",
+    "services": "Serviços",
+    "about": "Sobre Nós",
+    "process": "Processo",
+    "contact": "Contato",
+    "language": "Idioma"
+  },
+  "hero": {
+    "title": "Gestão de Receita Não Hoteleira · Desde 2017",
+    "headline": "Receita Máxima para o Seu",
+    "tagline": "O parceiro confiável que transforma tarifas em receita — em escala.",
+    "cta": "Descubra Mais ↓"
+  },
+  "comparisonBar": {
+    "without": "Sem Nós",
+    "with": "Com Nós",
+    "message": "Aumentamos Seus Lucros"
+  },
+  "services": {
+    "label": "O Que Fazemos",
+    "title": "Inteligência de Receita",
+    "subtitle": "Personalizado para Sua Propriedade",
+    "description": "Quatro serviços especializados — uma missão: crescimento sustentável e lucrativo para sua acomodação não hoteleira.",
+    "revenuePlan": {
+      "title": "Plano de Receita",
+      "subtitle": "Otimização Dinâmica de Tarifas",
+      "description": "Gestão de preços totalmente terceirizada usando algoritmos proprietários. Ajustamos suas tarifas diariamente com base na sazonalidade, demanda local e dados de mercado — para que você nunca deixe dinheiro sobre a mesa.",
+      "highlight": "Ocupação de 60% → 88% alcançada"
+    },
+    "revenueCoaching": {
+      "title": "Consultoria de Receita",
+      "subtitle": "Empoderamento do Conhecimento",
+      "description": "Programas de consultoria estruturados que transformam gerentes de propriedades em especialistas em receita. Aprenda psicologia de preços, estratégia de canais e interpretação de dados com líderes do setor.",
+      "highlight": "Personalizado para seu mercado"
+    },
+    "fullVision": {
+      "title": "Full Vision",
+      "subtitle": "Inteligência Comercial de 5 Anos",
+      "description": "Planejamento estratégico de negócios com projeções realistas de KPI, análises de viabilidade e benchmarking de mercado. Tome todas as decisões de expansão respaldadas por dados, não por suposição.",
+      "highlight": "Mecanismo de previsão multianual"
+    },
+    "fullScaling": {
+      "title": "Full Scaling",
+      "subtitle": "Expansão Lucrativa",
+      "description": "Antes de investir em novas propriedades, conheça seus números. Full Scaling fornece avaliações de lucratividade, análise de risco e roteiros de crescimento para expansão confiante e baseada em dados.",
+      "highlight": "Expanda sem suposição"
+    }
+  },
+  "about": {
+    "label": "Por Que Full Price",
+    "title": "Nosso Sucesso",
+    "subtitle": "Depende do Seu",
+    "intro": "Desde 2017, Full Price é o parceiro confiável para gerentes de acomodações não hoteleiras em todo o mundo. Sediada em Florença, nossa equipe de gerentes de receita, analistas de dados e engenheiros de software construiu uma plataforma que combina tecnologia proprietária com experiência humana.",
+    "commitment": "Nunca paramos porque nunca deixamos de nos importar com sua receita. Cada ajuste de tarifa, cada análise de mercado, cada estratégia é projetada com um objetivo: seu crescimento sustentável.",
+    "founders": "Marco, Antonio e Roberto",
+    "foundersRole": "Fundadores — Combinados 30+ anos em receita hoteleira",
+    "values": [
+      {"label": "Confiabilidade", "desc": "Parcerias WIN-WIN, sempre alinhadas com seus objetivos"},
+      {"label": "Eficiência", "desc": "Implementação rápida de estratégia usando dados de mercado em tempo real"},
+      {"label": "Experiência", "desc": "Melhores práticas continuamente atualizadas para cada mercado"},
+      {"label": "Personalização", "desc": "Cada estratégia construída em torno de sua propriedade específica"},
+      {"label": "Inovação", "desc": "Software proprietário integrado com principais sistemas PMS"},
+      {"label": "Flexibilidade", "desc": "Resposta rápida a mudanças do mercado, escalável para crescimento"}
+    ],
+    "location": "Florença, Itália",
+    "locationDesc": "Operações globais de nossa cidade natal"
+  },
+  "process": {
+    "label": "Como Funciona",
+    "title": "Da Primeira Análise",
+    "subtitle": "Para Crescimento Duradouro",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Análise de Mercado",
+        "description": "Analisamos sua propriedade, dinâmica do mercado local, concorrentes, padrões de sazonalidade e dados históricos. Esta auditoria abrangente leva ~1 mês e forma a base de sua estratégia.",
+        "details": ["Benchmarking competitivo", "Previsão de demanda", "Mapeamento sazonal", "Auditoria de canais"]
+      },
+      {
+        "number": "02",
+        "title": "Design de Estratégia",
+        "description": "Nossos gerentes de receita criam uma estratégia de preços personalizada usando nossos algoritmos proprietários. Cada tarifa, cada canal, cada política — otimizada para seu tipo de propriedade e mercado específico.",
+        "details": ["Matriz dinâmica de tarifas", "Estratégia de mix de canais", "Otimização OTA", "Regras de permanência mínima"]
+      },
+      {
+        "number": "03",
+        "title": "Otimização em Tempo Real",
+        "description": "Assumimos a gestão diária de tarifas. Nossa equipe monitora mudanças de mercado em tempo real e ajusta preços continuamente, mantendo sua propriedade à frente — todos os dias.",
+        "details": ["Atualizações diárias de tarifas", "Aumentos baseados em eventos", "Yield de última hora", "Relatórios de desempenho"]
+      },
+      {
+        "number": "04",
+        "title": "Crescimento Sustentável",
+        "description": "Com crescimento estável de receita, identificamos oportunidades de expansão. De novas propriedades a novos mercados — dimensione com confiança, respaldado por dados, não por suposição.",
+        "details": ["Previsão de crescimento", "Análise de expansão", "Rastreamento de KPI", "Revisões trimestrais"]
+      }
+    ]
+  },
+  "videos": {
+    "label": "Aprenda com os Especialistas",
+    "title": "Full Price Insights & Estratégias",
+    "description": "Assista aos nossos últimos vídeos sobre gestão de receita, estratégias de preços e insights de mercado.",
+    "previous": "← Anterior",
+    "next": "Próximo →",
+    "titles": ["Estratégias de Gestão de Receita", "Análise de Mercado e Tendências", "Guia de Otimização de Preços", "Estudos de Caso Full Price"]
+  },
+  "cta": {
+    "label": "Consulta Gratuita Disponível",
+    "title": "Pronto para Parar",
+    "subtitle": "de Deixar Dinheiro na Mesa?",
+    "description": "Reserve uma consulta gratuita com nossa equipe. Analisaremos sua propriedade, compararemos seu mercado e mostraremos exatamente quanto receita você poderia estar ganhando.",
+    "cta": "Agendar Consulta Gratuita",
+    "phone": "Telefone",
+    "email": "Email",
+    "whatsapp": "WhatsApp Disponível",
+    "address": "Via Maria Malibran 67, Florença, Itália"
+  },
+  "footer": {
+    "description": "Parceiro de gestão de receita para acomodações não hoteleiras.",
+    "followUs": "Siga-nos",
+    "contact": "Contato",
+    "links": "Links",
+    "email": "info@full-price.it",
+    "phone": "+39 055 0107987",
+    "location": "Via Maria Malibran 67, Florença, Itália",
+    "copyright": "© 2025 Full Price. Todos os direitos reservados."
+  }
+}

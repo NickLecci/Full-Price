@@ -1,0 +1,154 @@
+{
+  "navbar": {
+    "logo": "Full Price",
+    "dashboard": "Dashboard",
+    "services": "Services",
+    "about": "About",
+    "process": "Process",
+    "contact": "Contact",
+    "language": "Language"
+  },
+  "hero": {
+    "title": "Non-Hotel Revenue Management · Since 2017",
+    "headline": "Maximum Revenue for Your",
+    "tagline": "The trusted partner that turns rates into revenue — at scale.",
+    "cta": "Discover More ↓"
+  },
+  "comparisonBar": {
+    "without": "Without Us",
+    "with": "With Us",
+    "message": "We Boost Your Profits"
+  },
+  "services": {
+    "label": "What We Do",
+    "title": "Revenue Intelligence",
+    "subtitle": "Tailored to Your Property",
+    "description": "Four specialized services — one mission: sustainable, profitable growth for your non-hotel accommodation.",
+    "revenuePlan": {
+      "title": "Revenue Plan",
+      "subtitle": "Dynamic Rate Optimization",
+      "description": "Fully outsourced pricing management using proprietary algorithms. We adjust your rates daily based on seasonality, local demand, and market data — so you never leave money on the table.",
+      "highlight": "60% → 88% occupancy achieved"
+    },
+    "revenueCoaching": {
+      "title": "Revenue Coaching",
+      "subtitle": "Knowledge Empowerment",
+      "description": "Structured coaching programs that transform property managers into revenue experts. Learn pricing psychology, channel strategy, and data interpretation from industry leaders.",
+      "highlight": "Tailored for your market"
+    },
+    "fullVision": {
+      "title": "Full Vision",
+      "subtitle": "5-Year Business Intelligence",
+      "description": "Strategic business planning with realistic KPI projections, feasibility analyses, and market benchmarking. Make every expansion decision backed by data, not guesswork.",
+      "highlight": "Multi-year forecasting engine"
+    },
+    "fullScaling": {
+      "title": "Full Scaling",
+      "subtitle": "Profitable Expansion",
+      "description": "Before you invest in new properties, know your numbers. Full Scaling provides profitability assessments, risk analysis, and growth roadmaps for confident, data-backed expansion.",
+      "highlight": "Expand without guesswork"
+    }
+  },
+  "about": {
+    "label": "Why Full Price",
+    "title": "Our Success",
+    "subtitle": "Depends on Yours",
+    "intro": "Since 2017, Full Price has been the trusted partner for non-hotel accommodation managers across the globe. Based in Florence, our team of revenue managers, data analysts, and software engineers has built a platform that combines proprietary technology with human expertise.",
+    "commitment": "We never stop because we never stop caring about your revenue. Every rate adjustment, every market analysis, every strategy is designed with one goal: your sustainable growth.",
+    "founders": "Marco, Antonio & Roberto",
+    "foundersRole": "Founders — Combined 30+ years in hospitality revenue",
+    "values": [
+      {
+        "label": "Reliability",
+        "desc": "WIN-WIN partnerships, always aligned with your goals"
+      },
+      {
+        "label": "Efficiency",
+        "desc": "Rapid strategy implementation using live market data"
+      },
+      {
+        "label": "Expertise",
+        "desc": "Best practices continuously updated for every market"
+      },
+      {
+        "label": "Personalization",
+        "desc": "Every strategy built around your specific property"
+      },
+      {
+        "label": "Innovation",
+        "desc": "Proprietary software integrated with major PMS systems"
+      },
+      {
+        "label": "Flexibility",
+        "desc": "Rapid response to market shifts, scalable for growth"
+      }
+    ],
+    "location": "Florence, Italy",
+    "locationDesc": "Global operations from our home city"
+  },
+  "process": {
+    "label": "How It Works",
+    "title": "From First Analysis",
+    "subtitle": "To Lasting Growth",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Market Analysis",
+        "description": "We analyze your property, local market dynamics, competitors, seasonality patterns, and historical data. This comprehensive audit takes ~1 month and forms the foundation of your strategy.",
+        "details": ["Competitor benchmarking", "Demand forecasting", "Seasonal mapping", "Channel audit"]
+      },
+      {
+        "number": "02",
+        "title": "Strategy Design",
+        "description": "Our revenue managers craft a bespoke pricing strategy using our proprietary algorithms. Every rate, every channel, every policy — optimized for your specific property type and market.",
+        "details": ["Dynamic rate matrix", "Channel mix strategy", "OTA optimization", "Minimum stay rules"]
+      },
+      {
+        "number": "03",
+        "title": "Live Optimization",
+        "description": "We take over daily rate management. Our team monitors market changes in real time and adjusts pricing continuously, keeping your property ahead of the curve — every single day.",
+        "details": ["Daily rate updates", "Event-based surges", "Last-minute yield", "Performance reporting"]
+      },
+      {
+        "number": "04",
+        "title": "Sustainable Growth",
+        "description": "With stable revenue growth, we identify expansion opportunities. From new properties to new markets — you scale with confidence, backed by data, not assumptions.",
+        "details": ["Growth forecasting", "Expansion analysis", "KPI tracking", "Quarterly reviews"]
+      }
+    ]
+  },
+  "videos": {
+    "label": "Learn From The Experts",
+    "title": "Full Price Insights & Strategies",
+    "description": "Watch our latest videos on revenue management, pricing strategies, and market insights.",
+    "previous": "← Previous",
+    "next": "Next →",
+    "titles": [
+      "Revenue Management Strategies",
+      "Market Analysis & Trends",
+      "Pricing Optimization Guide",
+      "Full Price Case Studies"
+    ]
+  },
+  "cta": {
+    "label": "Free Consultation Available",
+    "title": "Ready to Stop",
+    "subtitle": "Leaving Money Behind?",
+    "description": "Book a free consultation with our team. We'll analyze your property, benchmark your market, and show you exactly how much revenue you could be earning.",
+    "cta": "Book Free Consultation",
+    "phone": "Phone",
+    "email": "Email",
+    "whatsapp": "WhatsApp Available",
+    "address": "Via Maria Malibran 67, Florence, Italy"
+  },
+  "footer": {
+    "description": "Revenue management partner for non-hotel accommodations.",
+    "followUs": "Follow Us",
+    "contact": "Contact",
+    "links": "Links",
+    "email": "info@full-price.it",
+    "phone": "+39 055 0107987",
+    "location": "Via Maria Malibran 67, Florence, Italy",
+    "copyright": "© 2025 Full Price. All rights reserved."
+  }
+}
