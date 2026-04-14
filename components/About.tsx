@@ -2,6 +2,8 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import AnimatedText from "./AnimatedText";
+import RevealBlock from "./RevealBlock";
 import Image from "next/image";
 
 const values = [
@@ -37,17 +39,13 @@ export default function About() {
               Why Full Price
             </motion.span>
 
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl md:text-5xl font-bold text-[#f0f6fc] leading-tight mb-6"
-              style={{ fontFamily: "var(--font-space)" }}
-            >
-              Our Success
+            <RevealBlock variant="slide-left" delay={0.1} className="text-4xl md:text-5xl font-bold text-[#f0f6fc] leading-tight mb-6" style={{ fontFamily: "var(--font-space)" }}>
+              <AnimatedText text="Our Success" mode="words" staggerDelay={0.07} />
               <br />
-              <span className="gradient-text shiny">Depends on Yours</span>
-            </motion.h2>
+              <span className="gradient-text shiny">
+                <AnimatedText text="Depends on Yours" mode="words" staggerDelay={0.06} containerDelay={0.25} />
+              </span>
+            </RevealBlock>
 
             <motion.p
               initial={{ opacity: 0, y: 15 }}

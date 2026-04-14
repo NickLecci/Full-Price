@@ -2,6 +2,8 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import AnimatedText from "./AnimatedText";
+import RevealBlock from "./RevealBlock";
 
 const steps = [
   {
@@ -60,17 +62,13 @@ export default function Process() {
           >
             How It Works
           </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="text-4xl md:text-5xl font-bold text-[#f0f6fc] leading-tight"
-            style={{ fontFamily: "var(--font-space)" }}
-          >
-            From First Analysis
+          <RevealBlock variant="slide-up" delay={0.1} className="text-4xl md:text-5xl font-bold text-[#f0f6fc] leading-tight" style={{ fontFamily: "var(--font-space)" }}>
+            <AnimatedText text="From First Analysis" mode="words" staggerDelay={0.07} />
             <br />
-            <span className="gradient-text">To Lasting Growth</span>
-          </motion.h2>
+            <span className="gradient-text">
+              <AnimatedText text="To Lasting Growth" mode="words" staggerDelay={0.06} containerDelay={0.25} />
+            </span>
+          </RevealBlock>
         </div>
 
         {/* Steps */}

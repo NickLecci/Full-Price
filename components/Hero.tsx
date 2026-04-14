@@ -2,6 +2,8 @@
 
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
+import AnimatedText from "./AnimatedText";
+import RevealBlock from "./RevealBlock";
 
 // ─── Chart path (portfolio growth trend) ─────────────────────────────────────
 const chartPoints = [
@@ -177,15 +179,13 @@ export default function Hero() {
             Live Revenue Intelligence
           </motion.div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          <div
             className="text-5xl md:text-6xl xl:text-7xl font-bold leading-[1.15] tracking-tight mb-6"
             style={{ fontFamily: "var(--font-inter)" }}
           >
-            <span className="text-[#f0f6fc]">Maximum Revenue</span>
+            <AnimatedText text="Maximum Revenue" mode="words" staggerDelay={0.06} className="text-[#f0f6fc]" />
             <br />
-            <span className="text-[#f0f6fc]">for Your </span>
+            <AnimatedText text="for Your" mode="words" staggerDelay={0.06} containerDelay={0.3} className="text-[#f0f6fc]" />
             <span className="relative inline-block">
               <span className="invisible select-none" aria-hidden>Agritourisms</span>
               <AnimatePresence mode="wait">
@@ -201,7 +201,7 @@ export default function Hero() {
                 </motion.span>
               </AnimatePresence>
             </span>
-          </motion.h2>
+          </div>
 
           <motion.p
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}

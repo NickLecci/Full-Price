@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import DustEffect from "./DustEffect";
+import AnimatedText from "./AnimatedText";
 
 // Multiple chart lines — different property growth trajectories
 const lines = [
@@ -117,20 +118,10 @@ export default function HeroTitle() {
             }}
           />
 
-          {/* Text descending from top */}
-          <motion.h1
-            initial={{ y: -120, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[clamp(4rem,14vw,12rem)] font-black leading-none tracking-tight text-[#f0f6fc] select-none relative z-10"
-            style={{
-              fontFamily: "var(--font-space)",
-              letterSpacing: "-0.03em",
-              filter: "drop-shadow(0 0 40px rgba(3,164,239,0.6))",
-            }}
-          >
-            FULL PRICE
-          </motion.h1>
+          {/* Animated text for FULL PRICE */}
+          <div className="text-[clamp(4rem,14vw,12rem)] font-black leading-none tracking-tight text-[#f0f6fc] select-none relative z-10" style={{ fontFamily: "var(--font-space)", letterSpacing: "-0.03em", filter: "drop-shadow(0 0 40px rgba(3,164,239,0.6))" }}>
+            <AnimatedText text="FULL PRICE" mode="chars" staggerDelay={0.03} containerDelay={0.3} />
+          </div>
 
           {/* Team image ascending from bottom — overlays to mid-text */}
           <motion.div

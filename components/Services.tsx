@@ -3,6 +3,8 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
+import AnimatedText from "./AnimatedText";
+import RevealBlock from "./RevealBlock";
 
 const services = [
   {
@@ -157,17 +159,13 @@ export default function Services() {
           >
             What We Do
           </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#f0f6fc] leading-tight"
-            style={{ fontFamily: "var(--font-space)" }}
-          >
-            Revenue Intelligence,
+          <RevealBlock variant="slide-up" delay={0.1} className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#f0f6fc] leading-tight" style={{ fontFamily: "var(--font-space)" }}>
+            <AnimatedText text="Revenue Intelligence" mode="words" staggerDelay={0.07} />
             <br />
-            <span className="gradient-text">Tailored to Your Property</span>
-          </motion.h2>
+            <span className="gradient-text">
+              <AnimatedText text="Tailored to Your Property" mode="words" staggerDelay={0.06} containerDelay={0.25} />
+            </span>
+          </RevealBlock>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}

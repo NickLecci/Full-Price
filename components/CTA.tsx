@@ -2,6 +2,8 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import AnimatedText from "./AnimatedText";
+import RevealBlock from "./RevealBlock";
 
 export default function CTA() {
   const ref = useRef<HTMLDivElement>(null);
@@ -48,17 +50,13 @@ export default function CTA() {
           Free Consultation Available
         </motion.div>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6"
-          style={{ fontFamily: "var(--font-space)" }}
-        >
-          <span className="text-[#f0f6fc]">Ready to Stop</span>
+        <RevealBlock variant="slide-up" delay={0.1} className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6" style={{ fontFamily: "var(--font-space)" }}>
+          <AnimatedText text="Ready to Stop" mode="words" staggerDelay={0.07} className="text-[#f0f6fc]" />
           <br />
-          <span className="gradient-text">Leaving Money Behind?</span>
-        </motion.h2>
+          <span className="gradient-text">
+            <AnimatedText text="Leaving Money Behind?" mode="words" staggerDelay={0.06} containerDelay={0.3} />
+          </span>
+        </RevealBlock>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}

@@ -3,6 +3,8 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
+import AnimatedText from "./AnimatedText";
+import RevealBlock from "./RevealBlock";
 
 const testimonials = [
   {
@@ -52,31 +54,22 @@ export default function Results() {
           >
             Client Results
           </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="text-4xl md:text-5xl font-bold text-[#f0f6fc] leading-tight"
-            style={{ fontFamily: "var(--font-space)" }}
-          >
-            Real Numbers
+          <RevealBlock variant="slide-up" delay={0.1} className="text-4xl md:text-5xl font-bold text-[#f0f6fc] leading-tight" style={{ fontFamily: "var(--font-space)" }}>
+            <AnimatedText text="Real Numbers" mode="words" staggerDelay={0.06} />
             <br />
-            <span className="gradient-text">Real Properties</span>
-          </motion.h2>
+            <span className="gradient-text">
+              <AnimatedText text="Real Properties" mode="words" staggerDelay={0.06} containerDelay={0.2} />
+            </span>
+          </RevealBlock>
         </div>
 
         {/* Testimonials */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
           {testimonials.map((t, i) => (
-            <motion.div
+            <RevealBlock
               key={i}
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{
-                duration: 0.7,
-                delay: 0.2 + i * 0.15,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+              variant={i % 2 === 0 ? "slide-left" : "slide-right"}
+              delay={0.2 + i * 0.15}
               className="glass rounded-2xl p-8 relative overflow-hidden group hover:border-[#03A4EF]/20 transition-all duration-300"
             >
               {/* Quote mark */}
@@ -110,7 +103,7 @@ export default function Results() {
                   <div className="text-xs text-[#8b949e]">{t.type}</div>
                 </div>
               </div>
-            </motion.div>
+            </RevealBlock>
           ))}
         </div>
 
