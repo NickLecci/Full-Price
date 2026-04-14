@@ -1,11 +1,21 @@
-'use client';
-
 import { NextIntlClientProvider } from 'next-intl';
 import { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { locales } from '@/i18n.config';
 
-export default function LocaleLayout({
+async function getMessages(locale: string) {
+  try {
+    return (await import(`@/messages/${locale}.json`)).default;
+  } catch (error) {
+    notFound();
+  }
+}
+
+export async function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
+
+export default async function LocaleLayout({
   children,
   params,
 }: {
@@ -16,12 +26,7 @@ export default function LocaleLayout({
     notFound();
   }
 
-  let messages;
-  try {
-    messages = require(`@/messages/${params.locale}.json`);
-  } catch (error) {
-    notFound();
-  }
+  const messages = await getMessages(params.locale);
 
   return (
     <NextIntlClientProvider locale={params.locale} messages={messages}>
