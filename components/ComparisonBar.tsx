@@ -1,9 +1,11 @@
-"use client";
+'use client';
 
-import { motion } from "framer-motion";
-import { useRef } from "react";
+import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { useTranslations } from '@/lib/TranslationContext';
 
 export default function ComparisonBar() {
+  const { t } = useTranslations();
   const ref = useRef<HTMLDivElement>(null);
 
   return (
@@ -27,7 +29,7 @@ export default function ComparisonBar() {
             viewport={{ once: true, margin: "0px 0px -100px 0px" }}
             className="text-xs font-semibold text-[#03A4EF] tracking-widest uppercase"
           >
-            Without Us
+            {t('comparisonBar.without')}
           </motion.span>
           <motion.span
             initial={{ opacity: 0 }}
@@ -36,7 +38,7 @@ export default function ComparisonBar() {
             viewport={{ once: true, margin: "0px 0px -100px 0px" }}
             className="text-xs font-semibold text-[#FFC107] tracking-widest uppercase"
           >
-            With Us
+            {t('comparisonBar.with')}
           </motion.span>
         </div>
 
@@ -113,7 +115,7 @@ export default function ComparisonBar() {
             className="text-2xl font-bold text-[#FFC107]"
             style={{ filter: "drop-shadow(0 0 8px rgba(255, 193, 7, 0.6))" }}
           >
-            We Boost Your Profits
+            {t('comparisonBar.message')}
           </span>
         </motion.div>
       </motion.div>
