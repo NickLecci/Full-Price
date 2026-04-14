@@ -3,16 +3,16 @@ import { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { locales } from '@/i18n.config';
 
+export async function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
+
 async function getMessages(locale: string) {
   try {
     return (await import(`@/messages/${locale}.json`)).default;
   } catch (error) {
-    notFound();
+    return {};
   }
-}
-
-export async function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
 }
 
 export default async function LocaleLayout({
@@ -20,16 +20,18 @@ export default async function LocaleLayout({
   params,
 }: {
   children: ReactNode;
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
-  if (!locales.includes(params.locale as any)) {
+  const { locale } = await params;
+
+  if (!locales.includes(locale as any)) {
     notFound();
   }
 
-  const messages = await getMessages(params.locale);
+  const messages = await getMessages(locale);
 
   return (
-    <NextIntlClientProvider locale={params.locale} messages={messages}>
+    <NextIntlClientProvider locale={locale} messages={messages}>
       {children}
     </NextIntlClientProvider>
   );
