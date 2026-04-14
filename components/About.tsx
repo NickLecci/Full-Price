@@ -22,7 +22,9 @@ export default function About() {
   const imageInView = useInView(imageRef, { once: true, margin: "-15%" });
 
   return (
-    <section id="about" className="relative py-32 px-6 overflow-hidden">
+    <section id="about" className="relative py-32 px-6 overflow-hidden" style={{
+      background: "linear-gradient(135deg, rgba(3,164,239,0.06) 0%, rgba(3,164,239,0.01) 100%)"
+    }}>
       {/* Background grid subtle */}
       <div className="absolute inset-0 grid-bg opacity-20" />
 

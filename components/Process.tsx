@@ -41,7 +41,9 @@ export default function Process() {
   const inView = useInView(ref, { once: true, margin: "-15%" });
 
   return (
-    <section id="process" className="relative py-32 px-6 overflow-hidden">
+    <section id="process" className="relative py-32 px-6 overflow-hidden" style={{
+      background: "linear-gradient(135deg, rgba(14,165,233,0.05) 0%, rgba(3,164,239,0.01) 100%)"
+    }}>
       {/* Background pulse */}
       <div
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"

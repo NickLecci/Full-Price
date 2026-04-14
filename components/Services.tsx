@@ -144,7 +144,9 @@ export default function Services() {
   const inView = useInView(ref, { once: true, margin: "-15%" });
 
   return (
-    <section id="services" className="relative py-32 px-6">
+    <section id="services" className="relative py-32 px-6" style={{
+      background: "linear-gradient(135deg, rgba(3,164,239,0.08) 0%, rgba(3,164,239,0.02) 100%)"
+    }}>
       {/* Section fade top */}
       <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-[#030712] to-transparent pointer-events-none" />
 

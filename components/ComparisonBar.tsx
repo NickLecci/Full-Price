@@ -41,25 +41,64 @@ export default function ComparisonBar() {
         </div>
 
         {/* Progress bar container */}
-        <div className="relative h-2.5 rounded-full overflow-hidden border border-white/10 bg-white/5">
+        <div className="relative h-4 rounded-full overflow-hidden border border-white/10 bg-white/5">
+          {/* Background glow */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true, margin: "0px 0px -100px 0px" }}
+            className="absolute inset-0 rounded-full"
+            style={{
+              background: "radial-gradient(ellipse 100% 100% at 50% 50%, rgba(3,164,239,0.2) 0%, transparent 70%)",
+              filter: "blur(8px)",
+            }}
+          />
+
           {/* Celeste fill (0-68%) */}
           <motion.div
-            initial={{ width: "0%" }}
-            whileInView={{ width: "68%" }}
-            transition={{ duration: 1.5, ease: "easeOut" }}
+            initial={{ width: "0%", clipPath: "inset(0% 100% 0% 0%)" }}
+            whileInView={{ width: "68%", clipPath: "inset(0% 0% 0% 0%)" }}
+            transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
             viewport={{ once: true, margin: "0px 0px -100px 0px" }}
-            className="absolute left-0 top-0 h-full bg-[#03A4EF]"
-          />
+            className="relative h-full bg-gradient-to-r from-[#03A4EF] to-[#0ea5e9] shadow-[0_0_30px_rgba(3,164,239,0.9),inset_0_0_20px_rgba(255,255,255,0.2)]"
+          >
+            {/* Shimmer effect */}
+            <motion.div
+              initial={{ x: "-100%" }}
+              whileInView={{ x: "100%" }}
+              transition={{ duration: 1.2, delay: 0.5, ease: "easeIn" }}
+              viewport={{ once: true, margin: "0px 0px -100px 0px" }}
+              className="absolute inset-0"
+              style={{
+                background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)",
+                width: "30%",
+              }}
+            />
+          </motion.div>
 
           {/* Giallo fill (68-100%) */}
           <motion.div
-            initial={{ width: "0%" }}
-            whileInView={{ width: "32%" }}
-            transition={{ duration: 1.2, delay: 1.5, ease: "easeOut" }}
+            initial={{ width: "0%", clipPath: "inset(0% 100% 0% 0%)" }}
+            whileInView={{ width: "32%", clipPath: "inset(0% 0% 0% 0%)" }}
+            transition={{ duration: 1.5, delay: 1.8, ease: [0.22, 1, 0.36, 1] }}
             viewport={{ once: true, margin: "0px 0px -100px 0px" }}
-            className="absolute h-full bg-[#FFC107]"
-            style={{ left: "68%" }}
-          />
+            className="absolute top-0 h-full bg-gradient-to-r from-[#FFC107] to-[#FFD54F] shadow-[0_0_30px_rgba(255,193,7,0.9),inset_0_0_20px_rgba(255,255,255,0.2)]"
+            style={{ left: "68%", zIndex: 10 }}
+          >
+            {/* Shimmer effect */}
+            <motion.div
+              initial={{ x: "-100%" }}
+              whileInView={{ x: "100%" }}
+              transition={{ duration: 1, delay: 2.3, ease: "easeIn" }}
+              viewport={{ once: true, margin: "0px 0px -100px 0px" }}
+              className="absolute inset-0"
+              style={{
+                background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)",
+                width: "30%",
+              }}
+            />
+          </motion.div>
         </div>
 
         {/* Percentage text */}
@@ -71,7 +110,7 @@ export default function ComparisonBar() {
           viewport={{ once: true, margin: "0px 0px -100px 0px" }}
         >
           <span
-            className="text-sm font-bold text-[#FFC107]"
+            className="text-2xl font-bold text-[#FFC107]"
             style={{ filter: "drop-shadow(0 0 8px rgba(255, 193, 7, 0.6))" }}
           >
             We Boost Your Profits

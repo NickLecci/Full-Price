@@ -9,6 +9,7 @@ import WorldMap from "@/components/WorldMap";
 import About from "@/components/About";
 import Process from "@/components/Process";
 import Results from "@/components/Results";
+import VideoCarousel from "@/components/VideoCarousel";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 import CursorTrail from "@/components/CursorTrail";
@@ -28,6 +29,7 @@ export default function Home() {
       <About />
       <Process />
       <Results />
+      <VideoCarousel />
       <CTA />
       <Footer />
     </main>

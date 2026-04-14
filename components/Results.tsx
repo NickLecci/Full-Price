@@ -30,7 +30,9 @@ export default function Results() {
   const inView = useInView(ref, { once: true, margin: "-15%" });
 
   return (
-    <section id="results" className="relative py-32 px-6 overflow-hidden">
+    <section id="results" className="relative py-32 px-6 overflow-hidden" style={{
+      background: "linear-gradient(135deg, rgba(3,164,239,0.07) 0%, rgba(3,164,239,0.02) 100%)"
+    }}>
       {/* Background */}
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[#0d1117]/60 results-bg-overlay" />

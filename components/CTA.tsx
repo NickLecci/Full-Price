@@ -10,7 +10,9 @@ export default function CTA() {
   const inView = useInView(ref, { once: true, margin: "-15%" });
 
   return (
-    <section id="contact" className="relative py-32 px-6 overflow-hidden">
+    <section id="contact" className="relative py-32 px-6 overflow-hidden" style={{
+      background: "linear-gradient(135deg, rgba(3,164,239,0.08) 0%, rgba(3,164,239,0.02) 100%)"
+    }}>
       {/* Big glow background */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
         <motion.div
