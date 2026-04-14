@@ -1,9 +1,10 @@
-"use client";
+'use client';
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
-import DustEffect from "./DustEffect";
-import AnimatedText from "./AnimatedText";
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef, useEffect, useState } from 'react';
+import DustEffect from './DustEffect';
+import AnimatedText from './AnimatedText';
+import { useTranslations } from '@/lib/TranslationContext';
 
 // Multiple chart lines — different property growth trajectories
 const lines = [
@@ -58,6 +59,7 @@ function ChartLine({ line, animate }: { line: typeof lines[0]; animate: boolean 
 }
 
 export default function HeroTitle() {
+  const { t } = useTranslations();
   const ref = useRef<HTMLDivElement>(null);
   const [chartReady, setChartReady] = useState(false);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -97,7 +99,7 @@ export default function HeroTitle() {
             transition={{ duration: 1.5, repeat: Infinity }}
             className="w-1.5 h-1.5 rounded-full bg-[#03A4EF]"
           />
-          Non-Hotel Revenue Management · Since 2017
+          {t('hero.title')}
         </motion.div>
 
         {/* FULL PRICE — with team image animation */}
@@ -160,9 +162,7 @@ export default function HeroTitle() {
           transition={{ duration: 0.7, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="text-xl md:text-3xl text-[#8b949e] font-light tracking-wide max-w-3xl mb-10 -mt-8"
         >
-          The trusted partner that turns{" "}
-          <span className="text-[#FFC107] font-medium">rates into revenue</span>
-          {" "}— at scale.
+          {t('hero.tagline')}
         </motion.p>
 
         {/* Scroll CTA */}
@@ -176,7 +176,7 @@ export default function HeroTitle() {
             href="#dashboard"
             className="px-8 py-3.5 text-sm font-bold text-[#030712] bg-[#03A4EF] rounded-full hover:scale-105 hover:shadow-[0_0_40px_rgba(3,164,239,0.5)] transition-all duration-300"
           >
-            Discover More ↓
+            {t('hero.cta')}
           </a>
         </motion.div>
       </motion.div>
