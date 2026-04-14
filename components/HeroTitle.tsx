@@ -73,68 +73,16 @@ export default function HeroTitle() {
       backgroundColor: 'var(--background)',
       transition: 'background-color 0.3s ease'
     }}>
-      {/* Grid background */}
-      <div className="absolute inset-0 grid-bg opacity-40 dark:opacity-40 light:opacity-20" />
 
-      {/* Chart SVG — fills the whole background */}
-      <div className="absolute inset-0">
-        <svg
-          viewBox="0 0 960 400"
-          preserveAspectRatio="xMidYMid slice"
-          className="w-full h-full"
-        >
-          <defs>
-            {/* Horizontal grid lines */}
-            {[100, 150, 200, 250, 300, 350].map((y) => (
-              <line key={y} x1="0" y1={y} x2="960" y2={y} stroke="rgba(3,164,239,0.06)" strokeWidth="1" />
-            ))}
-          </defs>
-
-          {/* Grid lines */}
-          {[100, 150, 200, 250, 300, 350].map((y) => (
-            <line key={y} x1="0" y1={y} x2="960" y2={y} stroke="rgba(3,164,239,0.06)" strokeWidth="1" />
-          ))}
-          {[0, 120, 240, 360, 480, 600, 720, 840, 960].map((x) => (
-            <line key={x} x1={x} y1="0" x2={x} y2="400" stroke="rgba(3,164,239,0.04)" strokeWidth="1" />
-          ))}
-
-          {/* Chart lines */}
-          {lines.map((line, i) => (
-            <ChartLine key={i} line={line} animate={chartReady} />
-          ))}
-
-          {/* End-of-line glow dots */}
-          {chartReady &&
-            lines.slice(0, 2).map((line, i) => {
-              const last = line.points[line.points.length - 1];
-              return (
-                <motion.circle
-                  key={i}
-                  cx={last[0]}
-                  cy={last[1]}
-                  r={4}
-                  fill={line.color}
-                  initial={{ opacity: 0, scale: 0 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: line.delay + 1.8, type: "spring" }}
-                  style={{ filter: `drop-shadow(0 0 8px ${line.color})` }}
-                />
-              );
-            })}
-        </svg>
-      </div>
 
       {/* Dust particles effect */}
       <DustEffect />
 
-      {/* Dark vignette so chart doesn't overpower text */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#030712]/70 via-[#030712]/30 to-[#030712]/80 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#030712]/60 via-transparent to-[#030712]/60 pointer-events-none" />
 
       {/* Content */}
       <motion.div
         style={{ opacity, scale }}
-        className="relative z-10 flex flex-col items-center text-center px-6"
+        className="relative z-10 flex flex-col items-center text-center px-6 w-full"
       >
         {/* Category chip */}
         <motion.div
@@ -151,8 +99,8 @@ export default function HeroTitle() {
           Non-Hotel Revenue Management · Since 2017
         </motion.div>
 
-        {/* FULL PRICE — giant, letter by letter with glow */}
-        <div className="overflow-visible mb-4 relative">
+        {/* FULL PRICE — with team image animation */}
+        <div className="overflow-visible mb-4 relative inline-block">
           {/* Glow background */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
@@ -168,10 +116,12 @@ export default function HeroTitle() {
               right: "-10%",
             }}
           />
+
+          {/* Text descending from top */}
           <motion.h1
-            initial={{ y: 120, opacity: 0 }}
+            initial={{ y: -120, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="text-[clamp(4rem,14vw,12rem)] font-black leading-none tracking-tight text-[#f0f6fc] select-none relative z-10"
             style={{
               fontFamily: "var(--font-space)",
@@ -181,17 +131,40 @@ export default function HeroTitle() {
           >
             FULL PRICE
           </motion.h1>
+
+          {/* Team image ascending from bottom — overlays to mid-text */}
+          <motion.div
+            initial={{ y: 120, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute left-1/2 -translate-x-1/2 top-[45%] z-20 w-[95vw] max-w-5xl pointer-events-none"
+          >
+            <div className="relative">
+              <img
+                src="/team.webp"
+                alt="Full Price Team"
+                className="w-full h-auto object-cover rounded-lg"
+                style={{
+                  maskImage: "linear-gradient(to bottom, black 0%, black 65%, rgba(0,0,0,0) 90%, rgba(0,0,0,0) 100%)",
+                  WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 65%, rgba(0,0,0,0) 90%, rgba(0,0,0,0) 100%)",
+                }}
+              />
+            </div>
+          </motion.div>
         </div>
+
+        {/* Spacer to push content below image */}
+        <div className="h-28 md:h-40" />
 
         {/* Tagline */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="text-lg md:text-2xl text-[#8b949e] font-light tracking-wide max-w-2xl mb-10"
+          className="text-xl md:text-3xl text-[#8b949e] font-light tracking-wide max-w-3xl mb-10 -mt-8"
         >
           The trusted partner that turns{" "}
-          <span className="text-[#f0f6fc] font-medium">rates into revenue</span>
+          <span className="text-[#FFC107] font-medium">rates into revenue</span>
           {" "}— at scale.
         </motion.p>
 
@@ -211,8 +184,6 @@ export default function HeroTitle() {
         </motion.div>
       </motion.div>
 
-      {/* Bottom fade to next section */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#030712] to-transparent pointer-events-none" />
     </section>
   );
 }

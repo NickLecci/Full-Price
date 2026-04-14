@@ -46,7 +46,7 @@ export default function About() {
             >
               Our Success
               <br />
-              <span className="gradient-text">Depends on Yours</span>
+              <span className="gradient-text shiny">Depends on Yours</span>
             </motion.h2>
 
             <motion.p

@@ -108,6 +108,16 @@ body {
   background-clip: text;
 }
 
+/* Yellow text - Dark Mode */
+:root .gradient-text.shiny {
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: unset !important;
+  background-clip: unset !important;
+  color: #FFC107 !important;
+  text-shadow: none !important;
+}
+
 /* Brand glow */
 .brand-glow {
   box-shadow: 0 0 30px rgba(3, 164, 239, 0.3), 0 0 60px rgba(3, 164, 239, 0.1);
@@ -186,6 +196,7 @@ html.light-theme .gradient-text {
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
 
 html.light-theme .brand-glow {
   box-shadow: 0 0 30px rgba(0, 132, 255, 0.3), 0 0 60px rgba(0, 132, 255, 0.1);
@@ -292,8 +303,20 @@ html.light-theme .results-bg-overlay {
   background: transparent !important;
 }
 
-/* Hero section bottom fade - gradient from light blue to white in light theme */
-html.light-theme .hero-bottom-fade {
-  background: linear-gradient(to top, #ffffff 0%, #f0f9ff 50%, #e0f2fe 100%) !important;
-  height: 120px !important;
+/* Hero section fade overlay for light theme */
+html.light-theme .light-theme-fade-overlay {
+  background: linear-gradient(to bottom, rgba(0, 132, 255, 0.05) 0%, rgba(255, 255, 255, 0.8) 60%, #ffffff 100%) !important;
 }
+
+/* Hero section light theme adjustments */
+html.light-theme section#dashboard {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 1), #ffffff) !important;
+}
+
+/* Remove the blue decorative gradients in light mode */
+html.light-theme [style*="ellipse 55%"],
+html.light-theme [style*="rgba(3,164,239"] {
+  background: transparent !important;
+  display: none !important;
+}
+

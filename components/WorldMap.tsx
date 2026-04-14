@@ -344,7 +344,6 @@ export default function WorldMap() {
                     <circle
                       cx={x} cy={y} r={4}
                       fill="#a78bfa"
-                      filter="url(#glow-purple)"
                       style={{ cursor: "pointer" }}
                       onMouseMove={(e) => handleMouseMove(e, `${city.flag} ${city.name}, ${city.country}`)}
                       onMouseLeave={() => setTooltip(null)}

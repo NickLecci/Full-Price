@@ -157,17 +157,16 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="dashboard" ref={containerRef} className="relative min-h-screen flex items-center overflow-hidden">
-      <div className="absolute inset-0 grid-bg opacity-50" />
-      <div className="absolute inset-0" style={{
-        background: "radial-gradient(ellipse 55% 70% at 15% 50%, rgba(3,164,239,0.08) 0%, transparent 65%), radial-gradient(ellipse 40% 60% at 80% 40%, rgba(3,164,239,0.05) 0%, transparent 60%)",
-      }} />
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#030712] to-transparent pointer-events-none z-0 hero-bottom-fade" />
+    <section id="dashboard" ref={containerRef} className="relative min-h-screen flex items-center overflow-hidden"
+      style={{
+        background: "linear-gradient(to bottom, var(--background) 0%, var(--background) 100%)"
+      }}
+    >
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 pt-24 pb-20 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 pt-24 pb-20 flex items-center justify-center">
 
-        {/* ── LEFT ── */}
-        <motion.div style={{ y: yLeft, opacity }} className="flex flex-col">
+        {/* ── TEXT ONLY ── */}
+        <motion.div style={{ y: yLeft, opacity }} className="flex flex-col max-w-2xl">
           <motion.div
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
@@ -256,75 +255,6 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* ── RIGHT: Dashboard ── */}
-        <motion.div
-          style={{ y: yRight, opacity }}
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="relative"
-        >
-          <div className="relative glass rounded-3xl p-5 border border-white/8 shadow-2xl">
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <div className="text-xs text-[#8b949e] mb-0.5">Portfolio Overview</div>
-                <div className="text-sm font-bold text-[#f0f6fc]" style={{ fontFamily: "var(--font-space)" }}>
-                  Revenue Intelligence Dashboard
-                </div>
-              </div>
-            </div>
-
-            <RevenueChart />
-
-            {/* Occupancy rings */}
-            <div className="flex items-center justify-around mt-5 mb-5 gap-2">
-              <OccupancyRing value={88} label="Peak occupancy (documented)" />
-              <div className="text-center">
-                <div className="text-2xl font-bold text-[#f0f6fc] mb-1" style={{ fontFamily: "var(--font-space)" }}>
-                  <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}>
-                    €180M+
-                  </motion.span>
-                </div>
-                <div className="text-[10px] text-[#8b949e]">Annual Revenue Managed</div>
-                <div className="text-[10px] font-semibold text-[#34d399] mt-0.5">across 17 countries</div>
-              </div>
-              <OccupancyRing value={60} label="Before Full Price" color="#8b949e" />
-            </div>
-
-            {/* Property list */}
-            <div className="space-y-2">
-              {properties.map((p, i) => (
-                <motion.div key={p.name}
-                  initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.8 + i * 0.12 }}
-                  className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/3 transition-colors"
-                >
-                  <div className="w-7 h-7 rounded-lg bg-[#03A4EF]/15 flex items-center justify-center text-sm flex-shrink-0">🏡</div>
-                  <div className="w-40 flex-shrink-0">
-                    <div className="text-xs font-semibold text-[#f0f6fc] truncate">{p.name}</div>
-                    <div className="text-[10px] text-[#8b949e] truncate">{p.loc}</div>
-                  </div>
-                  <div className="flex items-start gap-3 flex-shrink-0 pt-1">
-                    <div className="w-16 h-2 rounded-full bg-white/8 overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: `${p.occ}%` }}
-                        transition={{ delay: 1 + i * 0.15, duration: 0.8, ease: "easeOut" }}
-                        className="h-full rounded-full bg-[#03A4EF]"
-                      />
-                    </div>
-                    <span className="text-[10px] text-[#8b949e] w-8">{p.occ}%</span>
-                    <span className="text-[10px] font-semibold text-[#03A4EF]">{p.service}</span>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          <div className="absolute -inset-4 rounded-3xl -z-10 pointer-events-none"
-            style={{ background: "radial-gradient(circle at 50% 50%, rgba(3,164,239,0.12) 0%, transparent 70%)", filter: "blur(30px)" }}
-          />
-        </motion.div>
       </div>
     </section>
   );
