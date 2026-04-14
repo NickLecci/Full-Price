@@ -1,4 +1,6 @@
-"use client";
+'use client';
+
+import { useTranslations } from '@/lib/TranslationContext';
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
@@ -6,16 +8,17 @@ import AnimatedText from "./AnimatedText";
 import RevealBlock from "./RevealBlock";
 import Image from "next/image";
 
-const values = [
-  { label: "Reliability", desc: "WIN-WIN partnerships, always aligned with your goals" },
-  { label: "Efficiency", desc: "Rapid strategy implementation using live market data" },
-  { label: "Expertise", desc: "Best practices continuously updated for every market" },
-  { label: "Personalization", desc: "Every strategy built around your specific property" },
-  { label: "Innovation", desc: "Proprietary software integrated with major PMS systems" },
-  { label: "Flexibility", desc: "Rapid response to market shifts, scalable for growth" },
+const getValues = (t: (key: string) => string) => [
+  { label: t('about.values.0.label'), desc: t('about.values.0.desc') },
+  { label: t('about.values.1.label'), desc: t('about.values.1.desc') },
+  { label: t('about.values.2.label'), desc: t('about.values.2.desc') },
+  { label: t('about.values.3.label'), desc: t('about.values.3.desc') },
+  { label: t('about.values.4.label'), desc: t('about.values.4.desc') },
+  { label: t('about.values.5.label'), desc: t('about.values.5.desc') },
 ];
 
 export default function About() {
+  const { t } = useTranslations();
   const ref = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-15%" });
@@ -38,14 +41,14 @@ export default function About() {
               transition={{ duration: 0.5 }}
               className="inline-block text-xs font-semibold tracking-widest uppercase text-[#03A4EF] mb-4"
             >
-              Why Full Price
+              {t('about.label')}
             </motion.span>
 
             <RevealBlock variant="slide-left" delay={0.1} className="text-4xl md:text-5xl font-bold text-[#f0f6fc] leading-tight mb-6" style={{ fontFamily: "var(--font-space)" }}>
-              <AnimatedText text="Our Success" mode="words" staggerDelay={0.07} />
+              <AnimatedText text={t('about.title')} mode="words" staggerDelay={0.07} />
               <br />
               <span className="gradient-text shiny">
-                <AnimatedText text="Depends on Yours" mode="words" staggerDelay={0.06} containerDelay={0.25} />
+                <AnimatedText text={t('about.subtitle')} mode="words" staggerDelay={0.06} containerDelay={0.25} />
               </span>
             </RevealBlock>
 
@@ -103,7 +106,7 @@ export default function About() {
 
             {/* Values grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {values.map((v, i) => (
+              {getValues(t).map((v, i) => (
                 <motion.div
                   key={v.label}
                   initial={{ opacity: 0, x: -15 }}

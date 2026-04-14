@@ -1,4 +1,6 @@
-"use client";
+'use client';
+
+import { useTranslations } from '@/lib/TranslationContext';
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
