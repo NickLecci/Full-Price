@@ -4,9 +4,11 @@
     "dashboard": "Dashboard",
     "services": "Services",
     "about": "About",
-    "process": "Process",
+    "process": "How It Works",
+    "results": "Results",
     "contact": "Contact",
-    "language": "Language"
+    "language": "Language",
+    "getStarted": "Get Started"
   },
   "hero": {
     "title": "Non-Hotel Revenue Management · Since 2017",
@@ -95,25 +97,45 @@
         "number": "01",
         "title": "Market Analysis",
         "description": "We analyze your property, local market dynamics, competitors, seasonality patterns, and historical data. This comprehensive audit takes ~1 month and forms the foundation of your strategy.",
-        "details": ["Competitor benchmarking", "Demand forecasting", "Seasonal mapping", "Channel audit"]
+        "details": [
+          "Competitor benchmarking",
+          "Demand forecasting",
+          "Seasonal mapping",
+          "Channel audit"
+        ]
       },
       {
         "number": "02",
         "title": "Strategy Design",
         "description": "Our revenue managers craft a bespoke pricing strategy using our proprietary algorithms. Every rate, every channel, every policy — optimized for your specific property type and market.",
-        "details": ["Dynamic rate matrix", "Channel mix strategy", "OTA optimization", "Minimum stay rules"]
+        "details": [
+          "Dynamic rate matrix",
+          "Channel mix strategy",
+          "OTA optimization",
+          "Minimum stay rules"
+        ]
       },
       {
         "number": "03",
         "title": "Live Optimization",
         "description": "We take over daily rate management. Our team monitors market changes in real time and adjusts pricing continuously, keeping your property ahead of the curve — every single day.",
-        "details": ["Daily rate updates", "Event-based surges", "Last-minute yield", "Performance reporting"]
+        "details": [
+          "Daily rate updates",
+          "Event-based surges",
+          "Last-minute yield",
+          "Performance reporting"
+        ]
       },
       {
         "number": "04",
         "title": "Sustainable Growth",
         "description": "With stable revenue growth, we identify expansion opportunities. From new properties to new markets — you scale with confidence, backed by data, not assumptions.",
-        "details": ["Growth forecasting", "Expansion analysis", "KPI tracking", "Quarterly reviews"]
+        "details": [
+          "Growth forecasting",
+          "Expansion analysis",
+          "KPI tracking",
+          "Quarterly reviews"
+        ]
       }
     ]
   },

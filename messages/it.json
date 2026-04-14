@@ -4,9 +4,11 @@
     "dashboard": "Dashboard",
     "services": "Servizi",
     "about": "Chi Siamo",
-    "process": "Processo",
+    "process": "Come Funziona",
+    "results": "Risultati",
     "contact": "Contatti",
-    "language": "Lingua"
+    "language": "Lingua",
+    "getStarted": "Inizia Ora"
   },
   "hero": {
     "title": "Revenue Management Non-Hotel · Dal 2017",
@@ -58,12 +60,30 @@
     "founders": "Marco, Antonio e Roberto",
     "foundersRole": "Fondatori — 30+ anni combinati nel revenue ospedaliero",
     "values": [
-      {"label": "Affidabilità", "desc": "Partnership WIN-WIN, sempre allineate con i tuoi obiettivi"},
-      {"label": "Efficienza", "desc": "Implementazione rapida della strategia utilizzando dati di mercato in tempo reale"},
-      {"label": "Competenza", "desc": "Best practice continuamente aggiornate per ogni mercato"},
-      {"label": "Personalizzazione", "desc": "Ogni strategia costruita intorno alla tua proprietà specifica"},
-      {"label": "Innovazione", "desc": "Software proprietario integrato con i principali sistemi PMS"},
-      {"label": "Flessibilità", "desc": "Risposta rapida ai cambiamenti di mercato, scalabile per la crescita"}
+      {
+        "label": "Affidabilità",
+        "desc": "Partnership WIN-WIN, sempre allineate con i tuoi obiettivi"
+      },
+      {
+        "label": "Efficienza",
+        "desc": "Implementazione rapida della strategia utilizzando dati di mercato in tempo reale"
+      },
+      {
+        "label": "Competenza",
+        "desc": "Best practice continuamente aggiornate per ogni mercato"
+      },
+      {
+        "label": "Personalizzazione",
+        "desc": "Ogni strategia costruita intorno alla tua proprietà specifica"
+      },
+      {
+        "label": "Innovazione",
+        "desc": "Software proprietario integrato con i principali sistemi PMS"
+      },
+      {
+        "label": "Flessibilità",
+        "desc": "Risposta rapida ai cambiamenti di mercato, scalabile per la crescita"
+      }
     ],
     "location": "Firenze, Italia",
     "locationDesc": "Operazioni globali dalla nostra città d'origine"
@@ -77,25 +97,45 @@
         "number": "01",
         "title": "Analisi di Mercato",
         "description": "Analizziamo la tua proprietà, la dinamica del mercato locale, i competitor, i pattern di stagionalità e i dati storici. Questo audit completo richiede circa 1 mese e forma la base della tua strategia.",
-        "details": ["Benchmarking competitor", "Previsione della domanda", "Mappatura stagionale", "Audit dei canali"]
+        "details": [
+          "Benchmarking competitor",
+          "Previsione della domanda",
+          "Mappatura stagionale",
+          "Audit dei canali"
+        ]
       },
       {
         "number": "02",
         "title": "Design della Strategia",
         "description": "I nostri revenue manager creano una strategia di prezzo personalizzata utilizzando i nostri algoritmi proprietari. Ogni tariffa, ogni canale, ogni politica — ottimizzata per il tuo tipo di proprietà e mercato specifico.",
-        "details": ["Matrice di tariffe dinamiche", "Strategia mix canali", "Ottimizzazione OTA", "Regole di permanenza minima"]
+        "details": [
+          "Matrice di tariffe dinamiche",
+          "Strategia mix canali",
+          "Ottimizzazione OTA",
+          "Regole di permanenza minima"
+        ]
       },
       {
         "number": "03",
         "title": "Ottimizzazione in Tempo Reale",
         "description": "Gestiamo la gestione delle tariffe quotidiane. Il nostro team monitora i cambiamenti del mercato in tempo reale e adegua continuamente i prezzi, mantenendo la tua proprietà sempre avanti — ogni singolo giorno.",
-        "details": ["Aggiornamenti tariffe giornalieri", "Aumenti basati su eventi", "Yield last-minute", "Rapporto prestazioni"]
+        "details": [
+          "Aggiornamenti tariffe giornalieri",
+          "Aumenti basati su eventi",
+          "Yield last-minute",
+          "Rapporto prestazioni"
+        ]
       },
       {
         "number": "04",
         "title": "Crescita Sostenibile",
         "description": "Con una crescita dei ricavi stabile, identifichiamo opportunità di espansione. Da nuove proprietà a nuovi mercati — scala con fiducia, supportato dai dati, non da supposizioni.",
-        "details": ["Previsione di crescita", "Analisi di espansione", "Tracciamento KPI", "Revisioni trimestrali"]
+        "details": [
+          "Previsione di crescita",
+          "Analisi di espansione",
+          "Tracciamento KPI",
+          "Revisioni trimestrali"
+        ]
       }
     ]
   },
@@ -105,7 +145,12 @@
     "description": "Guarda i nostri ultimi video su revenue management, strategie di pricing e market insights.",
     "previous": "← Precedente",
     "next": "Successivo →",
-    "titles": ["Strategie di Revenue Management", "Analisi di Mercato e Trend", "Guida all'Ottimizzazione dei Prezzi", "Full Price Case Studies"]
+    "titles": [
+      "Strategie di Revenue Management",
+      "Analisi di Mercato e Trend",
+      "Guida all'Ottimizzazione dei Prezzi",
+      "Full Price Case Studies"
+    ]
   },
   "cta": {
     "label": "Consulenza Gratuita Disponibile",

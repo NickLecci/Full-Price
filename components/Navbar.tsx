@@ -1,22 +1,24 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
-import { IconSun, IconMoon } from "@tabler/icons-react";
-import LanguageSelector from "./LanguageSelector";
-
-const links = [
-  { label: "Services", href: "#services" },
-  { label: "About", href: "#about" },
-  { label: "How It Works", href: "#process" },
-  { label: "Results", href: "#results" },
-];
+import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { motion, AnimatePresence } from 'framer-motion';
+import Image from 'next/image';
+import { IconSun, IconMoon } from '@tabler/icons-react';
+import LanguageSelector from './LanguageSelector';
+import { useTranslations } from '@/lib/TranslationContext';
 
 export default function Navbar() {
+  const { t } = useTranslations();
   const pathname = usePathname();
   const currentLocale = pathname.split('/')[1] || 'en';
+
+  const links = [
+    { label: t('navbar.services'), href: '#services' },
+    { label: t('navbar.about'), href: '#about' },
+    { label: t('navbar.process'), href: '#process' },
+    { label: t('navbar.results'), href: '#results' },
+  ];
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState(true);
@@ -102,7 +104,7 @@ export default function Navbar() {
               href="#contact"
               className="px-5 py-2 text-sm font-semibold text-[#030712] bg-[#03A4EF] rounded-full hover:bg-[#38bdf8] transition-all duration-200 hover:shadow-[0_0_20px_rgba(3,164,239,0.4)]"
             >
-              Get Started
+              {t('navbar.getStarted')}
             </a>
           </div>
 
@@ -154,7 +156,7 @@ export default function Navbar() {
                 onClick={() => setMenuOpen(false)}
                 className="mt-2 px-5 py-3 text-sm font-semibold text-center text-[#030712] bg-[#03A4EF] rounded-full hover:bg-[#38bdf8] transition-all"
               >
-                Get Started
+                {t('navbar.getStarted')}
               </a>
             </div>
           </motion.div>

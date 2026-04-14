@@ -4,9 +4,11 @@
     "dashboard": "Painel de Controle",
     "services": "Serviços",
     "about": "Sobre Nós",
-    "process": "Processo",
+    "process": "Como Funciona",
     "contact": "Contato",
-    "language": "Idioma"
+    "language": "Idioma",
+    "results": "Resultados",
+    "getStarted": "Comece Agora"
   },
   "hero": {
     "title": "Gestão de Receita Não Hoteleira · Desde 2017",
@@ -58,12 +60,30 @@
     "founders": "Marco, Antonio e Roberto",
     "foundersRole": "Fundadores — Combinados 30+ anos em receita hoteleira",
     "values": [
-      {"label": "Confiabilidade", "desc": "Parcerias WIN-WIN, sempre alinhadas com seus objetivos"},
-      {"label": "Eficiência", "desc": "Implementação rápida de estratégia usando dados de mercado em tempo real"},
-      {"label": "Experiência", "desc": "Melhores práticas continuamente atualizadas para cada mercado"},
-      {"label": "Personalização", "desc": "Cada estratégia construída em torno de sua propriedade específica"},
-      {"label": "Inovação", "desc": "Software proprietário integrado com principais sistemas PMS"},
-      {"label": "Flexibilidade", "desc": "Resposta rápida a mudanças do mercado, escalável para crescimento"}
+      {
+        "label": "Confiabilidade",
+        "desc": "Parcerias WIN-WIN, sempre alinhadas com seus objetivos"
+      },
+      {
+        "label": "Eficiência",
+        "desc": "Implementação rápida de estratégia usando dados de mercado em tempo real"
+      },
+      {
+        "label": "Experiência",
+        "desc": "Melhores práticas continuamente atualizadas para cada mercado"
+      },
+      {
+        "label": "Personalização",
+        "desc": "Cada estratégia construída em torno de sua propriedade específica"
+      },
+      {
+        "label": "Inovação",
+        "desc": "Software proprietário integrado com principais sistemas PMS"
+      },
+      {
+        "label": "Flexibilidade",
+        "desc": "Resposta rápida a mudanças do mercado, escalável para crescimento"
+      }
     ],
     "location": "Florença, Itália",
     "locationDesc": "Operações globais de nossa cidade natal"
@@ -77,25 +97,45 @@
         "number": "01",
         "title": "Análise de Mercado",
         "description": "Analisamos sua propriedade, dinâmica do mercado local, concorrentes, padrões de sazonalidade e dados históricos. Esta auditoria abrangente leva ~1 mês e forma a base de sua estratégia.",
-        "details": ["Benchmarking competitivo", "Previsão de demanda", "Mapeamento sazonal", "Auditoria de canais"]
+        "details": [
+          "Benchmarking competitivo",
+          "Previsão de demanda",
+          "Mapeamento sazonal",
+          "Auditoria de canais"
+        ]
       },
       {
         "number": "02",
         "title": "Design de Estratégia",
         "description": "Nossos gerentes de receita criam uma estratégia de preços personalizada usando nossos algoritmos proprietários. Cada tarifa, cada canal, cada política — otimizada para seu tipo de propriedade e mercado específico.",
-        "details": ["Matriz dinâmica de tarifas", "Estratégia de mix de canais", "Otimização OTA", "Regras de permanência mínima"]
+        "details": [
+          "Matriz dinâmica de tarifas",
+          "Estratégia de mix de canais",
+          "Otimização OTA",
+          "Regras de permanência mínima"
+        ]
       },
       {
         "number": "03",
         "title": "Otimização em Tempo Real",
         "description": "Assumimos a gestão diária de tarifas. Nossa equipe monitora mudanças de mercado em tempo real e ajusta preços continuamente, mantendo sua propriedade à frente — todos os dias.",
-        "details": ["Atualizações diárias de tarifas", "Aumentos baseados em eventos", "Yield de última hora", "Relatórios de desempenho"]
+        "details": [
+          "Atualizações diárias de tarifas",
+          "Aumentos baseados em eventos",
+          "Yield de última hora",
+          "Relatórios de desempenho"
+        ]
       },
       {
         "number": "04",
         "title": "Crescimento Sustentável",
         "description": "Com crescimento estável de receita, identificamos oportunidades de expansão. De novas propriedades a novos mercados — dimensione com confiança, respaldado por dados, não por suposição.",
-        "details": ["Previsão de crescimento", "Análise de expansão", "Rastreamento de KPI", "Revisões trimestrais"]
+        "details": [
+          "Previsão de crescimento",
+          "Análise de expansão",
+          "Rastreamento de KPI",
+          "Revisões trimestrais"
+        ]
       }
     ]
   },
@@ -105,7 +145,12 @@
     "description": "Assista aos nossos últimos vídeos sobre gestão de receita, estratégias de preços e insights de mercado.",
     "previous": "← Anterior",
     "next": "Próximo →",
-    "titles": ["Estratégias de Gestão de Receita", "Análise de Mercado e Tendências", "Guia de Otimização de Preços", "Estudos de Caso Full Price"]
+    "titles": [
+      "Estratégias de Gestão de Receita",
+      "Análise de Mercado e Tendências",
+      "Guia de Otimização de Preços",
+      "Estudos de Caso Full Price"
+    ]
   },
   "cta": {
     "label": "Consulta Gratuita Disponível",
