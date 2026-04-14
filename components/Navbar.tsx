@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { IconSun, IconMoon } from "@tabler/icons-react";
+import LanguageSelector from "./LanguageSelector";
 
 const links = [
   { label: "Services", href: "#services" },
@@ -13,6 +15,8 @@ const links = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const currentLocale = pathname.split('/')[1] || 'en';
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState(true);
@@ -84,8 +88,9 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* CTA & Theme Toggle */}
+          {/* CTA & Theme Toggle & Language */}
           <div className="hidden md:flex items-center gap-3">
+            <LanguageSelector currentLocale={currentLocale} />
             <button
               onClick={toggleTheme}
               className="p-2 text-[#8b949e] hover:text-[#03A4EF] transition-colors rounded-lg hover:bg-white/5"
