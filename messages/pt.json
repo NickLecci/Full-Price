@@ -209,5 +209,30 @@
   "worldmap": {
     "label": "Onde Operamos",
     "title": "5.000+ Propriedades. 17 Países. "
+  },
+  "results": {
+    "testimonials": {
+      "0": {
+        "metric": "60% → 88%",
+        "metricLabel": "aumento de ocupação",
+        "quote": "Graças à Full Price, a taxa de ocupação dos meus apartamentos aumentou, saltando de 60% para 88%.",
+        "author": "Antonella Baga",
+        "type": "BB Charme"
+      },
+      "1": {
+        "metric": "€180M+",
+        "metricLabel": "receita gerenciada",
+        "quote": "Recebi suporte externo altamente profissional que responde às minhas necessidades e maximiza os lucros. A equipe é muito reativa às mudanças do mercado.",
+        "author": "Matteo Pierattini",
+        "type": "Gourmet BB Villa Landucci"
+      },
+      "2": {
+        "metric": "100%",
+        "metricLabel": "tempo economizado",
+        "quote": "A colaboração com Full Price me permitiu focar no que importa. Não gasto mais dias definindo tarifas. Agora posso dedicar mais tempo ao meu negócio e a mim mesmo.",
+        "author": "Stefano Oronti",
+        "type": "RomagnaB&B"
+      }
+    }
   }
 }

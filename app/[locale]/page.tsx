@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import HeroTitle from "@/components/HeroTitle";
+import FeaturedHouse from "@/components/FeaturedHouse";
 import ComparisonBar from "@/components/ComparisonBar";
 import Hero from "@/components/Hero";
 import Ticker from "@/components/Ticker";
@@ -20,6 +21,7 @@ export default function Home() {
       <CursorTrail />
       <Navbar />
       <HeroTitle />
+      <FeaturedHouse />
       <ComparisonBar />
       <Hero />
       <Ticker />

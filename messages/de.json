@@ -209,5 +209,30 @@
   "worldmap": {
     "label": "Wo Wir Tätig Sind",
     "title": "5.000+ Eigenschaften. 17 Länder. "
+  },
+  "results": {
+    "testimonials": {
+      "0": {
+        "metric": "60% → 88%",
+        "metricLabel": "Auslastungssteigerung",
+        "quote": "Dank Full Price ist die Auslastungsrate meiner Wohnungen gestiegen und ist von 60% auf 88% gesprungen.",
+        "author": "Antonella Baga",
+        "type": "BB Charme"
+      },
+      "1": {
+        "metric": "€180M+",
+        "metricLabel": "verwaltete Einnahmen",
+        "quote": "Ich erhielt professionelle externe Unterstützung, die reaktiv auf Marktveränderungen reagiert und die Gewinnmaximierung ermöglicht. Das Team ist sehr kompetent und zuverlässig.",
+        "author": "Matteo Pierattini",
+        "type": "Gourmet BB Villa Landucci"
+      },
+      "2": {
+        "metric": "100%",
+        "metricLabel": "Zeit gespart",
+        "quote": "Die Zusammenarbeit mit Full Price ermöglichte mir, mich auf das Wesentliche zu konzentrieren. Ich verschwende keine Tage mehr mit Tarifdefiniton. Jetzt kann ich mehr Zeit meinem Geschäft und mir selbst widmen.",
+        "author": "Stefano Oronti",
+        "type": "RomagnaB&B"
+      }
+    }
   }
 }

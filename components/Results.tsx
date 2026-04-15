@@ -28,6 +28,13 @@ export default function Results() {
       metric: t('results.testimonials.1.metric'),
       metricLabel: t('results.testimonials.1.metricLabel'),
     },
+    {
+      quote: t('results.testimonials.2.quote'),
+      author: t('results.testimonials.2.author'),
+      type: t('results.testimonials.2.type'),
+      metric: t('results.testimonials.2.metric'),
+      metricLabel: t('results.testimonials.2.metricLabel'),
+    },
   ];
 
   return (
@@ -67,13 +74,13 @@ export default function Results() {
         </div>
 
         {/* Testimonials */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           {testimonials.map((t, i) => (
             <RevealBlock
               key={i}
               variant={i % 2 === 0 ? "slide-left" : "slide-right"}
               delay={0.2 + i * 0.15}
-              className="glass rounded-2xl p-8 relative overflow-hidden group hover:border-[#03A4EF]/20 transition-all duration-300"
+              className="glass rounded-2xl p-6 relative overflow-hidden group hover:border-[#03A4EF]/20 transition-all duration-300"
             >
               {/* Quote mark */}
               <div className="absolute top-4 right-6 text-6xl text-[#03A4EF]/10 font-serif leading-none select-none">
@@ -118,7 +125,12 @@ export default function Results() {
           className="glass rounded-2xl p-8 flex flex-col md:flex-row items-center gap-8"
         >
           <div className="flex items-center gap-4 flex-shrink-0">
-            <div className="w-16 h-20 rounded-lg overflow-hidden shadow-lg">
+            <a
+              href="https://www.amazon.it/stores/Marco-Nicosia/author/B09MSD1TFZ?language=en&ref=ap_rdr&shoppingPortalEnabled=true"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-16 h-20 rounded-lg overflow-hidden shadow-lg cursor-pointer transition-transform duration-300 hover:scale-150 hover:z-10"
+            >
               <Image
                 src="https://www.full-price.it/wp-content/uploads/2023/10/full-price-revenue-management-extralberghiero-libri-revenue-management-extralberghiero-dx.png"
                 alt="Revenue Management Book"
@@ -127,8 +139,13 @@ export default function Results() {
                 className="w-full h-full object-cover"
                 unoptimized
               />
-            </div>
-            <div className="w-16 h-20 rounded-lg overflow-hidden shadow-lg -ml-4 mt-4">
+            </a>
+            <a
+              href="https://www.amazon.it/stores/Marco-Nicosia/author/B09MSD1TFZ?language=en&ref=ap_rdr&shoppingPortalEnabled=true"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-16 h-20 rounded-lg overflow-hidden shadow-lg -ml-4 mt-4 cursor-pointer transition-transform duration-300 hover:scale-150 hover:z-10"
+            >
               <Image
                 src="https://www.full-price.it/wp-content/uploads/2023/11/full-price-revenue-management-extralberghiero-libri-extra-book-guida-decisiva-emergere-dx.png"
                 alt="Extra Book"
@@ -137,7 +154,7 @@ export default function Results() {
                 className="w-full h-full object-cover"
                 unoptimized
               />
-            </div>
+            </a>
           </div>
           <div>
             <div className="text-xs font-semibold tracking-widest uppercase text-[#03A4EF] mb-2">

@@ -209,5 +209,30 @@
   "worldmap": {
     "label": "営業地域",
     "title": "5,000+ 件の物件。17ヶ国。 "
+  },
+  "results": {
+    "testimonials": {
+      "0": {
+        "metric": "60% → 88%",
+        "metricLabel": "稼働率の上昇",
+        "quote": "Full Price のおかげで、アパートの稼働率が 60% から 88% に上昇しました。",
+        "author": "Antonella Baga",
+        "type": "BB Charme"
+      },
+      "1": {
+        "metric": "€180M+",
+        "metricLabel": "管理収益",
+        "quote": "高度な専門的外部サポートを受けました。チームは市場の変化に即座に対応し、利益の最大化を支援します。",
+        "author": "Matteo Pierattini",
+        "type": "Gourmet BB Villa Landucci"
+      },
+      "2": {
+        "metric": "100%",
+        "metricLabel": "時間節約",
+        "quote": "Full Price との協力により、重要な事柄に集中できるようになりました。料金設定に何日も費やすことはなくなりました。ビジネスと自分自身に更に多くの時間を費やせます。",
+        "author": "Stefano Oronti",
+        "type": "RomagnaB&B"
+      }
+    }
   }
 }
