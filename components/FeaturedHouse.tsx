@@ -75,11 +75,13 @@ export default function FeaturedHouse() {
           <motion.div
             style={{
               opacity: fadeOverlayOpacity,
+              pointerEvents: 'none',
             }}
-            className="absolute inset-0 w-full h-full z-10 pointer-events-none"
-            pointerEvents="none"
+            className="absolute inset-0 w-full h-full z-10"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-transparent via-50% to-black/80" />
+            <div className="absolute inset-0" style={{
+              background: 'radial-gradient(ellipse 100% 100% at 50% 50%, transparent 30%, rgba(0, 0, 0, 0.7) 100%)'
+            }} />
           </motion.div>
 
           {/* Text overlay */}
