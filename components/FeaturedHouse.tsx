@@ -79,7 +79,7 @@ export default function FeaturedHouse() {
             className="absolute inset-0 w-full h-full z-10 pointer-events-none"
             pointerEvents="none"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-transparent via-50% to-black/80" />
           </motion.div>
 
           {/* Text overlay */}
