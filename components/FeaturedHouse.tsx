@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, useMotionTemplate } from 'framer-motion';
 import { useRef } from 'react';
 import Image from 'next/image';
 
@@ -26,15 +26,11 @@ export default function FeaturedHouse() {
   const textOpacity = useTransform(scrollYProgress, [0, 0.35], [0, 1]);
 
   // Mask-image: fades to transparent at borders during animation, becomes fully opaque when images reach position
-  const leftMaskImage = useTransform(scrollYProgress, [0, 0.65], [
-    'linear-gradient(to right, transparent 0%, black 25%, black 100%)',
-    'linear-gradient(to right, black 0%, black 100%)'
-  ]);
+  const leftFadePercent = useTransform(scrollYProgress, [0, 0.65], [50, 0]);
+  const leftMaskImage = useMotionTemplate`linear-gradient(to right, transparent 0%, black ${leftFadePercent}%, black 100%)`;
 
-  const rightMaskImage = useTransform(scrollYProgress, [0, 0.65], [
-    'linear-gradient(to left, transparent 0%, black 25%, black 100%)',
-    'linear-gradient(to left, black 0%, black 100%)'
-  ]);
+  const rightFadePercent = useTransform(scrollYProgress, [0, 0.65], [50, 0]);
+  const rightMaskImage = useMotionTemplate`linear-gradient(to left, transparent 0%, black ${rightFadePercent}%, black 100%)`;
 
   return (
     <section ref={ref} className="relative py-32 px-6 overflow-hidden">
