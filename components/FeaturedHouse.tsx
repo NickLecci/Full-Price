@@ -72,7 +72,7 @@ export default function FeaturedHouse() {
             />
           </motion.div>
 
-          {/* Fade overlay - appears during animation, disappears when images reach position */}
+          {/* Left fade overlay - for background image coming from left */}
           <motion.div
             style={{
               opacity: fadeOverlayOpacity,
@@ -81,7 +81,20 @@ export default function FeaturedHouse() {
             className="absolute inset-0 w-full h-full z-10"
           >
             <div className="absolute inset-0" style={{
-              background: 'linear-gradient(to right, rgba(0, 0, 0, 0.8) 0%, transparent 15%, transparent 85%, rgba(0, 0, 0, 0.8) 100%)'
+              background: 'linear-gradient(to right, rgba(0, 0, 0, 0.9) 0%, transparent 25%)'
+            }} />
+          </motion.div>
+
+          {/* Right fade overlay - for house cutout coming from right */}
+          <motion.div
+            style={{
+              opacity: fadeOverlayOpacity,
+              pointerEvents: 'none',
+            }}
+            className="absolute inset-0 w-full h-full z-10"
+          >
+            <div className="absolute inset-0" style={{
+              background: 'linear-gradient(to left, rgba(0, 0, 0, 0.9) 0%, transparent 25%)'
             }} />
           </motion.div>
 
