@@ -80,7 +80,7 @@ export default function FeaturedHouse() {
             className="absolute inset-0 w-full h-full z-10"
           >
             <div className="absolute inset-0" style={{
-              background: 'radial-gradient(ellipse 100% 100% at 50% 50%, transparent 30%, rgba(0, 0, 0, 0.7) 100%)'
+              background: 'radial-gradient(ellipse 100% 100% at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.9) 100%)'
             }} />
           </motion.div>
 
