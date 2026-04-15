@@ -33,7 +33,8 @@ export default function FeaturedHouse() {
       <div className="max-w-6xl mx-auto relative z-10">
         <div
           ref={containerRef}
-          className="relative rounded-2xl overflow-hidden shadow-2xl group h-[500px] md:h-[600px]"
+          className="relative rounded-2xl shadow-2xl group h-[500px] md:h-[600px]"
+          style={{ overflow: 'visible' }}
         >
           {/* Background - slides from LEFT */}
           <motion.div
