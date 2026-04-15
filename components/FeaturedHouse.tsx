@@ -27,10 +27,10 @@ export default function FeaturedHouse() {
 
   // Mask-image: fades to transparent at borders during animation, becomes fully opaque when images reach position
   const leftFadePercent = useTransform(scrollYProgress, [0, 0.65], [70, 0]);
-  const leftMaskImage = useMotionTemplate`linear-gradient(to right, transparent 0%, transparent 40%, black ${leftFadePercent}%, black 100%)`;
+  const leftMaskImage = useMotionTemplate`linear-gradient(to right, transparent 0%, black ${leftFadePercent}%, black 100%)`;
 
   const rightFadePercent = useTransform(scrollYProgress, [0, 0.65], [70, 0]);
-  const rightMaskImage = useMotionTemplate`linear-gradient(to left, transparent 0%, transparent 40%, black ${rightFadePercent}%, black 100%)`;
+  const rightMaskImage = useMotionTemplate`linear-gradient(to left, transparent 0%, black ${rightFadePercent}%, black 100%)`;
 
   return (
     <section ref={ref} className="relative py-32 px-6 overflow-hidden">
