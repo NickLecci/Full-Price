@@ -186,6 +186,28 @@
     "email": "info@full-price.it",
     "phone": "+39 055 0107987",
     "location": "Via Maria Malibran 67, Firenze, Italia",
-    "copyright": "© 2025 Full Price. Tutti i diritti riservati."
+    "copyright": "© 2025 Full Price. Tutti i diritti riservati.",
+    "stats": {
+      "0": {
+        "label": "Proprietà Attive",
+        "description": "Gestite in tutto il mondo"
+      },
+      "1": {
+        "label": "Ricavi Gestiti",
+        "description": "Annualmente nel portafoglio"
+      },
+      "2": {
+        "label": "Paesi Serviti",
+        "description": "Presenza globale"
+      },
+      "3": {
+        "label": "Fondato",
+        "description": "Anni di esperienza"
+      }
+    }
+  },
+  "worldmap": {
+    "label": "Dove Operiamo",
+    "title": "5.000+ Proprietà. 17 Paesi. "
   }
 }

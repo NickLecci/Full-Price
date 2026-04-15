@@ -1,21 +1,23 @@
-"use client";
+'use client';
 
-import { motion } from "framer-motion";
-
-const items = [
-  "4,000+ Properties Managed",
-  "85 Cities Worldwide",
-  "€150M+ Annual Revenue",
-  "17 Countries",
-  "Revenue Plan",
-  "Revenue Coaching",
-  "Full Vision",
-  "Full Scaling",
-  "Florence · Milan · London · Miami · Dubai",
-  "Non-Hotel Revenue Management Since 2017",
-];
+import { motion } from 'framer-motion';
+import { useTranslations } from '@/lib/TranslationContext';
 
 export default function Ticker() {
+  const { t } = useTranslations();
+
+  const items = [
+    t('footer.stats.0.label'),
+    '85 Cities Worldwide',
+    t('footer.stats.1.label'),
+    t('footer.stats.2.label'),
+    t('services.revenuePlan.title'),
+    t('services.revenueCoaching.title'),
+    t('services.fullVision.title'),
+    t('services.fullScaling.title'),
+    'Florence · Milan · London · Miami · Dubai',
+    'Non-Hotel Revenue Management Since 2017',
+  ];
   const doubled = [...items, ...items];
 
   return (

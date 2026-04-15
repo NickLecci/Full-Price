@@ -8,28 +8,27 @@ import Image from "next/image";
 import AnimatedText from "./AnimatedText";
 import RevealBlock from "./RevealBlock";
 
-const testimonials = [
-  {
-    quote:
-      "Our occupancy jumped from 60% to 88% within the first season. Full Price didn't just manage rates — they transformed how we think about our business.",
-    author: "Property Manager, Tuscany",
-    type: "B&B • 8 Units",
-    metric: "+28%",
-    metricLabel: "Occupancy Increase",
-  },
-  {
-    quote:
-      "Having a team that responds to market changes in real time is invaluable. We stopped losing weekends to competitor undercutting overnight.",
-    author: "Owner, Apartment Complex",
-    type: "Apartments • 12 Units",
-    metric: "+35%",
-    metricLabel: "Revenue Growth",
-  },
-];
-
 export default function Results() {
+  const { t } = useTranslations();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-15%" });
+
+  const testimonials = [
+    {
+      quote: t('results.testimonials.0.quote'),
+      author: t('results.testimonials.0.author'),
+      type: t('results.testimonials.0.type'),
+      metric: t('results.testimonials.0.metric'),
+      metricLabel: t('results.testimonials.0.metricLabel'),
+    },
+    {
+      quote: t('results.testimonials.1.quote'),
+      author: t('results.testimonials.1.author'),
+      type: t('results.testimonials.1.type'),
+      metric: t('results.testimonials.1.metric'),
+      metricLabel: t('results.testimonials.1.metricLabel'),
+    },
+  ];
 
   return (
     <section id="results" className="relative py-32 px-6 overflow-hidden" style={{
@@ -56,7 +55,7 @@ export default function Results() {
             transition={{ duration: 0.5 }}
             className="inline-block text-xs font-semibold tracking-widest uppercase text-[#03A4EF] mb-4"
           >
-            Client Results
+            Results
           </motion.span>
           <RevealBlock variant="slide-up" delay={0.1} className="text-4xl md:text-5xl font-bold text-[#f0f6fc] leading-tight" style={{ fontFamily: "var(--font-space)" }}>
             <AnimatedText text="Real Numbers" mode="words" staggerDelay={0.06} />

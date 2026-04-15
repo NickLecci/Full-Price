@@ -186,6 +186,28 @@
     "email": "info@full-price.it",
     "phone": "+39 055 0107987",
     "location": "Via Maria Malibran 67, Florence, Italy",
-    "copyright": "© 2025 Full Price. All rights reserved."
+    "copyright": "© 2025 Full Price. All rights reserved.",
+    "stats": {
+      "0": {
+        "label": "Active Properties",
+        "description": "Managed worldwide"
+      },
+      "1": {
+        "label": "Revenue Managed",
+        "description": "Annually across portfolio"
+      },
+      "2": {
+        "label": "Countries Served",
+        "description": "Global presence"
+      },
+      "3": {
+        "label": "Founded",
+        "description": "Years of expertise"
+      }
+    }
+  },
+  "worldmap": {
+    "label": "Where We Operate",
+    "title": "5,000+ Properties. 17 Countries. "
   }
 }

@@ -186,6 +186,28 @@
     "email": "info@full-price.it",
     "phone": "+39 055 0107987",
     "location": "Via Maria Malibran 67, フィレンツェ, イタリア",
-    "copyright": "© 2025 Full Price. すべての権利を保有しています。"
+    "copyright": "© 2025 Full Price. すべての権利を保有しています。",
+    "stats": {
+      "0": {
+        "label": "アクティブプロパティ",
+        "description": "世界中で管理"
+      },
+      "1": {
+        "label": "管理収益",
+        "description": "ポートフォリオ年間"
+      },
+      "2": {
+        "label": "サービス国",
+        "description": "グローバルプレゼンス"
+      },
+      "3": {
+        "label": "設立",
+        "description": "年の経験"
+      }
+    }
+  },
+  "worldmap": {
+    "label": "営業地域",
+    "title": "5,000+ 件の物件。17ヶ国。 "
   }
 }

@@ -5,7 +5,7 @@ import { Locale } from '@/i18n.config';
 
 interface TranslationContextType {
   locale: Locale;
-  t: (key: string) => string;
+  t: (key: string) => any;
   messages: Record<string, any>;
 }
 
@@ -20,7 +20,7 @@ export function TranslationProvider({
   locale: Locale;
   messages: Record<string, any>;
 }) {
-  const t = (key: string): string => {
+  const t = (key: string): any => {
     const keys = key.split('.');
     let value: any = messages;
 

@@ -1,19 +1,21 @@
-"use client";
+'use client';
 
-import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
-
-const videos = [
-  { id: "Fe0HoPs4Tp0", title: "Video 1" },
-  { id: "_BXTpJ-tWQ8", title: "Video 2" },
-  { id: "onqNuJpBCVA", title: "Video 3" },
-  { id: "xWD3deCRp0k", title: "Featured Video" },
-];
+import { motion, useInView } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { useTranslations } from '@/lib/TranslationContext';
 
 export default function VideoCarousel() {
+  const { t } = useTranslations();
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-15%" });
+  const inView = useInView(ref, { once: true, margin: '-15%' });
   const [activeIndex, setActiveIndex] = useState(0);
+
+  const videos = [
+    { id: 'Fe0HoPs4Tp0', title: t('videos.titles.0') },
+    { id: '_BXTpJ-tWQ8', title: t('videos.titles.1') },
+    { id: 'onqNuJpBCVA', title: t('videos.titles.2') },
+    { id: 'xWD3deCRp0k', title: t('videos.titles.3') },
+  ];
 
   const nextVideo = () => {
     setActiveIndex((prev) => (prev + 1) % videos.length);
@@ -43,13 +45,13 @@ export default function VideoCarousel() {
           className="text-center mb-16"
         >
           <span className="inline-block text-xs font-semibold tracking-widest uppercase text-[#03A4EF] mb-4">
-            Learn From The Experts
+            {t('videos.label')}
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-[#f0f6fc] leading-tight">
-            Full Price Insights & Strategies
+            {t('videos.title')}
           </h2>
           <p className="mt-4 text-[#8b949e] max-w-2xl mx-auto">
-            Watch our latest videos on revenue management, pricing strategies, and market insights.
+            {t('videos.description')}
           </p>
         </motion.div>
 
@@ -73,9 +75,9 @@ export default function VideoCarousel() {
           <div className="relative w-full bg-[#0d1117] rounded-2xl overflow-hidden" style={{ paddingBottom: "56.25%" }}>
             <iframe
               key={activeIndex}
-              src={`https://www.youtube.com/embed/${videos[activeIndex].id}?autoplay=1`}
+              src={`https://www.youtube.com/embed/${videos[activeIndex].id}`}
               title={videos[activeIndex].title}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
               className="absolute top-0 left-0 w-full h-full border-0"
             />
@@ -91,7 +93,7 @@ export default function VideoCarousel() {
             onClick={prevVideo}
             className="px-6 py-3 rounded-full border border-[#03A4EF]/30 text-[#03A4EF] hover:bg-[#03A4EF]/10 transition-all"
           >
-            ← Previous
+            {t('videos.previous')}
           </motion.button>
 
           <motion.div
@@ -120,7 +122,7 @@ export default function VideoCarousel() {
             onClick={nextVideo}
             className="px-6 py-3 rounded-full border border-[#03A4EF]/30 text-[#03A4EF] hover:bg-[#03A4EF]/10 transition-all"
           >
-            Next →
+            {t('videos.next')}
           </motion.button>
         </div>
 

@@ -7,38 +7,42 @@ import { useRef } from "react";
 import AnimatedText from "./AnimatedText";
 import RevealBlock from "./RevealBlock";
 
-const steps = [
+type Step = {
+  number: string;
+  title: string;
+  description: string;
+  details: string[];
+};
+
+const getSteps = (t: (key: string) => any): Step[] => [
   {
     number: "01",
-    title: "Market Analysis",
-    description:
-      "We analyze your property, local market dynamics, competitors, seasonality patterns, and historical data. This comprehensive audit takes ~1 month and forms the foundation of your strategy.",
-    details: ["Competitor benchmarking", "Demand forecasting", "Seasonal mapping", "Channel audit"],
+    title: t('process.steps.0.title'),
+    description: t('process.steps.0.description'),
+    details: t('process.steps.0.details'),
   },
   {
     number: "02",
-    title: "Strategy Design",
-    description:
-      "Our revenue managers craft a bespoke pricing strategy using our proprietary algorithms. Every rate, every channel, every policy — optimized for your specific property type and market.",
-    details: ["Dynamic rate matrix", "Channel mix strategy", "OTA optimization", "Minimum stay rules"],
+    title: t('process.steps.1.title'),
+    description: t('process.steps.1.description'),
+    details: t('process.steps.1.details'),
   },
   {
     number: "03",
-    title: "Live Optimization",
-    description:
-      "We take over daily rate management. Our team monitors market changes in real time and adjusts pricing continuously, keeping your property ahead of the curve — every single day.",
-    details: ["Daily rate updates", "Event-based surges", "Last-minute yield", "Performance reporting"],
+    title: t('process.steps.2.title'),
+    description: t('process.steps.2.description'),
+    details: t('process.steps.2.details'),
   },
   {
     number: "04",
-    title: "Sustainable Growth",
-    description:
-      "With stable revenue growth, we identify expansion opportunities. From new properties to new markets — you scale with confidence, backed by data, not assumptions.",
-    details: ["Growth forecasting", "Expansion analysis", "KPI tracking", "Quarterly reviews"],
+    title: t('process.steps.3.title'),
+    description: t('process.steps.3.description'),
+    details: t('process.steps.3.details'),
   },
 ];
 
 export default function Process() {
+  const { t } = useTranslations();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-15%" });
 
@@ -64,13 +68,13 @@ export default function Process() {
             transition={{ duration: 0.5 }}
             className="inline-block text-xs font-semibold tracking-widest uppercase text-[#03A4EF] mb-4"
           >
-            How It Works
+            {t('process.label')}
           </motion.span>
           <RevealBlock variant="slide-up" delay={0.1} className="text-4xl md:text-5xl font-bold text-[#f0f6fc] leading-tight" style={{ fontFamily: "var(--font-space)" }}>
-            <AnimatedText text="From First Analysis" mode="words" staggerDelay={0.07} />
+            <AnimatedText text={t('process.title')} mode="words" staggerDelay={0.07} />
             <br />
             <span className="gradient-text">
-              <AnimatedText text="To Lasting Growth" mode="words" staggerDelay={0.06} containerDelay={0.25} />
+              <AnimatedText text={t('process.subtitle')} mode="words" staggerDelay={0.06} containerDelay={0.25} />
             </span>
           </RevealBlock>
         </div>
@@ -91,7 +95,7 @@ export default function Process() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-            {steps.map((step, i) => (
+            {getSteps(t).map((step, i) => (
               <motion.div
                 key={step.number}
                 initial={{ opacity: 0, y: 40 }}
@@ -143,7 +147,7 @@ export default function Process() {
                 </div>
 
                 {/* Arrow connector (desktop) */}
-                {i < steps.length - 1 && (
+                {i < getSteps(t).length - 1 && (
                   <div className="hidden lg:block absolute top-8 -right-4 z-10 text-[#03A4EF]/40 text-lg">
                     →
                   </div>

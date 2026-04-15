@@ -1,11 +1,12 @@
-"use client";
+'use client';
 
-import { useState, useEffect, useRef, useMemo } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
-import * as d3geo from "d3-geo";
-import * as topojson from "topojson-client";
-import type { Topology } from "topojson-specification";
-import type { GeometryCollection } from "topojson-specification";
+import { useState, useEffect, useRef, useMemo } from 'react';
+import { motion, useInView, AnimatePresence } from 'framer-motion';
+import * as d3geo from 'd3-geo';
+import * as topojson from 'topojson-client';
+import type { Topology } from 'topojson-specification';
+import type { GeometryCollection } from 'topojson-specification';
+import { useTranslations } from '@/lib/TranslationContext';
 
 // ─── Real cities from Full Price website ─────────────────────────────────────
 const italianCities = [
@@ -74,8 +75,9 @@ const W = 960;
 const H = 500;
 
 export default function WorldMap() {
+  const { t } = useTranslations();
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10%" });
+  const inView = useInView(ref, { once: true, margin: '-10%' });
   const [countryPaths, setCountryPaths] = useState<string[]>([]);
   const [tooltip, setTooltip] = useState<{ name: string; x: number; y: number } | null>(null);
   const [pulseKey, setPulseKey] = useState(0);
@@ -136,7 +138,7 @@ export default function WorldMap() {
             transition={{ duration: 0.5 }}
             className="inline-block text-xs font-semibold tracking-widest uppercase text-[#03A4EF] mb-4"
           >
-            Where We Operate
+            {t('worldmap.label')}
           </motion.span>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -145,7 +147,7 @@ export default function WorldMap() {
             className="text-4xl md:text-5xl font-bold text-[#f0f6fc] leading-tight"
             style={{ fontFamily: "var(--font-space)" }}
           >
-            5,000+ Properties.
+            {t('worldmap.title')}
             <br />
             <span className="gradient-text">17 Countries. </span>
             <span className="rainbow-one">ONE</span>

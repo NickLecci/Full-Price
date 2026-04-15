@@ -1,36 +1,37 @@
-"use client";
+'use client';
 
-import { motion, useInView, useMotionValue, useSpring, animate } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
+import { motion, useInView, useMotionValue, useSpring, animate } from 'framer-motion';
+import { useRef, useEffect, useState } from 'react';
+import { useTranslations } from '@/lib/TranslationContext';
 
-const stats = [
+const getStats = (t: (key: string) => string) => [
   {
-    prefix: "",
+    prefix: '',
     value: 5000,
-    suffix: "+",
-    label: "Properties Managed",
-    description: "Across apartments, B&Bs, and agritourisms worldwide",
+    suffix: '+',
+    label: t('footer.stats.0.label'),
+    description: t('footer.stats.0.description'),
   },
   {
-    prefix: "€",
+    prefix: '€',
     value: 180,
-    suffix: "M+",
-    label: "Annual Revenue Managed",
-    description: "In optimized bookings and pricing outcomes",
+    suffix: 'M+',
+    label: t('footer.stats.1.label'),
+    description: t('footer.stats.1.description'),
   },
   {
-    prefix: "",
+    prefix: '',
     value: 17,
-    suffix: "",
-    label: "Countries Worldwide",
-    description: "From Florence to Miami, London to Dubai",
+    suffix: '',
+    label: t('footer.stats.2.label'),
+    description: t('footer.stats.2.description'),
   },
   {
-    prefix: "",
+    prefix: '',
     value: 2017,
-    suffix: "",
-    label: "Founded in Florence",
-    description: "8+ years of non-hotel revenue expertise",
+    suffix: '',
+    label: t('footer.stats.3.label'),
+    description: t('footer.stats.3.description'),
   },
 ];
 
@@ -70,6 +71,7 @@ function AnimatedNumber({
 }
 
 export default function Stats() {
+  const { t } = useTranslations();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-20%" });
 
@@ -89,7 +91,7 @@ export default function Stats() {
 
       <div ref={ref} className="max-w-7xl mx-auto">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-4">
-          {stats.map((stat, i) => (
+          {getStats(t).map((stat, i) => (
             <motion.div
               key={stat.label}
               initial={{ opacity: 0, y: 30 }}
