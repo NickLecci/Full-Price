@@ -25,8 +25,16 @@ export default function FeaturedHouse() {
   const textY = useTransform(scrollYProgress, [0, 0.65], [100, 0]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.35], [0, 1]);
 
-  // Fade overlay: visible during animation, disappears when images reach position
-  const fadeOverlayOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
+  // Mask-image: fades to transparent at borders during animation, becomes fully opaque when images reach position
+  const leftMaskImage = useTransform(scrollYProgress, [0, 0.65], [
+    'linear-gradient(to right, transparent 0%, black 25%, black 100%)',
+    'linear-gradient(to right, black 0%, black 100%)'
+  ]);
+
+  const rightMaskImage = useTransform(scrollYProgress, [0, 0.65], [
+    'linear-gradient(to left, transparent 0%, black 25%, black 100%)',
+    'linear-gradient(to left, black 0%, black 100%)'
+  ]);
 
   return (
     <section ref={ref} className="relative py-32 px-6 overflow-hidden">
@@ -41,8 +49,8 @@ export default function FeaturedHouse() {
             style={{
               x: fullImageX,
               opacity: fullImageOpacity,
-              maskImage: `linear-gradient(to right, transparent 0%, black 25%, black 100%)`,
-              WebkitMaskImage: `linear-gradient(to right, transparent 0%, black 25%, black 100%)`,
+              maskImage: leftMaskImage,
+              WebkitMaskImage: leftMaskImage,
             }}
             className="absolute inset-0 w-full h-full"
           >
@@ -62,8 +70,8 @@ export default function FeaturedHouse() {
             style={{
               x: cutoutX,
               opacity: cutoutOpacity,
-              maskImage: `linear-gradient(to left, transparent 0%, black 25%, black 100%)`,
-              WebkitMaskImage: `linear-gradient(to left, transparent 0%, black 25%, black 100%)`,
+              maskImage: rightMaskImage,
+              WebkitMaskImage: rightMaskImage,
             }}
             className="absolute inset-0 w-full h-full"
           >
