@@ -25,6 +25,9 @@ export default function FeaturedHouse() {
   const textY = useTransform(scrollYProgress, [0, 0.65], [100, 0]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.35], [0, 1]);
 
+  // Fade overlay: visible during animation, disappears when images reach position
+  const fadeOverlayOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
+
   return (
     <section ref={ref} className="relative py-32 px-6 overflow-hidden">
       <div className="max-w-6xl mx-auto relative z-10">
@@ -66,6 +69,17 @@ export default function FeaturedHouse() {
               quality={90}
               className="w-full h-full object-cover"
             />
+          </motion.div>
+
+          {/* Fade overlay - appears during animation, disappears when images reach position */}
+          <motion.div
+            style={{
+              opacity: fadeOverlayOpacity,
+            }}
+            className="absolute inset-0 w-full h-full z-10 pointer-events-none"
+            pointerEvents="none"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black" />
           </motion.div>
 
           {/* Text overlay */}
