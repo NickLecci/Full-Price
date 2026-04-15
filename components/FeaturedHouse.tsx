@@ -41,6 +41,8 @@ export default function FeaturedHouse() {
             style={{
               x: fullImageX,
               opacity: fullImageOpacity,
+              maskImage: `linear-gradient(to right, transparent 0%, black 25%, black 100%)`,
+              WebkitMaskImage: `linear-gradient(to right, transparent 0%, black 25%, black 100%)`,
             }}
             className="absolute inset-0 w-full h-full"
           >
@@ -60,6 +62,8 @@ export default function FeaturedHouse() {
             style={{
               x: cutoutX,
               opacity: cutoutOpacity,
+              maskImage: `linear-gradient(to left, transparent 0%, black 25%, black 100%)`,
+              WebkitMaskImage: `linear-gradient(to left, transparent 0%, black 25%, black 100%)`,
             }}
             className="absolute inset-0 w-full h-full"
           >
@@ -72,31 +76,6 @@ export default function FeaturedHouse() {
             />
           </motion.div>
 
-          {/* Left fade overlay - for background image coming from left */}
-          <motion.div
-            style={{
-              opacity: fadeOverlayOpacity,
-              pointerEvents: 'none',
-            }}
-            className="absolute inset-0 w-full h-full z-10"
-          >
-            <div className="absolute inset-0" style={{
-              background: 'linear-gradient(to right, rgba(0, 0, 0, 0.9) 0%, transparent 25%)'
-            }} />
-          </motion.div>
-
-          {/* Right fade overlay - for house cutout coming from right */}
-          <motion.div
-            style={{
-              opacity: fadeOverlayOpacity,
-              pointerEvents: 'none',
-            }}
-            className="absolute inset-0 w-full h-full z-10"
-          >
-            <div className="absolute inset-0" style={{
-              background: 'linear-gradient(to left, rgba(0, 0, 0, 0.9) 0%, transparent 25%)'
-            }} />
-          </motion.div>
 
           {/* Text overlay */}
           <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12 text-white z-20">
