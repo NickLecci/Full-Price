@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
 import HeroTitle from "@/components/HeroTitle";
-import FeaturedHouse from "@/components/FeaturedHouse";
+import ScrollyVideo from "@/components/ScrollyVideo";
 import ComparisonBar from "@/components/ComparisonBar";
 import Hero from "@/components/Hero";
 import Ticker from "@/components/Ticker";
@@ -14,14 +14,15 @@ import VideoCarousel from "@/components/VideoCarousel";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 import CursorTrail from "@/components/CursorTrail";
+import StickyBookCTA from "@/components/StickyBookCTA";
 
 export default function Home() {
   return (
-    <main className="relative overflow-x-hidden">
+    <main className="relative">
       <CursorTrail />
       <Navbar />
       <HeroTitle />
-      <FeaturedHouse />
+      <ScrollyVideo />
       <ComparisonBar />
       <Hero />
       <Ticker />
@@ -34,6 +35,7 @@ export default function Home() {
       <VideoCarousel />
       <CTA />
       <Footer />
+      <StickyBookCTA />
     </main>
   );
 }

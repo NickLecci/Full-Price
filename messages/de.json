@@ -31,10 +31,20 @@
       "occupancy": "Auslastungsergebnis"
     }
   },
+  "scrollyVideo": {
+    "step1": "Wir starten als Partner",
+    "step2": "Du siehst den Unterschied",
+    "step3": "Du liebst die Ergebnisse"
+  },
+  "stickyCta": {
+    "book": "Kostenlose Beratung buchen"
+  },
   "comparisonBar": {
-    "without": "Ohne uns",
-    "with": "Mit uns",
-    "message": "Wir steigern Ihre Gewinne"
+    "without": "Ohne Full Price",
+    "with": "Mit Full Price",
+    "message": "Wir steigern Ihre Gewinne",
+    "upliftLabel": "Durchschnittlicher Umsatzanstieg",
+    "caption": "Gemessen an Tausenden Unterkünften · seit 2017"
   },
   "services": {
     "label": "Was wir tun",

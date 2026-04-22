@@ -31,10 +31,20 @@
       "occupancy": "稼働率結果"
     }
   },
+  "scrollyVideo": {
+    "step1": "パートナーとして始まる",
+    "step2": "違いが見える",
+    "step3": "結果に満足する"
+  },
+  "stickyCta": {
+    "book": "無料相談を予約"
+  },
   "comparisonBar": {
-    "without": "私たちなしで",
-    "with": "私たちと一緒に",
-    "message": "あなたの利益を増やします"
+    "without": "Full Priceなし",
+    "with": "Full Priceあり",
+    "message": "あなたの利益を増やします",
+    "upliftLabel": "平均収益増加率",
+    "caption": "数千物件で計測 · 2017年より"
   },
   "services": {
     "label": "私たちが提供すること",

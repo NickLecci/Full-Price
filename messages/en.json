@@ -31,10 +31,20 @@
       "occupancy": "Occupancy Result"
     }
   },
+  "scrollyVideo": {
+    "step1": "We start like partners",
+    "step2": "You see the difference",
+    "step3": "You love the results"
+  },
+  "stickyCta": {
+    "book": "Book a free consultation"
+  },
   "comparisonBar": {
-    "without": "Without Us",
-    "with": "With Us",
-    "message": "We Boost Your Profits"
+    "without": "Without Full Price",
+    "with": "With Full Price",
+    "message": "We Boost Your Profits",
+    "upliftLabel": "Average revenue uplift",
+    "caption": "Measured across thousands of properties · since 2017"
   },
   "services": {
     "label": "What We Do",

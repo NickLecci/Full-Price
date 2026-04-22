@@ -31,10 +31,20 @@
       "occupancy": "Resultado de Ocupación"
     }
   },
+  "scrollyVideo": {
+    "step1": "Empezamos como socios",
+    "step2": "Ves la diferencia",
+    "step3": "Amas los resultados"
+  },
+  "stickyCta": {
+    "book": "Reserva una consulta gratuita"
+  },
   "comparisonBar": {
-    "without": "Sin Nosotros",
-    "with": "Con Nosotros",
-    "message": "Aumentamos Sus Ganancias"
+    "without": "Sin Full Price",
+    "with": "Con Full Price",
+    "message": "Aumentamos Sus Ganancias",
+    "upliftLabel": "Incremento medio de ingresos",
+    "caption": "Medido en miles de propiedades · desde 2017"
   },
   "services": {
     "label": "Qué Hacemos",

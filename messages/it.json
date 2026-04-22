@@ -31,10 +31,20 @@
       "occupancy": "Risultato Occupazione"
     }
   },
+  "scrollyVideo": {
+    "step1": "Iniziamo come partner",
+    "step2": "Vedi la differenza",
+    "step3": "Ami i risultati"
+  },
+  "stickyCta": {
+    "book": "Prenota una consulenza gratuita"
+  },
   "comparisonBar": {
-    "without": "Senza di Noi",
-    "with": "Con Noi",
-    "message": "Aumentiamo i Tuoi Profitti"
+    "without": "Senza Full Price",
+    "with": "Con Full Price",
+    "message": "Aumentiamo i Tuoi Profitti",
+    "upliftLabel": "Aumento medio dei ricavi",
+    "caption": "Misurato su migliaia di strutture · dal 2017"
   },
   "services": {
     "label": "Cosa Facciamo",

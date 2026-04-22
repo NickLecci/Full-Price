@@ -150,7 +150,7 @@ export default function Hero() {
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start start", "end start"] });
   const yLeft = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
   const yRight = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+  const opacity = useTransform(scrollYProgress, [0.75, 1], [1, 0]);
 
   const words = ["B&Bs", "Villas", "Apartments", "Agritourisms"];
   const [wordIndex, setWordIndex] = useState(0);
@@ -183,11 +183,11 @@ export default function Hero() {
 
           <div
             className="text-5xl md:text-6xl xl:text-7xl font-bold leading-[1.15] tracking-tight mb-6"
-            style={{ fontFamily: "var(--font-inter)" }}
+            style={{ fontFamily: "var(--font-inter)", textShadow: "0 0 24px rgba(255,255,255,0.08)" }}
           >
-            <AnimatedText text={t('hero.headline').split(' for ')[0]} mode="words" staggerDelay={0.06} className="text-[#f0f6fc]" />
+            <AnimatedText text={t('hero.headline').split(' for ')[0]} mode="words" staggerDelay={0.06} className="text-white" />
             <br />
-            <AnimatedText text="for Your" mode="words" staggerDelay={0.06} containerDelay={0.3} className="text-[#f0f6fc]" />
+            <AnimatedText text="for Your" mode="words" staggerDelay={0.06} containerDelay={0.3} className="text-white" />
             <span className="relative inline-block">
               <span className="invisible select-none" aria-hidden>Agritourisms</span>
               <AnimatePresence mode="wait">

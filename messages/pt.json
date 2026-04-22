@@ -31,10 +31,20 @@
       "occupancy": "Resultado de Ocupação"
     }
   },
+  "scrollyVideo": {
+    "step1": "Começamos como parceiros",
+    "step2": "Você vê a diferença",
+    "step3": "Você ama os resultados"
+  },
+  "stickyCta": {
+    "book": "Agende uma consultoria grátis"
+  },
   "comparisonBar": {
-    "without": "Sem Nós",
-    "with": "Com Nós",
-    "message": "Aumentamos Seus Lucros"
+    "without": "Sem Full Price",
+    "with": "Com Full Price",
+    "message": "Aumentamos Seus Lucros",
+    "upliftLabel": "Aumento médio de receita",
+    "caption": "Medido em milhares de propriedades · desde 2017"
   },
   "services": {
     "label": "O Que Fazemos",
