@@ -39,6 +39,75 @@
   "stickyCta": {
     "book": "Book a free consultation"
   },
+  "editorial": {
+    "statement": {
+      "eyebrow": "The approach",
+      "headline": "Since 2017, we've quietly turned thousands of properties ||into portfolios.",
+      "body": "Full Price is a non-hotel revenue management studio. We price your rooms the way the best hotels price theirs — only we do it for villas, agritourisms, B&Bs, and apartments. Your guests never notice the algorithm; your accountant always does."
+    },
+    "revenue": {
+      "eyebrow": "Average uplift",
+      "body": "Across our managed portfolio, owners typically see a 32% increase in annual revenue within the first twelve months — without raising prices, without new tools, without extra staff.",
+      "caption": "Measured across thousands of properties · since 2017.",
+      "without": "Without Full Price",
+      "with": "With Full Price"
+    },
+    "pullQuote": {
+      "text": "We don't believe in revenue hacks. We believe in rigour — applied daily, to the right rate, on the right night, for the right guest.",
+      "author": "Marco Nicosia, founder · Full Price"
+    },
+    "services": {
+      "eyebrow": "What we do",
+      "headline": "Four ways we work — one mission: more revenue.",
+      "revenuePlan": {
+        "title": "Revenue Plan",
+        "body": "Fully outsourced dynamic pricing. We update your rates daily based on demand signals, local events, competitor moves and historical performance."
+      },
+      "coaching": {
+        "title": "Revenue Coaching",
+        "body": "For operators who want to keep pricing in-house but need the playbook. Weekly sessions, shared dashboard, full transparency."
+      },
+      "distribution": {
+        "title": "Channel Management",
+        "body": "Airbnb, Booking, Vrbo, direct — unified inventory, parity rules, automated rate distribution. No overbookings, no leakage."
+      },
+      "insights": {
+        "title": "Market Intelligence",
+        "body": "Quarterly market reports for your destination. Know what your neighbours are charging before they do."
+      }
+    },
+    "process": {
+      "eyebrow": "How we work",
+      "headline": "Three months from first call to stable uplift.",
+      "discovery": {
+        "duration": "Week 1–2",
+        "title": "Discovery",
+        "body": "We audit your historical data, current pricing and distribution setup. You receive a written diagnosis within ten working days."
+      },
+      "setup": {
+        "duration": "Week 3–6",
+        "title": "Setup",
+        "body": "We connect your PMS, calibrate the algorithm to your property, and agree on pricing boundaries. You approve before anything goes live."
+      },
+      "operate": {
+        "duration": "Week 7 onward",
+        "title": "Operate",
+        "body": "Daily rate adjustments, weekly reports, monthly strategy calls. You watch your ADR climb."
+      }
+    },
+    "close": {
+      "eyebrow": "Next step",
+      "headline": "Talk to a human — ||no decks, no demos.",
+      "cta": "Book a 30-min call",
+      "email": "or write hello@fullprice.com"
+    },
+    "footer": {
+      "tagline": "Non-hotel revenue management, done quietly, since 2017.",
+      "address1": "Via dell'Indipendenza 12",
+      "address2": "40126 Bologna, Italy",
+      "since": "Trusted since 2017"
+    }
+  },
   "comparisonBar": {
     "without": "Without Full Price",
     "with": "With Full Price",

@@ -39,6 +39,75 @@
   "stickyCta": {
     "book": "Kostenlose Beratung buchen"
   },
+  "editorial": {
+    "statement": {
+      "eyebrow": "Der Ansatz",
+      "headline": "Seit 2017 verwandeln wir still Tausende Unterkünfte ||in Portfolios.",
+      "body": "Full Price ist ein Revenue-Management-Studio für Nicht-Hotels. Wir setzen Preise für Villen, Agriturismos, B&Bs und Apartments genauso wie die besten Hotels ihre Zimmer bepreisen. Ihre Gäste bemerken den Algorithmus nie; Ihr Steuerberater schon."
+    },
+    "revenue": {
+      "eyebrow": "Durchschnittlicher Anstieg",
+      "body": "In unserem verwalteten Portfolio sehen Eigentümer typischerweise einen Umsatzanstieg von 32% im ersten Jahr — ohne Preiserhöhungen, ohne neue Tools, ohne zusätzliches Personal.",
+      "caption": "Gemessen an Tausenden Unterkünften · seit 2017.",
+      "without": "Ohne Full Price",
+      "with": "Mit Full Price"
+    },
+    "pullQuote": {
+      "text": "Wir glauben nicht an Revenue-Tricks. Wir glauben an Disziplin — täglich angewandt, auf die richtige Rate, in der richtigen Nacht, für den richtigen Gast.",
+      "author": "Marco Nicosia, Gründer · Full Price"
+    },
+    "services": {
+      "eyebrow": "Was wir tun",
+      "headline": "Vier Arbeitsweisen — eine Mission: mehr Umsatz.",
+      "revenuePlan": {
+        "title": "Revenue Plan",
+        "body": "Vollständig ausgelagertes Dynamic Pricing. Wir aktualisieren Ihre Preise täglich basierend auf Nachfrage, lokalen Events, Wettbewerbern und historischer Performance."
+      },
+      "coaching": {
+        "title": "Revenue Coaching",
+        "body": "Für Betreiber, die das Pricing intern behalten wollen, aber das Handbuch brauchen. Wöchentliche Sessions, geteiltes Dashboard, volle Transparenz."
+      },
+      "distribution": {
+        "title": "Channel Management",
+        "body": "Airbnb, Booking, Vrbo, direkt — einheitliches Inventar, Paritätsregeln, automatisierte Tarifverteilung. Keine Überbuchungen, keine Verluste."
+      },
+      "insights": {
+        "title": "Market Intelligence",
+        "body": "Quartalsberichte für Ihre Destination. Wissen Sie, was die Nachbarn verlangen, bevor sie es selbst wissen."
+      }
+    },
+    "process": {
+      "eyebrow": "Wie wir arbeiten",
+      "headline": "Drei Monate vom ersten Call zum stabilen Uplift.",
+      "discovery": {
+        "duration": "Woche 1–2",
+        "title": "Discovery",
+        "body": "Wir auditieren Ihre historischen Daten, das aktuelle Pricing und das Distributionssetup. Sie erhalten eine schriftliche Diagnose innerhalb von zehn Arbeitstagen."
+      },
+      "setup": {
+        "duration": "Woche 3–6",
+        "title": "Setup",
+        "body": "Wir verbinden Ihr PMS, kalibrieren den Algorithmus auf Ihre Unterkunft und vereinbaren Preisgrenzen. Sie genehmigen, bevor irgendetwas live geht."
+      },
+      "operate": {
+        "duration": "Ab Woche 7",
+        "title": "Operate",
+        "body": "Tägliche Preisanpassungen, wöchentliche Berichte, monatliche Strategie-Calls. Sie sehen Ihren ADR steigen."
+      }
+    },
+    "close": {
+      "eyebrow": "Nächster Schritt",
+      "headline": "Sprechen Sie mit einem Menschen — ||keine Folien, keine Demos.",
+      "cta": "30-Min-Call buchen",
+      "email": "oder schreiben: hello@fullprice.com"
+    },
+    "footer": {
+      "tagline": "Revenue Management für Nicht-Hotels, still, seit 2017.",
+      "address1": "Via dell'Indipendenza 12",
+      "address2": "40126 Bologna, Italien",
+      "since": "Vertraut seit 2017"
+    }
+  },
   "comparisonBar": {
     "without": "Ohne Full Price",
     "with": "Mit Full Price",

@@ -39,6 +39,75 @@
   "stickyCta": {
     "book": "Prenota una consulenza gratuita"
   },
+  "editorial": {
+    "statement": {
+      "eyebrow": "L'approccio",
+      "headline": "Dal 2017 trasformiamo in silenzio migliaia di proprietà ||in portafogli redditizi.",
+      "body": "Full Price è uno studio di revenue management extralberghiero. Facciamo per ville, agriturismi, B&B e appartamenti quello che i migliori hotel fanno per le loro camere: prezzi giusti, ogni giorno, per ogni notte. I tuoi ospiti non notano l'algoritmo; il tuo commercialista sì."
+    },
+    "revenue": {
+      "eyebrow": "Incremento medio",
+      "body": "Nel nostro portafoglio gestito i proprietari vedono in media un aumento del 32% del fatturato annuo nei primi dodici mesi — senza alzare le tariffe, senza nuovi strumenti, senza assunzioni.",
+      "caption": "Misurato su migliaia di strutture · dal 2017.",
+      "without": "Senza Full Price",
+      "with": "Con Full Price"
+    },
+    "pullQuote": {
+      "text": "Non crediamo ai trucchi del revenue. Crediamo nel rigore — applicato ogni giorno, alla tariffa giusta, nella notte giusta, per l'ospite giusto.",
+      "author": "Marco Nicosia, founder · Full Price"
+    },
+    "services": {
+      "eyebrow": "Cosa facciamo",
+      "headline": "Quattro modi di lavorare — una sola missione: più ricavi.",
+      "revenuePlan": {
+        "title": "Revenue Plan",
+        "body": "Pricing dinamico in outsourcing. Aggiorniamo le tue tariffe ogni giorno in base a domanda, eventi locali, mosse dei competitor e performance storica."
+      },
+      "coaching": {
+        "title": "Revenue Coaching",
+        "body": "Per chi vuole gestire il pricing internamente ma vuole il metodo. Sessioni settimanali, dashboard condivisa, zero scatole nere."
+      },
+      "distribution": {
+        "title": "Channel Management",
+        "body": "Airbnb, Booking, Vrbo, diretto — inventario unificato, parità tariffaria, distribuzione automatica. Niente overbooking, niente perdite."
+      },
+      "insights": {
+        "title": "Market Intelligence",
+        "body": "Report trimestrali sul tuo mercato. Sai cosa stanno facendo i vicini prima di loro."
+      }
+    },
+    "process": {
+      "eyebrow": "Come lavoriamo",
+      "headline": "Tre mesi tra la prima chiamata e l'uplift stabile.",
+      "discovery": {
+        "duration": "Settimana 1–2",
+        "title": "Discovery",
+        "body": "Analizziamo dati storici, pricing attuale e distribuzione. Ricevi una diagnosi scritta entro dieci giorni lavorativi."
+      },
+      "setup": {
+        "duration": "Settimana 3–6",
+        "title": "Setup",
+        "body": "Colleghiamo il tuo PMS, tariamo l'algoritmo sulla tua proprietà e concordiamo i limiti di prezzo. Approvi tu prima che qualsiasi cosa vada live."
+      },
+      "operate": {
+        "duration": "Da settimana 7",
+        "title": "Operate",
+        "body": "Aggiustamenti tariffari giornalieri, report settimanali, call strategiche mensili. Tu vedi salire l'ADR."
+      }
+    },
+    "close": {
+      "eyebrow": "Prossimo passo",
+      "headline": "Parla con una persona — ||niente slide, niente demo.",
+      "cta": "Prenota una call di 30 min",
+      "email": "o scrivici hello@fullprice.com"
+    },
+    "footer": {
+      "tagline": "Revenue management extralberghiero, in silenzio, dal 2017.",
+      "address1": "Via dell'Indipendenza 12",
+      "address2": "40126 Bologna, Italia",
+      "since": "Di fiducia dal 2017"
+    }
+  },
   "comparisonBar": {
     "without": "Senza Full Price",
     "with": "Con Full Price",

@@ -27,6 +27,89 @@
   --border: rgba(255, 255, 255, 0.07);
   --text-primary: #f0f6fc;
   --text-secondary: #8b949e;
+
+  /* Editorial palette — "Quiet Confidence" */
+  --ed-bg: #F5F1EA;
+  --ed-bg-alt: #EEE7D8;
+  --ed-text: #1C1916;
+  --ed-text-muted: #6B655B;
+  --ed-accent: #4F5D3F;
+  --ed-accent-soft: rgba(79, 93, 63, 0.08);
+  --ed-divider: rgba(28, 25, 22, 0.14);
+}
+
+/* Editorial section wrapper — cream + serif + sage */
+.editorial {
+  background: var(--ed-bg);
+  color: var(--ed-text);
+  font-family: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  position: relative;
+}
+
+/* Subtle paper grain overlay */
+.editorial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.098 0 0 0 0 0.086 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  z-index: 1;
+}
+
+.editorial > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Text reveal mask — words slide up from below a clip line */
+.reveal-line {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: 1.1em;
+}
+
+/* Respect user motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .editorial * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.editorial .ed-display,
+.editorial h1,
+.editorial h2,
+.editorial h3 {
+  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ed-text);
+  font-variation-settings: "opsz" 144, "SOFT" 50;
+}
+
+.editorial .ed-eyebrow {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--ed-text-muted);
+}
+
+.editorial .ed-muted {
+  color: var(--ed-text-muted);
+}
+
+.editorial .ed-accent {
+  color: var(--ed-accent);
+}
+
+.editorial .ed-divider {
+  border-color: var(--ed-divider);
 }
 
 /* Light theme */

@@ -38,7 +38,7 @@ export default function StickyBookCTA() {
             exit={{ opacity: 0, y: 50 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             whileHover={{ y: -3, scale: 1.02 }}
-            className="pointer-events-auto px-7 py-3.5 text-sm font-bold text-[#030712] bg-[#03A4EF] rounded-full shadow-[0_10px_40px_rgba(3,164,239,0.45)] hover:shadow-[0_10px_50px_rgba(3,164,239,0.7)] transition-shadow duration-300 whitespace-nowrap"
+            className="pointer-events-auto px-8 py-4 text-xs font-medium tracking-[0.18em] uppercase text-[#F5F1EA] bg-[#4F5D3F] rounded-full shadow-[0_10px_30px_rgba(28,25,22,0.18)] hover:shadow-[0_14px_40px_rgba(28,25,22,0.28)] transition-shadow duration-300 whitespace-nowrap"
           >
             {t('stickyCta.book')}
           </motion.a>
