@@ -246,8 +246,8 @@ export default function WorldMap() {
                 <path
                   key={i}
                   d={d}
-                  fill="rgba(79,93,63,0.09)"
-                  stroke="rgba(28,25,22,0.16)"
+                  fill="rgba(3,164,239,0.09)"
+                  stroke="rgba(10,37,64,0.16)"
                   strokeWidth={0.4}
                 />
               ))}
@@ -263,7 +263,7 @@ export default function WorldMap() {
                     key={`line-${city.name}`}
                     d={`M ${fx} ${fy} Q ${mx} ${my} ${tx} ${ty}`}
                     fill="none"
-                    stroke="rgba(79,93,63,0.32)"
+                    stroke="rgba(3,164,239,0.32)"
                     strokeWidth={0.8}
                     strokeDasharray="4 4"
                     initial={{ pathLength: 0, opacity: 0 }}
@@ -280,10 +280,10 @@ export default function WorldMap() {
                 const isMd = city.size === 'md';
                 const r = isHQ ? 5 : isMd ? 3 : 2;
                 const fill = isHQ
-                  ? '#4F5D3F'
+                  ? '#03A4EF'
                   : isMd
-                    ? '#4F5D3F'
-                    : 'rgba(79,93,63,0.65)';
+                    ? '#03A4EF'
+                    : 'rgba(3,164,239,0.65)';
 
                 return (
                   <g key={city.name}>
@@ -291,13 +291,13 @@ export default function WorldMap() {
                       <>
                         <motion.circle
                           cx={x} cy={y} r={5}
-                          fill="none" stroke="#4F5D3F" strokeWidth={1}
+                          fill="none" stroke="#03A4EF" strokeWidth={1}
                           animate={{ r: [5, 22], opacity: [0.55, 0] }}
                           transition={{ duration: 2.5, repeat: Infinity, ease: 'easeOut' }}
                         />
                         <motion.circle
                           cx={x} cy={y} r={5}
-                          fill="none" stroke="#4F5D3F" strokeWidth={1}
+                          fill="none" stroke="#03A4EF" strokeWidth={1}
                           animate={{ r: [5, 14], opacity: [0.4, 0] }}
                           transition={{ duration: 2.5, repeat: Infinity, ease: 'easeOut', delay: 0.8 }}
                         />
@@ -319,7 +319,7 @@ export default function WorldMap() {
                         textAnchor="middle"
                         fontSize={7}
                         fontWeight="bold"
-                        fill="#4F5D3F"
+                        fill="#03A4EF"
                       >
                         HQ
                       </text>
@@ -335,13 +335,13 @@ export default function WorldMap() {
                   <g key={city.name}>
                     <motion.circle
                       cx={x} cy={y} r={4}
-                      fill="none" stroke="#1C1916" strokeWidth={1}
+                      fill="none" stroke="#0A2540" strokeWidth={1}
                       animate={{ r: [4, 16], opacity: [0.45, 0] }}
                       transition={{ duration: 2.5, repeat: Infinity, ease: 'easeOut', delay: i * 0.4 }}
                     />
                     <circle
                       cx={x} cy={y} r={4}
-                      fill="#1C1916"
+                      fill="#0A2540"
                       style={{ cursor: 'pointer' }}
                       onMouseMove={(e) =>
                         handleMouseMove(e, `${city.flag} ${city.name}, ${city.country}`)

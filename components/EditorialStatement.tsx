@@ -55,7 +55,7 @@ function StatBlock({
       </div>
       <motion.div
         className="ed-display text-6xl md:text-7xl lg:text-8xl leading-none tracking-tight mb-8"
-        style={{ color: 'var(--ed-accent)' }}
+        style={{ color: 'var(--ed-accent-warm)' }}
       >
         {display}
       </motion.div>
