@@ -1,17 +1,77 @@
 'use client';
 
-import { motion, useMotionValue, useTransform, useSpring, useMotionValueEvent } from 'framer-motion';
+import {
+  motion,
+  useMotionValue,
+  useTransform,
+  useSpring,
+  useMotionValueEvent,
+} from 'framer-motion';
 import { useRef, useEffect, useState } from 'react';
 import { useTranslations } from '@/lib/TranslationContext';
+
+const TOTAL_FRAMES = 61;
+const framePath = (n: number) =>
+  `/scrolly/frames/frame-${String(n).padStart(3, '0')}.webp`;
 
 export default function ScrollyVideo() {
   const { t } = useTranslations();
   const sectionRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const progress = useMotionValue(0);
-  const smoothProgress = useSpring(progress, { damping: 30, stiffness: 140, mass: 0.3 });
-  const [duration, setDuration] = useState(0);
+  const smoothProgress = useSpring(progress, {
+    damping: 30,
+    stiffness: 140,
+    mass: 0.3,
+  });
 
+  const [ready, setReady] = useState(false);
+  const framesRef = useRef<HTMLImageElement[]>([]);
+  const lastDrawnRef = useRef<number>(-1);
+
+  // Preload all frame images into memory.
+  useEffect(() => {
+    let cancelled = false;
+    let loaded = 0;
+    const imgs: HTMLImageElement[] = [];
+    for (let i = 1; i <= TOTAL_FRAMES; i++) {
+      const img = new Image();
+      img.src = framePath(i);
+      img.decoding = 'async';
+      img.onload = () => {
+        loaded += 1;
+        if (loaded >= TOTAL_FRAMES && !cancelled) setReady(true);
+      };
+      img.onerror = () => {
+        loaded += 1;
+        if (loaded >= TOTAL_FRAMES && !cancelled) setReady(true);
+      };
+      imgs.push(img);
+    }
+    framesRef.current = imgs;
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Size canvas to the image natural size (crisp pixel mapping + devicePixelRatio).
+  useEffect(() => {
+    if (!ready) return;
+    const canvas = canvasRef.current;
+    const first = framesRef.current[0];
+    if (!canvas || !first) return;
+    canvas.width = first.naturalWidth;
+    canvas.height = first.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(first, 0, 0);
+      lastDrawnRef.current = 0;
+    }
+  }, [ready]);
+
+  // Scroll progress tracking.
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -34,45 +94,35 @@ export default function ScrollyVideo() {
     };
   }, [progress]);
 
-  // Read video duration + prevent autoplay.
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const onMeta = () => {
-      setDuration(video.duration);
-      video.pause();
-      video.currentTime = 0;
-    };
-    const forcePause = () => video.pause();
-    if (video.readyState >= 1) onMeta();
-    else video.addEventListener('loadedmetadata', onMeta);
-    video.addEventListener('play', forcePause);
-    return () => {
-      video.removeEventListener('loadedmetadata', onMeta);
-      video.removeEventListener('play', forcePause);
-    };
-  }, []);
-
-  // Drive video.currentTime from smoothed progress.
+  // Render the frame on canvas from the smoothed scroll progress.
   useMotionValueEvent(smoothProgress, 'change', (v) => {
-    const video = videoRef.current;
-    if (!video || !duration) return;
-    const target = Math.max(0, Math.min(duration - 0.001, v * duration));
-    if (Math.abs(video.currentTime - target) > 0.01) {
-      video.currentTime = target;
-    }
+    if (!ready) return;
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    const idx = Math.max(
+      0,
+      Math.min(TOTAL_FRAMES - 1, Math.round(v * (TOTAL_FRAMES - 1)))
+    );
+    if (idx === lastDrawnRef.current) return;
+
+    const img = framesRef.current[idx];
+    if (!img || !img.complete) return;
+
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    lastDrawnRef.current = idx;
   });
 
-  const step1Opacity = useTransform(progress, [0.00, 0.08, 0.28, 0.36], [0, 1, 1, 0]);
-  const step2Opacity = useTransform(progress, [0.36, 0.44, 0.60, 0.68], [0, 1, 1, 0]);
-  const step3Opacity = useTransform(progress, [0.68, 0.76, 0.92, 1.00], [0, 1, 1, 0]);
+  const step1Opacity = useTransform(progress, [0.0, 0.08, 0.28, 0.36], [0, 1, 1, 0]);
+  const step2Opacity = useTransform(progress, [0.36, 0.44, 0.6, 0.68], [0, 1, 1, 0]);
+  const step3Opacity = useTransform(progress, [0.68, 0.76, 0.92, 1.0], [0, 1, 1, 0]);
 
-  const step1Y = useTransform(progress, [0.00, 0.08, 0.28, 0.36], [40, 0, 0, -40]);
-  const step2Y = useTransform(progress, [0.36, 0.44, 0.60, 0.68], [40, 0, 0, -40]);
-  const step3Y = useTransform(progress, [0.68, 0.76, 0.92, 1.00], [40, 0, 0, -40]);
+  const step1Y = useTransform(progress, [0.0, 0.08, 0.28, 0.36], [40, 0, 0, -40]);
+  const step2Y = useTransform(progress, [0.36, 0.44, 0.6, 0.68], [40, 0, 0, -40]);
+  const step3Y = useTransform(progress, [0.68, 0.76, 0.92, 1.0], [40, 0, 0, -40]);
 
   const barWidth = useTransform(progress, [0, 1], ['0%', '100%']);
-  const videoScale = useTransform(progress, [0, 1], [1, 1.1]);
 
   return (
     <section
@@ -82,20 +132,11 @@ export default function ScrollyVideo() {
       aria-label="Our approach"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-black">
-        <motion.div
-          style={{ scale: videoScale, willChange: 'transform' }}
-          className="absolute inset-0 origin-center"
-        >
-          <video
-            ref={videoRef}
-            src="/scrolly/hero-video.mp4"
-            muted
-            playsInline
-            preload="auto"
-            disablePictureInPicture
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        </motion.div>
+        <canvas
+          ref={canvasRef}
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ objectFit: 'cover', width: '100%', height: '100%' }}
+        />
 
         <div className="relative z-10 flex h-full items-center justify-center px-6">
           <motion.h2
@@ -119,7 +160,10 @@ export default function ScrollyVideo() {
         </div>
 
         <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/10 z-20">
-          <motion.div className="h-full bg-[#03A4EF]" style={{ width: barWidth }} />
+          <motion.div
+            className="h-full"
+            style={{ width: barWidth, background: 'var(--ed-accent)' }}
+          />
         </div>
       </div>
     </section>
