@@ -41,9 +41,65 @@
   },
   "editorial": {
     "statement": {
-      "eyebrow": "L'approccio",
-      "headline": "Dal 2017 trasformiamo in silenzio migliaia di proprietà ||in portafogli redditizi.",
-      "body": "Full Price è uno studio di revenue management extralberghiero. Facciamo per ville, agriturismi, B&B e appartamenti quello che i migliori hotel fanno per le loro camere: prezzi giusti, ogni giorno, per ogni notte. I tuoi ospiti non notano l'algoritmo; il tuo commercialista sì."
+      "eyebrow": "I numeri",
+      "over": "Oltre",
+      "body": "Full Price gestisce migliaia di proprietà tra Europa e Stati Uniti, con un fatturato annuo che supera i 150 milioni di euro. Non ci fermiamo qui: continuiamo a investire in nuovi mercati e nuovi strumenti, tenendo il successo dei clienti al centro di ogni nostra decisione.",
+      "stats": {
+        "properties": "Proprietà gestite",
+        "cities": "Città nel mondo — tra cui Milano, Londra e Miami",
+        "analyses": "Analisi di mercato attive"
+      }
+    },
+    "team": {
+      "eyebrow": "Il team",
+      "headline": "Dieci persone. ||Un mestiere.",
+      "body": "Revenue manager, analisti e operativi: ogni proprietà è curata da una persona che conosce il portfolio a memoria. Nessuna decisione affidata a uno script, nessun passaggio di mano.",
+      "members": {
+        "nicosia": {
+          "role": "CEO & Founder",
+          "bio": "Fondatore di Full Price, appassionato di numeri e revenue, opera nel settore dal 2010. Consulta le principali strutture extralberghiere italiane sulle strategie di pricing ottimali."
+        },
+        "licausi": {
+          "role": "Co-Founder & CTO",
+          "bio": "Co-fondatore di EasyDomus a Roma e architetto dell'algoritmo di Full Price. Grazie al suo lavoro il pricing è sempre studiato scientificamente: nessun indicatore viene trascurato."
+        },
+        "bonanni": {
+          "role": "CFO & Business Developer",
+          "bio": "Esperienza internazionale nell'ospitalità, inclusi ruoli di management negli Holiday Inn. Ha seguito la crescita di aziende a Santo Domingo e Londra."
+        },
+        "saracino": {
+          "role": "Senior Support & Revenue Manager",
+          "bio": "Solida esperienza nel settore extralberghiero con ruoli di responsabilità. Gestisce il revenue e supporta i clienti nelle esigenze operative quotidiane."
+        },
+        "mayuri": {
+          "role": "Senior Support & Revenue Manager",
+          "bio": "Madrelingua spagnola, specializzata in revenue management extralberghiero. Si distingue per una cura meticolosa del dettaglio."
+        },
+        "palmieri": {
+          "role": "Support & Revenue Manager",
+          "bio": "Anni di esperienza nelle strutture ricettive più prestigiose di Firenze. Offre ai clienti supporto operativo sul campo."
+        },
+        "ahmadi": {
+          "role": "Senior Data Analyst & Revenue Manager",
+          "bio": "Esperienza consolidata come revenue manager. Controlla e supervisiona ogni strategia sviluppata dal team."
+        },
+        "bevere": {
+          "role": "Senior Revenue Manager & Data Analyst",
+          "bio": "Laurea e master in Economia del Turismo a Rimini. Supervisiona il dipartimento operativo e gestisce tutti i flussi di dati."
+        },
+        "dellaratta": {
+          "role": "Revenue Manager",
+          "bio": "Lavora nel revenue extralberghiero da oltre dieci anni. Riconosciuto per competenza sul campo e attenzione al dettaglio."
+        },
+        "bernardi": {
+          "role": "Senior Sales & Revenue Manager",
+          "bio": "Background nell'ospitalità come direttore d'albergo, specializzato in riposizionamento e branding. Guida le attività commerciali e di sviluppo."
+        },
+        "materassi": {
+          "role": "Revenue Manager",
+          "bio": "Parte del team revenue di Full Price. Bio completa in aggiornamento."
+        }
+      }
     },
     "revenue": {
       "eyebrow": "Incremento medio",
@@ -55,6 +111,47 @@
     "pullQuote": {
       "text": "Non crediamo ai trucchi del revenue. Crediamo nel rigore — applicato ogni giorno, alla tariffa giusta, nella notte giusta, per l'ospite giusto.",
       "author": "Marco Nicosia, founder · Full Price"
+    },
+    "visionMission": {
+      "eyebrow": "Vision & Mission",
+      "vision": {
+        "label": "Vision",
+        "body": "Full Price è il leader internazionale nel revenue management extralberghiero: il partner globale di chi vuole ottimizzare tariffe (e risultati) e crescere in modo sostenibile."
+      },
+      "mission": {
+        "label": "Mission",
+        "body": "Aiutiamo le strutture extralberghiere a raggiungere la massima performance con un approccio professionale e responsabile, un metodo data-driven, strumenti tecnologici in evoluzione continua e un servizio personalizzato."
+      }
+    },
+    "advantage": {
+      "eyebrow": "Cosa ci distingue",
+      "headline": "Il modo in cui vinciamo ||per te.",
+      "items": {
+        "reliability": {
+          "title": "Affidabilità",
+          "body": "Grazie ad accordi WIN-WIN, Full Price è un partner affidabile, legato in modo sostenibile ai propri clienti."
+        },
+        "efficiency": {
+          "title": "Efficienza",
+          "body": "Full Price implementa le strategie di revenue con rapidità, usando i dati per cogliere ogni opportunità in modo efficace."
+        },
+        "expertise": {
+          "title": "Competenza",
+          "body": "Full Price aggiorna costantemente le migliori pratiche di gestione, sfruttando analisi dei dati ed esperienza specifica sul mercato locale o su aree comparabili."
+        },
+        "personalization": {
+          "title": "Personalizzazione",
+          "body": "Full Price adatta le sue strategie alle esigenze specifiche della struttura e del mercato locale, leggendo trend regionali, stagionalità e comportamento dei clienti."
+        },
+        "innovation": {
+          "title": "Innovazione",
+          "body": "Full Price usa software proprietario, integrato con i principali PMS, per generare suggerimenti di pricing affinati e personalizzati da un team di revenue manager sulla base delle performance della tua struttura."
+        },
+        "flexibility": {
+          "title": "Flessibilità",
+          "body": "Full Price risponde rapidamente ai cambi di mercato, adeguando le strategie con un team esperto e un software pensato per l'extralberghiero. Offre soluzioni scalabili che si adattano alle esigenze della struttura."
+        }
+      }
     },
     "services": {
       "eyebrow": "Cosa facciamo",

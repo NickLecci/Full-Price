@@ -126,41 +126,36 @@ export default function WorldMap() {
   };
 
   return (
-    <section className="relative py-24 px-6 overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-[#03A4EF]/25 to-transparent" />
-
-      <div ref={ref} className="max-w-7xl mx-auto">
+    <section className="relative py-24 md:py-40 px-6 border-t ed-divider overflow-hidden">
+      <div ref={ref} className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-12">
-          <motion.span
+        <div className="mb-16 md:mb-20">
+          <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
-            className="inline-block text-xs font-semibold tracking-widest uppercase text-[#03A4EF] mb-4"
+            transition={{ duration: 0.6 }}
+            className="ed-eyebrow mb-8"
           >
             {t('worldmap.label')}
-          </motion.span>
+          </motion.p>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="text-4xl md:text-5xl font-bold text-[#f0f6fc] leading-tight"
-            style={{ fontFamily: "var(--font-space)" }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="ed-display text-4xl md:text-6xl leading-[1.05] max-w-3xl mb-6"
           >
-            {t('worldmap.title')}
-            <br />
-            <span className="gradient-text">17 Countries. </span>
-            <span className="rainbow-one">ONE</span>
-            <span className="gradient-text"> Team.</span>
+            {t('worldmap.title')}{' '}
+            <span className="italic" style={{ color: 'var(--ed-accent)' }}>
+              worldwide.
+            </span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0 }}
             animate={inView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.5, delay: 0.25 }}
-            className="mt-4 text-[#8b949e] max-w-lg mx-auto text-sm"
+            transition={{ duration: 0.6, delay: 0.25 }}
+            className="text-base md:text-lg leading-relaxed max-w-xl ed-muted"
           >
-            Headquartered in Florence. Operating from the hills of Tuscany
-            to Miami, Dubai, and beyond.
+            Headquartered in Florence. Working from the hills of Tuscany to Miami, Dubai, and beyond.
           </motion.p>
         </div>
 
@@ -169,43 +164,47 @@ export default function WorldMap() {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="relative glass rounded-3xl overflow-hidden border border-white/7"
-          style={{ boxShadow: "0 0 60px rgba(3,164,239,0.06), inset 0 1px 0 rgba(255,255,255,0.04)" }}
+          className="relative overflow-hidden"
+          style={{
+            background: 'var(--ed-bg)',
+            border: '1px solid var(--ed-divider)',
+          }}
         >
           {/* Header bar */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-white/5">
+          <div
+            className="flex items-center justify-between px-6 py-4"
+            style={{ borderBottom: '1px solid var(--ed-divider)' }}
+          >
             <div className="flex items-center gap-2">
               <motion.div
                 animate={{ opacity: [1, 0.3, 1] }}
                 transition={{ duration: 1.5, repeat: Infinity }}
-                className="w-2 h-2 rounded-full bg-[#34d399]"
+                className="w-2 h-2 rounded-full"
+                style={{ background: 'var(--ed-accent)' }}
               />
-              <span className="text-xs font-semibold text-[#8b949e]">Live Portfolio Map</span>
+              <span className="ed-eyebrow">Global portfolio</span>
             </div>
-            <div className="flex items-center gap-5 text-[10px] text-[#8b949e]">
+            <div
+              className="hidden md:flex items-center gap-5 text-[10px] tracking-widest uppercase"
+              style={{ color: 'var(--ed-text-muted)' }}
+            >
               <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#f97316] inline-block" style={{ boxShadow: "0 0 6px #f97316" }} />
+                <span className="w-2 h-2 rounded-full inline-block" style={{ background: 'var(--ed-accent)' }} />
                 HQ Firenze
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] inline-block" />
+                <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ background: 'var(--ed-accent)', opacity: 0.55 }} />
                 Italy
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#a78bfa] inline-block" />
+                <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ background: 'var(--ed-text)' }} />
                 International
               </span>
             </div>
           </div>
 
           {/* SVG Map */}
-          <div className="relative bg-[#050d18]">
-            {/* Center glow */}
-            <div
-              className="absolute inset-0 pointer-events-none"
-              style={{ background: "radial-gradient(ellipse 60% 60% at 52% 48%, rgba(3,164,239,0.05) 0%, transparent 70%)" }}
-            />
-
+          <div className="relative" style={{ background: 'var(--ed-bg-alt)' }}>
             {/* Tooltip */}
             <AnimatePresence>
               {tooltip && (
@@ -214,8 +213,13 @@ export default function WorldMap() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute z-30 px-3 py-1.5 rounded-lg bg-[#0d1117] border border-white/10 text-xs text-[#f0f6fc] font-semibold pointer-events-none shadow-xl"
-                  style={{ left: tooltip.x + 14, top: tooltip.y - 36 }}
+                  className="absolute z-30 px-3 py-1.5 text-xs font-semibold pointer-events-none"
+                  style={{
+                    left: tooltip.x + 14,
+                    top: tooltip.y - 36,
+                    background: 'var(--ed-text)',
+                    color: 'var(--ed-bg)',
+                  }}
                 >
                   {tooltip.name}
                 </motion.div>
@@ -225,28 +229,15 @@ export default function WorldMap() {
             <svg
               viewBox={`0 0 ${W} ${H}`}
               className="w-full"
-              style={{ display: "block" }}
+              style={{ display: 'block' }}
             >
               <defs>
-                <radialGradient id="hqGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#03A4EF" stopOpacity="0.6" />
-                  <stop offset="100%" stopColor="#03A4EF" stopOpacity="0" />
-                </radialGradient>
-                <radialGradient id="intlGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#a78bfa" stopOpacity="0.5" />
-                  <stop offset="100%" stopColor="#a78bfa" stopOpacity="0" />
-                </radialGradient>
-                <filter id="glow-blue">
-                  <feGaussianBlur stdDeviation="3" result="blur" />
-                  <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-                </filter>
-                <filter id="glow-purple">
-                  <feGaussianBlur stdDeviation="4" result="blur" />
-                  <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-                </filter>
-                <filter id="glow-orange">
-                  <feGaussianBlur stdDeviation="4" result="blur" />
-                  <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                <filter id="mapGlowSage">
+                  <feGaussianBlur stdDeviation="2.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
                 </filter>
               </defs>
 
@@ -255,8 +246,8 @@ export default function WorldMap() {
                 <path
                   key={i}
                   d={d}
-                  fill="#0d1a2d"
-                  stroke="#1a2d45"
+                  fill="rgba(79,93,63,0.09)"
+                  stroke="rgba(28,25,22,0.16)"
                   strokeWidth={0.4}
                 />
               ))}
@@ -272,7 +263,7 @@ export default function WorldMap() {
                     key={`line-${city.name}`}
                     d={`M ${fx} ${fy} Q ${mx} ${my} ${tx} ${ty}`}
                     fill="none"
-                    stroke="rgba(3,164,239,0.2)"
+                    stroke="rgba(79,93,63,0.32)"
                     strokeWidth={0.8}
                     strokeDasharray="4 4"
                     initial={{ pathLength: 0, opacity: 0 }}
@@ -285,36 +276,41 @@ export default function WorldMap() {
               {/* Italian city dots */}
               {italianCities.map((city) => {
                 const [x, y] = projectCity(city.coords);
-                const isHQ = city.size === "hq";
-                const isMd = city.size === "md";
+                const isHQ = city.size === 'hq';
+                const isMd = city.size === 'md';
                 const r = isHQ ? 5 : isMd ? 3 : 2;
-                const color = isHQ ? "#f97316" : isMd ? "#38bdf8" : "#0ea5e9";
+                const fill = isHQ
+                  ? '#4F5D3F'
+                  : isMd
+                    ? '#4F5D3F'
+                    : 'rgba(79,93,63,0.65)';
 
                 return (
                   <g key={city.name}>
-                    {/* Pulse rings for HQ */}
                     {isHQ && (
                       <>
                         <motion.circle
                           cx={x} cy={y} r={5}
-                          fill="none" stroke="#f97316" strokeWidth={1}
-                          animate={{ r: [5, 22], opacity: [0.7, 0] }}
-                          transition={{ duration: 2.5, repeat: Infinity, ease: "easeOut" }}
+                          fill="none" stroke="#4F5D3F" strokeWidth={1}
+                          animate={{ r: [5, 22], opacity: [0.55, 0] }}
+                          transition={{ duration: 2.5, repeat: Infinity, ease: 'easeOut' }}
                         />
                         <motion.circle
                           cx={x} cy={y} r={5}
-                          fill="none" stroke="#f97316" strokeWidth={1}
-                          animate={{ r: [5, 14], opacity: [0.5, 0] }}
-                          transition={{ duration: 2.5, repeat: Infinity, ease: "easeOut", delay: 0.8 }}
+                          fill="none" stroke="#4F5D3F" strokeWidth={1}
+                          animate={{ r: [5, 14], opacity: [0.4, 0] }}
+                          transition={{ duration: 2.5, repeat: Infinity, ease: 'easeOut', delay: 0.8 }}
                         />
                       </>
                     )}
                     <circle
                       cx={x} cy={y} r={r}
-                      fill={color}
-                      filter={isHQ ? "url(#glow-orange)" : undefined}
-                      style={{ cursor: "pointer" }}
-                      onMouseMove={(e) => handleMouseMove(e, isHQ ? "🏛 HQ — Firenze" : city.name)}
+                      fill={fill}
+                      filter={isHQ ? 'url(#mapGlowSage)' : undefined}
+                      style={{ cursor: 'pointer' }}
+                      onMouseMove={(e) =>
+                        handleMouseMove(e, isHQ ? 'HQ — Firenze' : city.name)
+                      }
                       onMouseLeave={() => setTooltip(null)}
                     />
                     {isHQ && (
@@ -323,7 +319,7 @@ export default function WorldMap() {
                         textAnchor="middle"
                         fontSize={7}
                         fontWeight="bold"
-                        fill="#f97316"
+                        fill="#4F5D3F"
                       >
                         HQ
                       </text>
@@ -339,15 +335,17 @@ export default function WorldMap() {
                   <g key={city.name}>
                     <motion.circle
                       cx={x} cy={y} r={4}
-                      fill="none" stroke="#a78bfa" strokeWidth={1}
-                      animate={{ r: [4, 16], opacity: [0.6, 0] }}
-                      transition={{ duration: 2.5, repeat: Infinity, ease: "easeOut", delay: i * 0.4 }}
+                      fill="none" stroke="#1C1916" strokeWidth={1}
+                      animate={{ r: [4, 16], opacity: [0.45, 0] }}
+                      transition={{ duration: 2.5, repeat: Infinity, ease: 'easeOut', delay: i * 0.4 }}
                     />
                     <circle
                       cx={x} cy={y} r={4}
-                      fill="#a78bfa"
-                      style={{ cursor: "pointer" }}
-                      onMouseMove={(e) => handleMouseMove(e, `${city.flag} ${city.name}, ${city.country}`)}
+                      fill="#1C1916"
+                      style={{ cursor: 'pointer' }}
+                      onMouseMove={(e) =>
+                        handleMouseMove(e, `${city.flag} ${city.name}, ${city.country}`)
+                      }
                       onMouseLeave={() => setTooltip(null)}
                     />
                     <text
@@ -364,21 +362,36 @@ export default function WorldMap() {
           </div>
 
           {/* Bottom stats bar */}
-          <div className="grid grid-cols-2 md:grid-cols-4 border-t border-white/5">
+          <div
+            className="grid grid-cols-2 md:grid-cols-4"
+            style={{ borderTop: '1px solid var(--ed-divider)' }}
+          >
             {[
-              { value: "5,000+", label: "Properties" },
-              { value: "17", label: "Countries" },
-              { value: "€180M+", label: "Revenue Managed" },
-              { value: "Since 2017", label: "Headquartered in Florence" },
-            ].map((s, i) => (
+              { value: '5,000+', label: 'Properties' },
+              { value: '17', label: 'Countries' },
+              { value: '€180M+', label: 'Revenue managed' },
+              { value: '2017', label: 'In Florence since' },
+            ].map((s, i, arr) => (
               <div
                 key={i}
-                className="flex flex-col items-center py-4 px-2 text-center border-r border-white/5 last:border-r-0"
+                className="flex flex-col items-center py-6 px-3 text-center"
+                style={{
+                  borderRight:
+                    i < arr.length - 1 ? '1px solid var(--ed-divider)' : 'none',
+                }}
               >
-                <span className="text-lg font-bold text-[#03A4EF]" style={{ fontFamily: "var(--font-space)" }}>
+                <span
+                  className="ed-display text-2xl md:text-3xl leading-none"
+                  style={{ color: 'var(--ed-accent)' }}
+                >
                   {s.value}
                 </span>
-                <span className="text-[10px] text-[#8b949e] mt-0.5">{s.label}</span>
+                <span
+                  className="ed-eyebrow mt-2"
+                  style={{ color: 'var(--ed-text-muted)' }}
+                >
+                  {s.label}
+                </span>
               </div>
             ))}
           </div>
@@ -389,12 +402,31 @@ export default function WorldMap() {
           initial={{ opacity: 0, y: 10 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.6 }}
-          className="flex flex-wrap justify-center gap-2 mt-6"
+          className="flex flex-wrap justify-center gap-2 mt-8"
         >
-          {["🏛 Firenze HQ", "Milano", "Roma", "Venezia", "Napoli", "Palermo", "Bari", "🇬🇧 London", "🇺🇸 Miami", "🇦🇪 Dubai", "🇩🇴 Santo Domingo", "🇺🇸 Milwaukee", "+85 more cities"].map((city) => (
+          {[
+            'Firenze HQ',
+            'Milano',
+            'Roma',
+            'Venezia',
+            'Napoli',
+            'Palermo',
+            'Bari',
+            'London',
+            'Miami',
+            'Dubai',
+            'Santo Domingo',
+            'Medellín',
+            '+85 more cities',
+          ].map((city) => (
             <span
               key={city}
-              className="px-3 py-1 rounded-full text-[10px] text-[#8b949e] border border-white/6 bg-[#0d1117]/50 hover:border-[#03A4EF]/30 hover:text-[#03A4EF] transition-colors cursor-default"
+              className="px-3 py-1 text-xs tracking-wide cursor-default transition-colors hover:text-[color:var(--ed-accent)]"
+              style={{
+                color: 'var(--ed-text-muted)',
+                border: '1px solid var(--ed-divider)',
+                background: 'var(--ed-bg)',
+              }}
             >
               {city}
             </span>

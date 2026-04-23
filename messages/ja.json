@@ -41,9 +41,65 @@
   },
   "editorial": {
     "statement": {
-      "eyebrow": "アプローチ",
-      "headline": "2017年以来、静かに数千の物件を ||ポートフォリオに変えてきました。",
-      "body": "Full Priceはノンホテル向けレベニューマネジメントのスタジオです。ヴィラ、アグリツーリズモ、B&B、アパートメントに対して、最高級ホテルが客室価格を決めるのと同じ方法でプライシングを行います。ゲストはアルゴリズムに気づきませんが、あなたの会計士は気づきます。"
+      "eyebrow": "数字で見るFull Price",
+      "over": "",
+      "body": "Full Priceは、ヨーロッパと米国で数千件の物件を運用し、年間売上は1億5,000万ユーロを超えています。私たちはそこで止まりません。新たな市場と新たなツールへの投資を続け、常にお客様の成功を中心に据えています。",
+      "stats": {
+        "properties": "運用物件数",
+        "cities": "世界の都市数 — ミラノ、ロンドン、マイアミを含む",
+        "analyses": "稼働中の市場分析"
+      }
+    },
+    "team": {
+      "eyebrow": "チーム",
+      "headline": "10人の専門家。||ひとつの仕事。",
+      "body": "レベニューマネージャー、アナリスト、オペレーターが在籍。すべての物件は、ポートフォリオを熟知した担当者が価格設定を行います。スクリプト任せの判断も、担当者交代もありません。",
+      "members": {
+        "nicosia": {
+          "role": "CEO & Founder",
+          "bio": "Founder of Full Price, passionate about numbers and revenue, working in the field since 2010. Advises Italy's leading non-hotel operators on optimal pricing strategies."
+        },
+        "licausi": {
+          "role": "Co-Founder & CTO",
+          "bio": "Co-founder of EasyDomus in Rome and architect of Full Price's algorithm. Thanks to his work, every pricing decision is scientifically grounded — no indicator is ever overlooked."
+        },
+        "bonanni": {
+          "role": "CFO & Business Developer",
+          "bio": "International hospitality background including management roles at Holiday Inn. Has overseen company growth across Santo Domingo and London."
+        },
+        "saracino": {
+          "role": "Senior Support & Revenue Manager",
+          "bio": "Solid track record in the non-hotel sector with leadership roles. Runs revenue operations and supports clients on day-to-day operational needs."
+        },
+        "mayuri": {
+          "role": "Senior Support & Revenue Manager",
+          "bio": "Native Spanish speaker specialising in non-hotel revenue management. Known for meticulous attention to detail."
+        },
+        "palmieri": {
+          "role": "Support & Revenue Manager",
+          "bio": "Years of experience in Florence's most prestigious hospitality venues. Delivers on-the-ground operational support to clients."
+        },
+        "ahmadi": {
+          "role": "Senior Data Analyst & Revenue Manager",
+          "bio": "Deep revenue management experience. Oversees and validates every strategy the team develops."
+        },
+        "bevere": {
+          "role": "Senior Revenue Manager & Data Analyst",
+          "bio": "Degree and Master's in Tourism Economics from Rimini. Heads the operational department and manages all data flows."
+        },
+        "dellaratta": {
+          "role": "Revenue Manager",
+          "bio": "More than a decade in non-hotel revenue management. Respected for field expertise and attention to detail."
+        },
+        "bernardi": {
+          "role": "Senior Sales & Revenue Manager",
+          "bio": "Hospitality background including hotel-director positions, specialising in repositioning and branding. Leads commercial and business-development operations."
+        },
+        "materassi": {
+          "role": "Revenue Manager",
+          "bio": "Part of Full Price's revenue team. Full bio coming soon."
+        }
+      }
     },
     "revenue": {
       "eyebrow": "平均上昇率",
@@ -55,6 +111,47 @@
     "pullQuote": {
       "text": "私たちは収益のトリックを信じていません。私たちが信じるのは規律 — 毎日、正しいレートを、正しい夜に、正しいゲストに対して適用すること。",
       "author": "マルコ・ニコジア、創業者 · Full Price"
+    },
+    "visionMission": {
+      "eyebrow": "ビジョン & ミッション",
+      "vision": {
+        "label": "ビジョン",
+        "body": "Full Priceはノンホテル・レベニューマネジメントの国際的リーダーとして、料金（と成果）を最適化し、持続的に成長したい事業者のグローバルパートナーとなります。"
+      },
+      "mission": {
+        "label": "ミッション",
+        "body": "プロフェッショナルで責任ある姿勢、データに基づく手法、進化を続けるテクノロジー、そしてパーソナライズされたサービスを通じて、ノンホテル物件が最大のパフォーマンスを発揮できるよう支援します。"
+      }
+    },
+    "advantage": {
+      "eyebrow": "私たちの違い",
+      "headline": "お客様のために ||勝つ方法。",
+      "items": {
+        "reliability": {
+          "title": "信頼性",
+          "body": "WIN-WIN契約により、Full Priceは顧客と持続的につながる信頼のパートナーであり続けます。"
+        },
+        "efficiency": {
+          "title": "効率性",
+          "body": "Full Priceはレベニュー戦略をスピーディに実行し、データを活用してあらゆる機会を的確に捉えます。"
+        },
+        "expertise": {
+          "title": "専門性",
+          "body": "Full Priceは最善のマネジメント手法を常にアップデートし、データ分析とローカル市場または類似エリアでの具体的な経験を活かします。"
+        },
+        "personalization": {
+          "title": "パーソナライゼーション",
+          "body": "Full Priceは物件とローカル市場の特性に合わせて戦略を調整し、地域・季節のトレンドや顧客行動を読み解きます。"
+        },
+        "innovation": {
+          "title": "イノベーション",
+          "body": "Full Priceは主要PMSと統合された独自ソフトウェアを用い、レベニューマネージャーのチームが物件のパフォーマンスに合わせて磨き上げた価格提案を提供します。"
+        },
+        "flexibility": {
+          "title": "柔軟性",
+          "body": "Full Priceは市場の変化に素早く対応し、経験豊富なチームとノンホテル市場専用ソフトウェアの支援のもと戦略を迅速に調整します。物件のニーズに合わせたスケーラブルなソリューションも提供します。"
+        }
+      }
     },
     "services": {
       "eyebrow": "サービス",

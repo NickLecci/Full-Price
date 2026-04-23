@@ -72,6 +72,7 @@ export default function ScrollyVideo() {
   const step3Y = useTransform(progress, [0.68, 0.76, 0.92, 1.00], [40, 0, 0, -40]);
 
   const barWidth = useTransform(progress, [0, 1], ['0%', '100%']);
+  const videoScale = useTransform(progress, [0, 1], [1, 1.1]);
 
   return (
     <section
@@ -81,17 +82,20 @@ export default function ScrollyVideo() {
       aria-label="Our approach"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-black">
-        <video
-          ref={videoRef}
-          src="/scrolly/hero-video.mp4"
-          muted
-          playsInline
-          preload="auto"
-          disablePictureInPicture
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/50" />
+        <motion.div
+          style={{ scale: videoScale, willChange: 'transform' }}
+          className="absolute inset-0 origin-center"
+        >
+          <video
+            ref={videoRef}
+            src="/scrolly/hero-video.mp4"
+            muted
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </motion.div>
 
         <div className="relative z-10 flex h-full items-center justify-center px-6">
           <motion.h2

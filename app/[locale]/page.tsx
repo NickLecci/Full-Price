@@ -1,11 +1,13 @@
 import Navbar from "@/components/Navbar";
 import HeroTitle from "@/components/HeroTitle";
 import ScrollyVideo from "@/components/ScrollyVideo";
+import WorldMap from "@/components/WorldMap";
 import EditorialStatement from "@/components/EditorialStatement";
 import EditorialRevenue from "@/components/EditorialRevenue";
 import EditorialPullQuote from "@/components/EditorialPullQuote";
-import EditorialServices from "@/components/EditorialServices";
-import EditorialProcess from "@/components/EditorialProcess";
+import EditorialVisionMission from "@/components/EditorialVisionMission";
+import EditorialAdvantage from "@/components/EditorialAdvantage";
+import ScrollyTeam from "@/components/ScrollyTeam";
 import EditorialClose from "@/components/EditorialClose";
 import EditorialFooter from "@/components/EditorialFooter";
 import CursorTrail from "@/components/CursorTrail";
@@ -20,10 +22,12 @@ export default function Home() {
       <ScrollyVideo />
       <div className="editorial">
         <EditorialStatement />
+        <WorldMap />
         <EditorialRevenue />
         <EditorialPullQuote />
-        <EditorialServices />
-        <EditorialProcess />
+        <EditorialVisionMission />
+        <EditorialAdvantage />
+        <ScrollyTeam />
         <EditorialClose />
         <EditorialFooter />
       </div>

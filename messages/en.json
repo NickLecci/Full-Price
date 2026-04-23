@@ -41,9 +41,65 @@
   },
   "editorial": {
     "statement": {
-      "eyebrow": "The approach",
-      "headline": "Since 2017, we've quietly turned thousands of properties ||into portfolios.",
-      "body": "Full Price is a non-hotel revenue management studio. We price your rooms the way the best hotels price theirs — only we do it for villas, agritourisms, B&Bs, and apartments. Your guests never notice the algorithm; your accountant always does."
+      "eyebrow": "By the numbers",
+      "over": "Over",
+      "body": "Full Price manages thousands of properties across Europe and the US, with annual revenue exceeding €150 million. We don't stop there — we keep investing in new markets and new tools, keeping our clients' success at the centre of everything we do.",
+      "stats": {
+        "properties": "Properties managed",
+        "cities": "Cities worldwide — including Milan, London and Miami",
+        "analyses": "Active market analyses"
+      }
+    },
+    "team": {
+      "eyebrow": "The team",
+      "headline": "Ten people. ||One craft.",
+      "body": "Revenue managers, analysts and operators — every property is priced by a person who knows the portfolio inside out. No outsourced judgement, no handoffs to scripts.",
+      "members": {
+        "nicosia": {
+          "role": "CEO & Founder",
+          "bio": "Founder of Full Price, passionate about numbers and revenue, working in the field since 2010. Advises Italy's leading non-hotel operators on optimal pricing strategies."
+        },
+        "licausi": {
+          "role": "Co-Founder & CTO",
+          "bio": "Co-founder of EasyDomus in Rome and architect of Full Price's algorithm. Thanks to his work, every pricing decision is scientifically grounded — no indicator is ever overlooked."
+        },
+        "bonanni": {
+          "role": "CFO & Business Developer",
+          "bio": "International hospitality background including management roles at Holiday Inn. Has overseen company growth across Santo Domingo and London."
+        },
+        "saracino": {
+          "role": "Senior Support & Revenue Manager",
+          "bio": "Solid track record in the non-hotel sector with leadership roles. Runs revenue operations and supports clients on day-to-day operational needs."
+        },
+        "mayuri": {
+          "role": "Senior Support & Revenue Manager",
+          "bio": "Native Spanish speaker specialising in non-hotel revenue management. Known for meticulous attention to detail."
+        },
+        "palmieri": {
+          "role": "Support & Revenue Manager",
+          "bio": "Years of experience in Florence's most prestigious hospitality venues. Delivers on-the-ground operational support to clients."
+        },
+        "ahmadi": {
+          "role": "Senior Data Analyst & Revenue Manager",
+          "bio": "Deep revenue management experience. Oversees and validates every strategy the team develops."
+        },
+        "bevere": {
+          "role": "Senior Revenue Manager & Data Analyst",
+          "bio": "Degree and Master's in Tourism Economics from Rimini. Heads the operational department and manages all data flows."
+        },
+        "dellaratta": {
+          "role": "Revenue Manager",
+          "bio": "More than a decade in non-hotel revenue management. Respected for field expertise and attention to detail."
+        },
+        "bernardi": {
+          "role": "Senior Sales & Revenue Manager",
+          "bio": "Hospitality background including hotel-director positions, specialising in repositioning and branding. Leads commercial and business-development operations."
+        },
+        "materassi": {
+          "role": "Revenue Manager",
+          "bio": "Part of Full Price's revenue team. Full bio coming soon."
+        }
+      }
     },
     "revenue": {
       "eyebrow": "Average uplift",
@@ -55,6 +111,47 @@
     "pullQuote": {
       "text": "We don't believe in revenue hacks. We believe in rigour — applied daily, to the right rate, on the right night, for the right guest.",
       "author": "Marco Nicosia, founder · Full Price"
+    },
+    "visionMission": {
+      "eyebrow": "Vision & Mission",
+      "vision": {
+        "label": "Vision",
+        "body": "Full Price is the international leader in non-hotel revenue management, becoming the global partner for those who want to optimise rates (and results) and grow sustainably."
+      },
+      "mission": {
+        "label": "Mission",
+        "body": "We help non-hotel properties achieve their maximum performance through a professional and responsible approach, a data-driven method, continuously evolving technological tools, and personalised service."
+      }
+    },
+    "advantage": {
+      "eyebrow": "What sets us apart",
+      "headline": "The way we win ||for you.",
+      "items": {
+        "reliability": {
+          "title": "Reliability",
+          "body": "Thanks to WIN-WIN agreements, Full Price is a reliable partner, sustainably connected to its clients."
+        },
+        "efficiency": {
+          "title": "Efficiency",
+          "body": "Full Price implements revenue strategies quickly, using data to seize every opportunity effectively."
+        },
+        "expertise": {
+          "title": "Expertise",
+          "body": "Full Price stays updated on the best management practices, leveraging data analysis and specific experience in the local market or comparable areas."
+        },
+        "personalization": {
+          "title": "Personalisation",
+          "body": "Full Price tailors its strategies to the specific needs of the property and local market, leveraging an understanding of regional and seasonal trends, as well as customer behaviour."
+        },
+        "innovation": {
+          "title": "Innovation",
+          "body": "Full Price uses proprietary software, integrated with major PMS systems, to provide pricing suggestions refined and personalised by a team of revenue managers based on your property's performance."
+        },
+        "flexibility": {
+          "title": "Flexibility",
+          "body": "Full Price responds quickly to market changes, adjusting strategies promptly with the help of an expert team and software designed specifically for the non-hotel market. It also offers scalable solutions that adapt to the needs of the property."
+        }
+      }
     },
     "services": {
       "eyebrow": "What we do",
