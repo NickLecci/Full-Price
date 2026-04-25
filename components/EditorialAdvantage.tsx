@@ -8,6 +8,15 @@ import {
   useMotionValueEvent,
   MotionValue,
 } from 'framer-motion';
+import {
+  IconShieldCheck,
+  IconBolt,
+  IconAward,
+  IconUserHeart,
+  IconBulb,
+  IconArrowsShuffle,
+  type Icon as TablerIcon,
+} from '@tabler/icons-react';
 import { useTranslations } from '@/lib/TranslationContext';
 
 const ITEMS = [
@@ -21,39 +30,26 @@ const ITEMS = [
 
 type ItemKey = (typeof ITEMS)[number];
 
-function useCardMotion(
-  scrollYProgress: MotionValue<number>,
-  index: number,
-  total: number
-) {
-  const padded = useTransform(scrollYProgress, [0.04, 0.96], [0, 1]);
-  const local = useTransform(padded, (v) => v * (total - 1) - index);
+// Line icon for each adjective — same set, same stroke weight, same brand color, so the
+// six cards read as a coherent illustrated suite instead of unrelated ornaments.
+const ICONS: Record<ItemKey, TablerIcon> = {
+  reliability: IconShieldCheck,
+  efficiency: IconBolt,
+  expertise: IconAward,
+  personalization: IconUserHeart,
+  innovation: IconBulb,
+  flexibility: IconArrowsShuffle,
+};
 
-  const y = useTransform(
-    local,
-    [-1.2, -0.4, 0, 1, 2, 3, 4.5],
-    ['55vh', '14vh', '0vh', '-7vh', '-11vh', '-14vh', '-14vh']
-  );
-  const scale = useTransform(
-    local,
-    [-1.2, 0, 1, 2, 3, 4.5],
-    [0.9, 1, 0.92, 0.84, 0.76, 0.7]
-  );
-  const opacity = useTransform(
-    local,
-    [-1.2, -0.4, 0, 0.9, 2, 3, 4.5],
-    [0, 0.85, 1, 0.65, 0.28, 0.1, 0]
-  );
-  const filter = useTransform(
-    local,
-    [0, 1, 2, 3, 4.5],
-    ['blur(0px)', 'blur(2px)', 'blur(5px)', 'blur(9px)', 'blur(14px)']
-  );
+// Vertical offset between cards in their final stacked state. Each previous card stays
+// visible by exactly this amount above the next, exposing its number/title strip.
+const STACK_OFFSET_VH = 3;
 
-  return { y, scale, opacity, filter };
-}
+// Top of the first card in the sticky container — leaves room for the eyebrow + headline
+// floating in the upper-left, then begins the card stack.
+const BASE_TOP_VH = 28;
 
-function Card({
+function StackedCard({
   itemKey,
   index,
   total,
@@ -66,51 +62,68 @@ function Card({
   scrollYProgress: MotionValue<number>;
   t: (k: string) => string;
 }) {
-  const { y, scale, opacity, filter } = useCardMotion(
+  const finalY = `${BASE_TOP_VH + index * STACK_OFFSET_VH}vh`;
+
+  // Each card has a "slot" of scroll progress during which it slides up from below the
+  // viewport into its stacked position. Slots are evenly distributed; first card is in
+  // place from the start, subsequent cards arrive sequentially.
+  const slotStart = Math.max(0, (index - 0.5) / total);
+  const slotEnd = Math.min(1, (index + 0.5) / total);
+
+  const y = useTransform(
     scrollYProgress,
-    index,
-    total
+    [slotStart, slotEnd],
+    index === 0 ? [finalY, finalY] : ['100vh', finalY],
   );
 
   return (
     <motion.div
-      className="absolute inset-0 flex items-center justify-center px-6 pointer-events-none"
       style={{
         y,
-        scale,
-        opacity,
-        filter,
-        willChange: 'transform, opacity, filter',
+        top: 0,
+        left: '50%',
+        x: '-50%',
+        zIndex: index + 1,
+        background: 'var(--ed-bg)',
+        boxShadow:
+          '0 -3px 8px -2px rgba(28,25,22,0.12), 0 8px 16px -8px rgba(28,25,22,0.30), 0 18px 30px -16px rgba(28,25,22,0.22)',
+        willChange: 'transform',
       }}
+      className="absolute w-full max-w-xl rounded-3xl px-8 py-10 md:px-12 md:py-12"
     >
-      <div
-        className="w-full max-w-xl p-10 md:p-14"
-        style={{
-          background: 'var(--ed-bg)',
-          boxShadow: '0 30px 80px rgba(28,25,22,0.14), 0 4px 12px rgba(28,25,22,0.06)',
-        }}
-      >
-        <div className="flex items-baseline gap-4 mb-6">
-          <span
-            className="w-3 h-3 rounded-full"
-            style={{ background: 'var(--ed-accent)' }}
-          />
-          <span
-            className="ed-display text-5xl md:text-6xl font-normal leading-none"
-            style={{ color: 'var(--ed-accent)' }}
-          >
-            {String(index + 1).padStart(2, '0')}
-          </span>
-        </div>
+      {(() => {
+        const Icon = ICONS[itemKey];
+        return (
+          <div className="flex items-start justify-between mb-5">
+            <div className="flex items-baseline gap-4">
+              <span
+                className="w-3 h-3 rounded-full"
+                style={{ background: 'var(--ed-accent)' }}
+              />
+              <span
+                className="ed-display text-5xl md:text-6xl font-normal leading-none"
+                style={{ color: 'var(--ed-accent)' }}
+              >
+                {String(index + 1).padStart(2, '0')}
+              </span>
+            </div>
+            <Icon
+              size={64}
+              stroke={1.4}
+              color="var(--ed-accent)"
+              aria-hidden
+            />
+          </div>
+        );
+      })()}
 
-        <h3 className="ed-display text-3xl md:text-4xl leading-tight mb-6">
-          {t(`editorial.advantage.items.${itemKey}.title`)}
-        </h3>
+      <h3 className="ed-display text-2xl md:text-3xl leading-tight mb-4">
+        {t(`editorial.advantage.items.${itemKey}.title`)}
+      </h3>
 
-        <p className="text-base md:text-lg leading-relaxed ed-muted">
-          {t(`editorial.advantage.items.${itemKey}.body`)}
-        </p>
-      </div>
+      <p className="text-sm md:text-base leading-relaxed ed-muted">
+        {t(`editorial.advantage.items.${itemKey}.body`)}
+      </p>
     </motion.div>
   );
 }
@@ -125,8 +138,10 @@ export default function EditorialAdvantage() {
 
   const [currentIndex, setCurrentIndex] = useState(1);
   useMotionValueEvent(scrollYProgress, 'change', (v) => {
-    const padded = Math.max(0, Math.min(1, (v - 0.04) / 0.92));
-    const n = Math.min(Math.round(padded * (ITEMS.length - 1)) + 1, ITEMS.length);
+    const n = Math.min(
+      Math.max(1, Math.round(v * (ITEMS.length - 1)) + 1),
+      ITEMS.length,
+    );
     setCurrentIndex(n);
   });
 
@@ -137,7 +152,7 @@ export default function EditorialAdvantage() {
       ref={sectionRef}
       className="relative border-t ed-divider"
       style={{
-        height: `${ITEMS.length * 110 + 40}vh`,
+        height: `${ITEMS.length * 100}vh`,
         background: 'var(--ed-bg-alt)',
       }}
     >
@@ -169,7 +184,7 @@ export default function EditorialAdvantage() {
         </div>
 
         {ITEMS.map((item, i) => (
-          <Card
+          <StackedCard
             key={item}
             itemKey={item}
             index={i}

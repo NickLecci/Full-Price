@@ -1,4 +1,6 @@
 import Navbar from "@/components/Navbar";
+import HeroMaximise from "@/components/HeroMaximise";
+import HeroSceneDust from "@/components/HeroSceneDust";
 import HeroTitle from "@/components/HeroTitle";
 import ScrollyVideo from "@/components/ScrollyVideo";
 import WorldMap from "@/components/WorldMap";
@@ -16,8 +18,10 @@ import StickyBookCTA from "@/components/StickyBookCTA";
 export default function Home() {
   return (
     <main className="relative">
-      <CursorTrail />
+      {/* <CursorTrail /> diagnostic disable */}
       <Navbar />
+      <HeroMaximise />
+      <HeroSceneDust />
       <HeroTitle />
       <ScrollyVideo />
       <div className="editorial">

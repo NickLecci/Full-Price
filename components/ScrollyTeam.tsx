@@ -1,11 +1,10 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import {
   motion,
   useScroll,
   useTransform,
-  useMotionValueEvent,
   MotionValue,
 } from 'framer-motion';
 import Image from 'next/image';
@@ -27,20 +26,110 @@ const TEAM: Member[] = [
   { slug: 'materassi', name: 'Kilian Materassi', photo: '/team/materassi.jpg' },
 ];
 
-const SLOT_SPACING_VW = 7;
-const SLOT_SCALE = 0.17;
-const SLOT_Y_VH = 32;
+const LOGO_URL =
+  'https://yt3.googleusercontent.com/ytc/AIdro_mxyql2O8uS7rneazvX4bOUtdGK1Uxwr2TfNElQhK4SaA=s160-c-k-c0x00ffffff-no-rj';
 
-const PER_MEMBER_VH = 120;
-const SIGNATURE_BUFFER_VH = 90;
-const MEMBER_END_FRACTION =
-  (TEAM.length * PER_MEMBER_VH) / (TEAM.length * PER_MEMBER_VH + SIGNATURE_BUFFER_VH);
+// Layout constants
+const CARDS_PER_ROW = 4;
+const CARD_WIDTH_VW = 12;
+const CARD_GAP_VW = 1.2;
+const ROW_OFFSET_VH = 14;     // vertical distance between row tops — covers info, leaves photo visible
+const ARC_DEPTH_VH = 1.2;     // outer cards in the arc sit slightly lower than inner
+const ROW_TILT_DEG = 4;       // tilt step between adjacent cards in an arc
+const ROW_BASE_VH = -10;      // first row vertical offset from container center (smaller magnitude
+                              // = first row sits lower, well below the headline at the top of the
+                              // section so the title and cards never overlap)
 
-function slotXOffsetVw(index: number, total: number) {
-  return (index - (total - 1) / 2) * SLOT_SPACING_VW;
+// Deck position & initial pile spread
+const DECK_X_VW = 0;
+const DECK_Y_VH = 50;         // bottom-center, half-visible at the viewport bottom edge — kept
+                              // well clear of the dealt rows above so the deck never reads as
+                              // sitting in the middle of the laid-out hand
+
+function CardBack() {
+  return (
+    <div
+      className="absolute inset-0 rounded-2xl flex items-center justify-center overflow-hidden"
+      style={{
+        backfaceVisibility: 'hidden',
+        WebkitBackfaceVisibility: 'hidden',
+        background: `
+          radial-gradient(circle at 1px 1px, rgba(255,255,255,0.18) 1px, transparent 0),
+          linear-gradient(135deg, #0284c7 0%, #03A4EF 50%, #0369a1 100%)
+        `,
+        backgroundSize: '12px 12px, cover',
+        boxShadow:
+          'inset 0 0 0 1px rgba(255,255,255,0.10), inset 0 -40px 80px rgba(2,49,103,0.35)',
+      }}
+    >
+      <div
+        className="absolute inset-2.5 rounded-xl pointer-events-none"
+        style={{ border: '1px solid rgba(255,255,255,0.18)' }}
+      />
+      <div className="relative z-10 flex items-center justify-center w-[44%] aspect-square rounded-full bg-white/10 backdrop-blur-sm ring-1 ring-white/25">
+        <Image
+          src={LOGO_URL}
+          alt=""
+          width={120}
+          height={120}
+          unoptimized
+          className="rounded-full w-[78%] h-[78%] object-contain"
+          draggable={false}
+        />
+      </div>
+    </div>
+  );
 }
 
-function MemberScene({
+function CardFront({
+  member,
+  t,
+}: {
+  member: Member;
+  t: (k: string) => string;
+}) {
+  return (
+    <div
+      className="absolute inset-0 rounded-2xl overflow-hidden flex flex-col"
+      style={{
+        backfaceVisibility: 'hidden',
+        WebkitBackfaceVisibility: 'hidden',
+        transform: 'rotateY(180deg)',
+        background: 'var(--ed-bg)',
+      }}
+    >
+      {/* Square portrait — anchored to top so heads are never cropped */}
+      <div className="relative aspect-square overflow-hidden">
+        <Image
+          src={member.photo}
+          alt={member.name}
+          fill
+          sizes="(max-width: 768px) 60vw, 16vw"
+          className="object-cover object-top"
+          priority={false}
+        />
+      </div>
+
+      {/* Info — fills remaining card height */}
+      <div className="p-3 md:p-3.5 flex flex-col gap-1 flex-1">
+        <p
+          className="ed-eyebrow text-[0.6rem]"
+          style={{ color: 'var(--ed-accent)' }}
+        >
+          {t(`editorial.team.members.${member.slug}.role`)}
+        </p>
+        <h3 className="ed-display text-sm md:text-base leading-tight">
+          {member.name}
+        </h3>
+        <p className="text-[0.7rem] leading-snug ed-muted line-clamp-3">
+          {t(`editorial.team.members.${member.slug}.bio`)}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function DealtCard({
   member,
   index,
   total,
@@ -53,85 +142,82 @@ function MemberScene({
   scrollYProgress: MotionValue<number>;
   t: (k: string) => string;
 }) {
-  const side: 'right' | 'left' = index % 2 === 0 ? 'right' : 'left';
-  const start = (index / total) * MEMBER_END_FRACTION;
-  const end = ((index + 1) / total) * MEMBER_END_FRACTION;
-  const local = useTransform(scrollYProgress, [start, end], [0, 1]);
+  const row = Math.floor(index / CARDS_PER_ROW);
+  const col = index % CARDS_PER_ROW;
+  const cardsInRow = Math.min(CARDS_PER_ROW, total - row * CARDS_PER_ROW);
+  const center = (cardsInRow - 1) / 2;
+  const distFromCenter = Math.abs(col - center);
 
-  const photoEnter = side === 'right' ? '-100vw' : '100vw';
-  const photoSettled = side === 'right' ? '25vw' : '-25vw';
-  const slotX = `${slotXOffsetVw(index, total)}vw`;
+  // Final position: arc within the row, rows offset vertically
+  const finalXVw = (col - center) * (CARD_WIDTH_VW + CARD_GAP_VW);
+  const finalYVh = ROW_BASE_VH + row * ROW_OFFSET_VH + distFromCenter * ARC_DEPTH_VH;
+  const finalRotateZDeg = (col - center) * ROW_TILT_DEG;
 
-  const photoX = useTransform(
-    local,
-    [0, 0.15, 0.3, 0.85, 1],
-    [photoEnter, '0vw', photoSettled, photoSettled, slotX]
+  // Initial pile-spread rotation so the deck looks like a pile, not a single card
+  const deckRotateZDeg = ((index - (total - 1) / 2) * 1.4);
+
+  // Each card has a slot of progress for its dealing animation. Reserve last 8% as
+  // settle time so all cards end up in place before scroll completes.
+  const slotStart = (index / total) * 0.92;
+  const slotEnd = ((index + 1) / total) * 0.92;
+
+  const x = useTransform(
+    scrollYProgress,
+    [slotStart, slotEnd],
+    [`${DECK_X_VW}vw`, `${finalXVw}vw`],
   );
-  const photoY = useTransform(local, [0.85, 1], ['0vh', `${SLOT_Y_VH}vh`]);
-  const photoScale = useTransform(local, [0.85, 1], [1, SLOT_SCALE]);
-  const photoOpacity = useTransform(local, [0, 0.05, 1], [0, 1, 1]);
-
-  const textFar = side === 'right' ? '-100vw' : '100vw';
-  const textNear = side === 'right' ? '-25vw' : '25vw';
-
-  const textX = useTransform(
-    local,
-    [0, 0.2, 0.35, 0.75, 0.9, 1],
-    [textFar, textFar, textNear, textNear, textFar, textFar]
+  const y = useTransform(
+    scrollYProgress,
+    [slotStart, slotEnd],
+    [`${DECK_Y_VH}vh`, `${finalYVh}vh`],
   );
-  const textOpacity = useTransform(local, [0.2, 0.35, 0.75, 0.9], [0, 1, 1, 0]);
+  const rotateZ = useTransform(
+    scrollYProgress,
+    [slotStart, slotEnd],
+    [`${deckRotateZDeg}deg`, `${finalRotateZDeg}deg`],
+  );
+  const rotateY = useTransform(
+    scrollYProgress,
+    [slotStart, slotEnd],
+    [0, 180],
+  );
+  const scale = useTransform(
+    scrollYProgress,
+    [slotStart, slotEnd],
+    [0.9, 1],
+  );
 
   return (
-    <>
+    <div
+      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+      style={{
+        perspective: 1500,
+        width: `${CARD_WIDTH_VW}vw`,
+        zIndex: index + 1,
+      }}
+    >
       <motion.div
-        className="absolute inset-0 flex items-center justify-center pointer-events-none"
+        className="relative aspect-[2/3]"
         style={{
-          x: photoX,
-          y: photoY,
-          scale: photoScale,
-          opacity: photoOpacity,
-          willChange: 'transform, opacity',
+          x,
+          y,
+          rotateZ,
+          rotateY,
+          scale,
+          transformStyle: 'preserve-3d',
+          willChange: 'transform',
+          // Stronger, more directional shadow + a faint outline so each card pops off
+          // the near-white section background (cards #FFFFFF vs section #F0F7FC was too
+          // subtle a contrast on its own, especially with the yellow-haloed portraits).
+          boxShadow:
+            '0 0 0 1px rgba(10,37,64,0.06), 0 -3px 8px -2px rgba(10,37,64,0.10), 0 10px 20px -8px rgba(10,37,64,0.30), 0 24px 36px -16px rgba(10,37,64,0.22)',
+          borderRadius: '1rem',
         }}
       >
-        <div
-          className="relative aspect-square w-[min(70vw,52vh)]"
-          style={{ background: 'var(--ed-bg-alt)' }}
-        >
-          <Image
-            src={member.photo}
-            alt={member.name}
-            fill
-            sizes="(max-width: 768px) 70vw, 52vh"
-            className="object-cover"
-            priority={index < 2}
-          />
-        </div>
+        <CardBack />
+        <CardFront member={member} t={t} />
       </motion.div>
-
-      <motion.div
-        className="absolute inset-0 flex items-center justify-center pointer-events-none"
-        style={{
-          x: textX,
-          opacity: textOpacity,
-          willChange: 'transform, opacity',
-        }}
-      >
-        <div className="w-[min(90vw,28rem)] px-4">
-          <p
-            className="ed-eyebrow mb-4"
-            style={{ color: 'var(--ed-accent)' }}
-          >
-            {t(`editorial.team.members.${member.slug}.role`)}
-          </p>
-          <h3 className="ed-display text-3xl md:text-5xl leading-tight mb-5">
-            {member.name}
-          </h3>
-          <p className="text-base md:text-lg leading-relaxed ed-muted">
-            {t(`editorial.team.members.${member.slug}.bio`)}
-          </p>
-        </div>
-      </motion.div>
-    </>
+    </div>
   );
 }
 
@@ -143,54 +229,29 @@ export default function ScrollyTeam() {
     offset: ['start start', 'end end'],
   });
 
-  const [currentIndex, setCurrentIndex] = useState(1);
-  useMotionValueEvent(scrollYProgress, 'change', (v) => {
-    const n = Math.min(Math.floor(v * TEAM.length) + 1, TEAM.length);
-    setCurrentIndex(n);
-  });
-
-  const sigFadeInStart = MEMBER_END_FRACTION;
-  const sigFadeInEnd = MEMBER_END_FRACTION + (1 - MEMBER_END_FRACTION) * 0.25;
-  const sigGrowStart = MEMBER_END_FRACTION + (1 - MEMBER_END_FRACTION) * 0.55;
-  const signatureOpacity = useTransform(
-    scrollYProgress,
-    [sigFadeInStart, sigFadeInEnd, sigGrowStart, 1],
-    [0, 1, 1, 0]
-  );
-  const signatureY = useTransform(scrollYProgress, [sigFadeInStart, sigFadeInEnd], [16, 0]);
-  const signatureFontSize = useTransform(
-    scrollYProgress,
-    [sigFadeInStart, sigGrowStart, 1],
-    ['1.5rem', '1.5rem', '3rem']
-  );
-  const signatureLetterSpacing = useTransform(
-    scrollYProgress,
-    [sigFadeInStart, sigGrowStart, 1],
-    ['0.32em', '0.32em', '0.4em']
-  );
-
   return (
     <section
       ref={sectionRef}
       className="relative border-t ed-divider"
-      style={{ height: `${TEAM.length * PER_MEMBER_VH + SIGNATURE_BUFFER_VH}vh` }}
+      style={{ height: '500vh', background: 'var(--ed-bg-alt)' }}
     >
       <div className="sticky top-0 h-screen overflow-hidden">
-        <div className="absolute top-24 md:top-28 left-0 right-0 flex justify-between items-baseline px-8 md:px-16 z-20 pointer-events-none">
-          <p className="ed-eyebrow">{t('editorial.team.eyebrow')}</p>
-          <p className="ed-eyebrow tabular-nums">
-            <span style={{ color: 'var(--ed-accent)' }}>
-              {String(currentIndex).padStart(2, '0')}
-            </span>
-            <span className="mx-1 opacity-40">/</span>
-            <span className="opacity-60">
-              {String(TEAM.length).padStart(2, '0')}
-            </span>
-          </p>
+        {/* Header */}
+        <div className="absolute top-12 md:top-20 left-0 right-0 z-20 px-6 md:px-12">
+          <div className="max-w-7xl mx-auto">
+            <p className="ed-eyebrow mb-3">{t('editorial.team.eyebrow')}</p>
+            <h2 className="ed-display text-3xl md:text-5xl lg:text-6xl leading-[1.05]">
+              The Full Price{' '}
+              <span className="italic" style={{ color: 'var(--ed-accent)' }}>
+                Team
+              </span>
+            </h2>
+          </div>
         </div>
 
+        {/* Cards — start at deck (bottom-center face-down), animate to dealt arc */}
         {TEAM.map((m, i) => (
-          <MemberScene
+          <DealtCard
             key={m.slug}
             member={m}
             index={i}
@@ -199,37 +260,6 @@ export default function ScrollyTeam() {
             t={t}
           />
         ))}
-
-        <motion.div
-          className="absolute left-0 right-0 flex justify-center pointer-events-none z-20"
-          style={{
-            top: '86vh',
-            opacity: signatureOpacity,
-            y: signatureY,
-            willChange: 'transform, opacity',
-          }}
-        >
-          <motion.p
-            className="ed-display uppercase whitespace-nowrap"
-            style={{
-              color: 'var(--ed-text)',
-              fontSize: signatureFontSize,
-              letterSpacing: signatureLetterSpacing,
-            }}
-          >
-            The Full Price Team
-          </motion.p>
-        </motion.div>
-
-        <div
-          className="absolute bottom-0 left-0 right-0 h-px z-20"
-          style={{ background: 'var(--ed-divider)' }}
-        >
-          <motion.div
-            className="h-full origin-left"
-            style={{ background: 'var(--ed-accent)', scaleX: scrollYProgress }}
-          />
-        </div>
       </div>
     </section>
   );
