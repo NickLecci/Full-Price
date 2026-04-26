@@ -1,5 +1,6 @@
 'use client';
 
+import type { JSX } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { locales, type Locale } from '@/i18n.config';
 
