@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Local tools (AI upscalers, scratch binaries)
 .tools/
+
+# dev server log
+dev.log

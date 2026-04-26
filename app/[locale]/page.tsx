@@ -4,7 +4,6 @@ import HeroSceneDust from "@/components/HeroSceneDust";
 import HeroTitle from "@/components/HeroTitle";
 import ScrollyVideo from "@/components/ScrollyVideo";
 import WorldMap from "@/components/WorldMap";
-import EditorialStatement from "@/components/EditorialStatement";
 import EditorialRevenue from "@/components/EditorialRevenue";
 import EditorialPullQuote from "@/components/EditorialPullQuote";
 import EditorialVisionMission from "@/components/EditorialVisionMission";
@@ -25,7 +24,6 @@ export default function Home() {
       <HeroTitle />
       <ScrollyVideo />
       <div className="editorial">
-        <EditorialStatement />
         <WorldMap />
         <EditorialRevenue />
         <EditorialPullQuote />

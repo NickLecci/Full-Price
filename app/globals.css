@@ -67,9 +67,6 @@
 /* Text reveal mask — words slide up from below a clip line */
 .reveal-line {
   display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  line-height: 1.1em;
 }
 
 /* Respect user motion preference */

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useMemo } from 'react';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { motion, useInView, useMotionValue, useTransform, animate, AnimatePresence } from 'framer-motion';
 import * as d3geo from 'd3-geo';
 import * as topojson from 'topojson-client';
 import type { Topology } from 'topojson-specification';
@@ -73,6 +73,34 @@ const internationalCities = [
 // Width/height for the SVG viewBox
 const W = 960;
 const H = 500;
+
+function CountUp({
+  from,
+  to,
+  prefix = '',
+  suffix = '',
+  formatFn,
+}: {
+  from: number;
+  to: number;
+  prefix?: string;
+  suffix?: string;
+  formatFn?: (n: number) => string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const count = useMotionValue(from);
+  const fmt = formatFn ?? ((n: number) => String(n));
+  const display = useTransform(count, (v) => `${prefix}${fmt(Math.round(v))}${suffix}`);
+
+  useEffect(() => {
+    if (!inView) return;
+    const controls = animate(count, to, { duration: 2.0, ease: [0.22, 1, 0.36, 1] });
+    return () => controls.stop();
+  }, [inView, count, to]);
+
+  return <motion.span ref={ref}>{display}</motion.span>;
+}
 
 export default function WorldMap() {
   const { t } = useTranslations();
@@ -367,10 +395,10 @@ export default function WorldMap() {
             style={{ borderTop: '1px solid var(--ed-divider)' }}
           >
             {[
-              { value: '5,000+', label: 'Properties' },
-              { value: '17', label: 'Countries' },
-              { value: '€180M+', label: 'Revenue managed' },
-              { value: '2017', label: 'In Florence since' },
+              { from: 0, to: 7500, suffix: '+', label: 'Properties', formatFn: (n: number) => n.toLocaleString('en-US') },
+              { from: 0, to: 17, label: 'Countries' },
+              { from: 0, to: 180, prefix: '€', suffix: 'M+', label: 'Revenue managed' },
+              { from: new Date().getFullYear(), to: 2017, label: 'In Florence since' },
             ].map((s, i, arr) => (
               <div
                 key={i}
@@ -384,7 +412,13 @@ export default function WorldMap() {
                   className="ed-display text-2xl md:text-3xl leading-none"
                   style={{ color: 'var(--ed-accent)' }}
                 >
-                  {s.value}
+                  <CountUp
+                    from={s.from}
+                    to={s.to}
+                    prefix={s.prefix}
+                    suffix={s.suffix}
+                    formatFn={s.formatFn}
+                  />
                 </span>
                 <span
                   className="ed-eyebrow mt-2"

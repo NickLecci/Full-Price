@@ -99,8 +99,8 @@ export default function EditorialRevenue() {
           >
             <defs>
               <linearGradient id="edWithFill" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor="#4F5D3F" stopOpacity="0.22" />
-                <stop offset="100%" stopColor="#4F5D3F" stopOpacity="0" />
+                <stop offset="0%" stopColor="var(--ed-accent)" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="var(--ed-accent)" stopOpacity="0" />
               </linearGradient>
               <filter id="edGlow" x="-50%" y="-50%" width="200%" height="200%">
                 <feGaussianBlur stdDeviation="3" result="blur" />
@@ -151,7 +151,7 @@ export default function EditorialRevenue() {
             <motion.path
               d={pathFor(WITH_DATA)}
               fill="none"
-              stroke="#4F5D3F"
+              stroke="var(--ed-accent)"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -171,7 +171,7 @@ export default function EditorialRevenue() {
                     cx={x}
                     cy={y}
                     r={isHovered ? 6 : 3.5}
-                    fill="#4F5D3F"
+                    fill="var(--ed-accent)"
                     initial={{ scale: 0 }}
                     animate={inView ? { scale: 1 } : {}}
                     transition={{ duration: 0.4, delay: 1.8 + i * 0.1, ease: 'backOut' }}
@@ -184,7 +184,7 @@ export default function EditorialRevenue() {
                       cy={y}
                       r={8}
                       fill="none"
-                      stroke="#4F5D3F"
+                      stroke="var(--ed-accent)"
                       strokeWidth="1.5"
                       initial={{ scale: 0.5, opacity: 0 }}
                       animate={{ scale: [0.5, 2.2], opacity: [0.6, 0] }}
@@ -215,7 +215,7 @@ export default function EditorialRevenue() {
                 <g style={{ pointerEvents: 'none' }}>
                   <line x1={x} x2={x} y1={0} y2={CHART_H} stroke="#1C1916" strokeWidth="1" opacity="0.15" strokeDasharray="2 3" />
                   <circle cx={x} cy={withoutY} r={4} fill="#1C1916" opacity="0.5" />
-                  <circle cx={x} cy={withY} r={6} fill="#4F5D3F" />
+                  <circle cx={x} cy={withY} r={6} fill="var(--ed-accent)" />
                   {/* Month label at bottom */}
                   <text
                     x={x}

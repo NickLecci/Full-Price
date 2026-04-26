@@ -39,24 +39,20 @@ export default function EditorialClose() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.8, delay: 0.8 }}
-          className="flex flex-col md:flex-row gap-6 items-center justify-center"
+          className="flex items-center justify-center"
         >
           <MagneticButton
             href="mailto:hello@fullprice.com"
-            strength={14}
-            className="group inline-flex items-center gap-3 px-10 py-5 text-xs font-medium tracking-[0.2em] uppercase rounded-full text-[#F5F1EA] cursor-pointer"
-            style={{ background: 'var(--ed-accent)' }}
+            strength={18}
+            className="group inline-flex items-center gap-4 px-14 py-7 md:px-16 md:py-8 text-sm md:text-base font-medium tracking-[0.2em] uppercase rounded-full text-[#F5F1EA] cursor-pointer"
+            style={{
+              background: 'var(--ed-accent)',
+              boxShadow: '0 18px 50px rgba(3,164,239,0.35)',
+            }}
           >
-            <span>{t('editorial.close.cta')}</span>
+            <span>{t('stickyCta.book')}</span>
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </MagneticButton>
-
-          <a
-            href="mailto:hello@fullprice.com"
-            className="text-sm tracking-[0.1em] ed-muted hover:text-[var(--ed-text)] transition-colors"
-          >
-            {t('editorial.close.email')}
-          </a>
         </motion.div>
       </div>
     </section>

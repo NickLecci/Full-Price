@@ -233,7 +233,7 @@ export default function ScrollyTeam() {
     <section
       ref={sectionRef}
       className="relative border-t ed-divider"
-      style={{ height: '500vh', background: 'var(--ed-bg-alt)' }}
+      style={{ height: '500vh', background: 'var(--ed-accent-warm)' }}
     >
       <div className="sticky top-0 h-screen overflow-hidden">
         {/* Header */}
