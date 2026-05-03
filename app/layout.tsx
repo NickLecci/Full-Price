@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk, Fraunces } from "next/font/google";
 import "./globals.css";
 import PageIntro from "@/components/PageIntro";
+import { PostHogInit } from "@/components/PostHogInit";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -40,6 +41,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-screen antialiased">
+        <PostHogInit />
         <PageIntro />
         {children}
       </body>
